@@ -1,0 +1,19 @@
+.tool-box {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--tm-mint);
+  border: 1px solid #d5efe9;
+}
+.tool-title {
+  margin-bottom: 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--tm-dark);
+}
+.form-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}

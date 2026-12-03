@@ -164,6 +164,15 @@
                   </app-symptom-form>
                 }
 
+                                <!-- PRESCRIPTIONS: everyone can see them, only doctors can change them -->
+                <app-prescriptions [consultationId]="a._id"
+                                   [canEdit]="auth.user()?.role == 'doctor' && a.appointment.status != 'cancelled'">
+                </app-prescriptions>
+
+                <!-- DOCTOR'S NOTES FORM: doctors only, not on cancelled appointments -->
+                @if (auth.user()?.role == 'doctor' && a.appointment.status != 'cancelled') {
+                  <app-notes-form [appointment]="a"></app-notes-form>
+                }
                 <app-appointment-actions [appointment]="a" (deleted)="onDeleted($event)">
                 </app-appointment-actions>
 

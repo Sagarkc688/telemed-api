@@ -1,0 +1,96 @@
+<h3 class="rx-title">Prescriptions</h3>
+
+@if (loading) {
+  <p class="small text-muted" role="status">Loading prescriptions…</p>
+} @else {
+  @if (prescriptions.length == 0) {
+    <p class="text-muted small mb-2">No prescriptions.</p>
+  }
+
+  <ul class="rx-list">
+    @for (p of prescriptions; track p._id) {
+      <li class="rx-item">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div>
+            <i class="bi bi-capsule" aria-hidden="true"></i>
+            <strong>{{ p.medicine }}</strong> {{ p.dosage }}
+            <span class="text-muted small">· {{ p.frequency }} · {{ p.duration_days }} days</span>
+          </div>
+          @if (canEdit && deletingId != p._id) {
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-link btn-sm p-0" (click)="startEdit(p)"
+                      [attr.aria-label]="'Edit ' + p.medicine">Edit</button>
+              <button type="button" class="btn btn-link btn-sm p-0 text-danger" (click)="deletingId = p._id"
+                      [attr.aria-label]="'Remove ' + p.medicine">Remove</button>
+            </div>
+          }
+        </div>
+
+        @if (deletingId == p._id) {
+          <div class="confirm mt-2" role="group" [attr.aria-label]="'Confirm removing ' + p.medicine">
+            <span class="me-2">Remove {{ p.medicine }}?</span>
+            <button type="button" class="btn btn-danger btn-sm me-1" (click)="confirmDelete(p._id)" [disabled]="saving">Yes, remove</button>
+            <button type="button" class="btn btn-outline-secondary btn-sm" (click)="deletingId = null">Keep</button>
+          </div>
+        }
+      </li>
+    }
+  </ul>
+}
+
+@if (canEdit && mode == '') {
+  <button type="button" class="btn btn-outline-tm btn-sm" (click)="startAdd()">
+    <i class="bi bi-plus-lg" aria-hidden="true"></i> Add prescription
+  </button>
+}
+
+@if (mode == 'add' || mode == 'edit') {
+  <form [formGroup]="prescriptionForm" (ngSubmit)="save()" novalidate class="rx-form">
+    <div class="row g-2">
+      <div class="col-sm-6 col-lg-3">
+        <label [for]="'med-' + consultationId" class="form-label">Medicine</label>
+        <input [id]="'med-' + consultationId" type="text" class="form-control form-control-sm"
+               formControlName="medicine"
+               [class.is-invalid]="isInvalid('medicine')" [attr.aria-invalid]="isInvalid('medicine')">
+        @if (isInvalid('medicine')) { <div class="invalid-feedback">Required.</div> }
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <label [for]="'dose-' + consultationId" class="form-label">Dosage</label>
+        <input [id]="'dose-' + consultationId" type="text" class="form-control form-control-sm"
+               placeholder="e.g. 500mg" formControlName="dosage"
+               [class.is-invalid]="isInvalid('dosage')" [attr.aria-invalid]="isInvalid('dosage')">
+        @if (isInvalid('dosage')) { <div class="invalid-feedback">Required.</div> }
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <label [for]="'freq-' + consultationId" class="form-label">How often</label>
+        <input [id]="'freq-' + consultationId" type="text" class="form-control form-control-sm"
+               formControlName="frequency" [attr.list]="'freq-list-' + consultationId"
+               [class.is-invalid]="isInvalid('frequency')" [attr.aria-invalid]="isInvalid('frequency')">
+        <datalist [id]="'freq-list-' + consultationId">
+          @for (f of frequencies; track f) { <option [value]="f"></option> }
+        </datalist>
+        @if (isInvalid('frequency')) { <div class="invalid-feedback">Required.</div> }
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <label [for]="'days-rx-' + consultationId" class="form-label">Days</label>
+        <input [id]="'days-rx-' + consultationId" type="number" min="1" max="365"
+               class="form-control form-control-sm" formControlName="duration_days"
+               [class.is-invalid]="isInvalid('duration_days')" [attr.aria-invalid]="isInvalid('duration_days')">
+        @if (isInvalid('duration_days')) { <div class="invalid-feedback">1 to 365.</div> }
+      </div>
+    </div>
+    <div class="d-flex gap-2 mt-2">
+      <button type="submit" class="btn btn-tm btn-sm" [disabled]="saving">
+        {{ mode == 'add' ? 'Add' : 'Save changes' }}
+      </button>
+      <button type="button" class="btn btn-outline-secondary btn-sm" (click)="cancel()">Cancel</button>
+    </div>
+  </form>
+}
+
+@if (message) {
+  <div class="alert alert-success mt-2 mb-0 py-2" role="status">{{ message }}</div>
+}
+@if (errorMessage) {
+  <div class="alert alert-danger mt-2 mb-0 py-2" role="alert">{{ errorMessage }}</div>
+}

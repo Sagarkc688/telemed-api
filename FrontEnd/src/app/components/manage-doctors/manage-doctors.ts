@@ -37,6 +37,9 @@ export class ManageDoctors {
     { headerName: 'Days', valueGetter: (p: any) => this.sortDays(p.data.available_days).join(', '),
       sortable: false }
   ];
+  // every column shares the spare width, and can be resized by dragging
+  defaultColDef: ColDef = { flex: 1, minWidth: 90, resizable: true };
+
   doctors: any[] = [];
   pagination = true;
   paginationPageSize = 10;

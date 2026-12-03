@@ -91,6 +91,51 @@ export class TelemedApi {
     return this.http.post<any>(this.apiUrl + '/consultations/' + consultationId + '/symptoms', formData);
   }
 
+    // ===== DOCTOR TOOLS (doctor only) =====
+
+  // PUT /consultations/<id>/notes - diagnosis (required), notes, follow_up_date, urgency_level
+  // the API also marks the appointment as completed
+  addNotes(consultationId: string, notes: any) {
+    return this.http.put<any>(this.apiUrl + '/consultations/' + consultationId + '/notes',
+                              this.toFormData(notes));
+  }
+
+  // PUT /doctors/availability - available_days "Mon,Wed,Fri", accepting_patients "true"/"false"
+  // the API takes the doctor_id from the token, so doctors can only change their own
+  updateAvailability(changes: any) {
+    return this.http.put<any>(this.apiUrl + '/doctors/availability', this.toFormData(changes));
+  }
+
+  // ===== PRESCRIPTIONS (sub-documents inside a consultation) =====
+
+  // GET all prescriptions of a consultation (patient, doctor or admin)
+  getPrescriptions(consultationId: string) {
+    return this.http.get<any[]>(this.apiUrl + '/consultations/' + consultationId + '/prescriptions');
+  }
+
+  // GET one prescription
+  getPrescription(consultationId: string, prescriptionId: string) {
+    return this.http.get<any>(this.apiUrl + '/consultations/' + consultationId +
+                              '/prescriptions/' + prescriptionId);
+  }
+
+  // POST - medicine, dosage, frequency, duration_days (doctor)
+  addPrescription(consultationId: string, prescription: any) {
+    return this.http.post<any>(this.apiUrl + '/consultations/' + consultationId + '/prescriptions',
+                               this.toFormData(prescription));
+  }
+
+  // PUT - only the fields we send are changed (doctor)
+  updatePrescription(consultationId: string, prescriptionId: string, changes: any) {
+    return this.http.put<any>(this.apiUrl + '/consultations/' + consultationId +
+                              '/prescriptions/' + prescriptionId, this.toFormData(changes));
+  }
+
+  // DELETE (doctor)
+  deletePrescription(consultationId: string, prescriptionId: string) {
+    return this.http.delete<any>(this.apiUrl + '/consultations/' + consultationId +
+                                 '/prescriptions/' + prescriptionId);
+  }
   // ===== ADMIN: MANAGE DOCTORS (admin only) =====
 
   // POST /doctors - name, specialty, city, years_experience, gmc_number (optional)

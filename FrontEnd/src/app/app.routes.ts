@@ -7,8 +7,10 @@ import { Appointments } from './components/appointments/appointments';
 import { BookAppointment } from './components/book-appointment/book-appointment';
 import { AdminDashboard } from './components/admin-dashboard/admin-dashboard';
 import { ManageDoctors } from './components/manage-doctors/manage-doctors';
+import { MyAvailability } from './components/my-availability/my-availability';
 import { authGuard } from './guards/auth-guard';
 import { adminGuard } from './guards/admin-guard';
+import { doctorGuard } from './guards/doctor-guard';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -17,6 +19,7 @@ export const routes: Routes = [
   { path: 'doctors/:id/book', component: BookAppointment, canActivate: [authGuard] },
   { path: 'login', component: Login },
   { path: 'appointments', component: Appointments, canActivate: [authGuard] },
+  { path: 'my-availability', component: MyAvailability, canActivate: [doctorGuard] },
   { path: 'admin', component: AdminDashboard, canActivate: [adminGuard] },
   { path: 'admin/doctors', component: ManageDoctors, canActivate: [adminGuard] },
   { path: '**', redirectTo: '' }   // any unknown URL -> home page (must stay LAST)

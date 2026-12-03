@@ -1,0 +1,10 @@
+.panel {
+  max-width: 640px;
+  padding: 24px;
+  background: white;
+  border: 1px solid #e2ece9;
+  border-radius: 14px;
+}
+.day-btn {
+  min-width: 64px;
+}

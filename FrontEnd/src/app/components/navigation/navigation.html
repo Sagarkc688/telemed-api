@@ -51,6 +51,13 @@
                  (click)="closeMenu()">Manage doctors</a>
             </li>
           }
+                    @if (user.role == 'doctor') {
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/my-availability"
+                 routerLinkActive="active" ariaCurrentWhenActive="page"
+                 (click)="closeMenu()">My working days</a>
+            </li>
+          }
           <!-- logged in: who you are + log out -->
           <li class="nav-item ms-md-3 my-2 my-md-0">
             <span class="user-chip">

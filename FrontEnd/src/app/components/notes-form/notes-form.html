@@ -1,0 +1,59 @@
+<div class="tool-box">
+  @if (!open) {
+    <button type="button" class="btn btn-outline-tm btn-sm" (click)="open = true; message = ''">
+      <i class="bi bi-journal-medical" aria-hidden="true"></i>
+      {{ appointment.consultation_notes ? 'Update notes' : 'Write notes & complete' }}
+    </button>
+  } @else {
+    <form [formGroup]="notesForm" (ngSubmit)="save()" novalidate>
+      <h3 class="tool-title">Doctor's notes</h3>
+
+      <div class="mb-3">
+        <label [for]="'diag-' + appointment._id" class="form-label">Diagnosis</label>
+        <input [id]="'diag-' + appointment._id" type="text" class="form-control" formControlName="diagnosis"
+               [class.is-invalid]="isInvalid('diagnosis')" [attr.aria-invalid]="isInvalid('diagnosis')">
+        @if (isInvalid('diagnosis')) {
+          <div class="invalid-feedback">Please enter a diagnosis (200 characters max).</div>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label [for]="'notes-' + appointment._id" class="form-label">Notes for the patient (optional)</label>
+        <textarea [id]="'notes-' + appointment._id" rows="3" class="form-control" formControlName="notes"></textarea>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-sm-6">
+          <label [for]="'fu-' + appointment._id" class="form-label">Follow-up date (optional)</label>
+          <input [id]="'fu-' + appointment._id" type="date" class="form-control" [min]="tomorrow"
+                 formControlName="follow_up_date"
+                 [class.is-invalid]="isInvalid('follow_up_date')" [attr.aria-invalid]="isInvalid('follow_up_date')">
+          @if (isInvalid('follow_up_date')) {
+            <div class="invalid-feedback">The follow-up must be after today.</div>
+          }
+        </div>
+        <div class="col-sm-6">
+          <label [for]="'urg-' + appointment._id" class="form-label">Urgency</label>
+          <select [id]="'urg-' + appointment._id" class="form-select" formControlName="urgency_level">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+      </div>
+
+      @if (errorMessage) {
+        <div class="alert alert-danger mt-3 mb-0" role="alert">{{ errorMessage }}</div>
+      }
+
+      <div class="d-flex gap-2 mt-3">
+        <button type="submit" class="btn btn-tm btn-sm" [disabled]="saving">Save notes</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" (click)="open = false">Cancel</button>
+      </div>
+    </form>
+  }
+
+  @if (message) {
+    <div class="alert alert-success mt-3 mb-0" role="status">{{ message }}</div>
+  }
+</div>

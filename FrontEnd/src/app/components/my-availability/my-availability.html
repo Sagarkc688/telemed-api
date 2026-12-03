@@ -1,0 +1,49 @@
+<section class="container py-4">
+  <h1 class="mb-1">My working days</h1>
+  <p class="text-muted mb-4">Patients can only book you on the days you choose here.</p>
+
+  @if (loading) {
+    <p role="status">Loading…</p>
+  } @else if (doctor) {
+    <div class="panel">
+      <h2 class="h5 mb-1">{{ doctor.name }} <span class="text-muted">({{ doctor.doctor_id }})</span></h2>
+      <p class="text-muted">{{ doctor.specialty }} · {{ doctor.clinic.name }}</p>
+
+      <fieldset class="mb-4">
+        <legend class="fs-6 fw-semibold">Days I work</legend>
+        <div class="d-flex flex-wrap gap-2">
+          @for (d of weekDays; track d) {
+            <input type="checkbox" class="btn-check" [id]="'my-day-' + d"
+                   [checked]="selectedDays.includes(d)" (change)="toggleDay(d)">
+            <label class="btn btn-outline-tm day-btn" [for]="'my-day-' + d">{{ d }}</label>
+          }
+        </div>
+      </fieldset>
+
+      <fieldset class="mb-4">
+        <legend class="fs-6 fw-semibold">Taking new patients?</legend>
+        <div class="d-flex gap-2">
+          <input type="radio" class="btn-check" name="accepting" id="acc-yes"
+                 [checked]="accepting == 'true'" (change)="accepting = 'true'; message = ''">
+          <label class="btn btn-outline-tm" for="acc-yes">
+            <i class="bi bi-check-circle" aria-hidden="true"></i> Yes
+          </label>
+          <input type="radio" class="btn-check" name="accepting" id="acc-no"
+                 [checked]="accepting == 'false'" (change)="accepting = 'false'; message = ''">
+          <label class="btn btn-outline-tm" for="acc-no">
+            <i class="bi bi-x-circle" aria-hidden="true"></i> No
+          </label>
+        </div>
+      </fieldset>
+
+      <button type="button" class="btn btn-tm" (click)="save()" [disabled]="saving">Save changes</button>
+    </div>
+  }
+
+  @if (message) {
+    <div class="alert alert-success mt-3" role="status">{{ message }}</div>
+  }
+  @if (errorMessage) {
+    <div class="alert alert-danger mt-3" role="alert">{{ errorMessage }}</div>
+  }
+</section>

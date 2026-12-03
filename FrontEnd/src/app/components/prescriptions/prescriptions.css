@@ -1,0 +1,41 @@
+.rx-title {
+  margin: 14px 0 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--tm-dark);
+}
+.rx-list {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+.rx-item {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #f3faf8;
+}
+.rx-item .bi-capsule {
+  margin-right: 4px;
+  color: var(--tm-primary);
+}
+.rx-form {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #d5efe9;
+}
+.form-label {
+  margin-bottom: 2px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.confirm {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}

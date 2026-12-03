@@ -6,10 +6,12 @@ import { TelemedApi } from '../../services/telemed-api';
 import { Auth } from '../../services/auth';
 import { SymptomForm } from '../symptom-form/symptom-form';
 import { AppointmentActions } from '../appointment-actions/appointment-actions';
+import { NotesForm } from '../notes-form/notes-form';
+import { Prescriptions } from '../prescriptions/prescriptions';
 
 @Component({
   selector: 'app-appointments',
-  imports: [RouterModule, DatePipe, TitleCasePipe, SymptomForm, AppointmentActions],
+  imports: [RouterModule, DatePipe, TitleCasePipe, SymptomForm, AppointmentActions, NotesForm, Prescriptions],
   templateUrl: './appointments.html',
   styleUrl: './appointments.css'
 })
