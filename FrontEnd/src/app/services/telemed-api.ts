@@ -8,6 +8,20 @@ export class TelemedApi {
 
   constructor(private http: HttpClient) {}
 
+  // turns an object into form data (the API reads request.form), skipping empty values
+  private toFormData(values: any) {
+    const formData = new FormData();
+    for (const key in values) {
+      const value = values[key];
+      if (value !== null && value !== undefined && value !== '') {
+        formData.append(key, String(value));
+      }
+    }
+    return formData;
+  }
+
+  // ===== DOCTORS (public) =====
+
   // GET /doctors  or  /doctors?specialty=Dermatology
   getDoctors(specialty: string = '') {
     let params = new HttpParams();
@@ -20,8 +34,14 @@ export class TelemedApi {
     return this.http.get<any[]>(this.apiUrl + '/doctors', { params });
   }
 
+  // GET /doctors/<_id>  - one doctor by their MongoDB id
+  getDoctor(id: string) {
+    return this.http.get<any>(this.apiUrl + '/doctors/' + id);
+  }
+
+  // ===== CONSULTATIONS (need login - the interceptor adds the token) =====
+
   // GET /consultations?pn=1&ps=5&status=completed&urgency=high
-  // needs login - the interceptor adds the token
   getConsultations(page: number, pageSize: number, status: string = '', urgency: string = '') {
     let params = new HttpParams()
       .set('pn', page)
@@ -37,18 +57,7 @@ export class TelemedApi {
     return this.http.get<any[]>(this.apiUrl + '/consultations', { params });
   }
 
-  // POST /consultations/<id>/symptoms  (patient or admin, needs login)
-  // the API reads request.form, so we send FORM DATA, not JSON
-  addSymptom(consultationId: string, symptom: any) {
-    const formData = new FormData();
-    formData.append('name', symptom.name);
-    formData.append('severity', String(symptom.severity));
-    formData.append('duration_days', String(symptom.duration_days));
-
-    return this.http.post<any>(this.apiUrl + '/consultations/' + consultationId + '/symptoms', formData);
-  }
-
-  // POST /consultations - book (patient, needs login, form data like Postman)
+  // POST /consultations - book (patient)
   bookConsultation(booking: any) {
     const formData = new FormData();
     for (const key of ['patient_name', 'patient_email', 'doctor_id', 'date', 'time_slot', 'type']) {
@@ -67,13 +76,70 @@ export class TelemedApi {
     return this.http.put<any>(this.apiUrl + '/consultations/' + id, formData);
   }
 
-  // DELETE /consultations/<id> - admin only, removes the record for good
+  // DELETE /consultations/<id> - admin only
   deleteConsultation(id: string) {
     return this.http.delete<any>(this.apiUrl + '/consultations/' + id);
   }
 
-  // GET /doctors/<_id>  - one doctor by their MongoDB id
-  getDoctor(id: string) {
-    return this.http.get<any>(this.apiUrl + '/doctors/' + id);
+  // POST /consultations/<id>/symptoms (patient or admin)
+  addSymptom(consultationId: string, symptom: any) {
+    const formData = new FormData();
+    formData.append('name', symptom.name);
+    formData.append('severity', String(symptom.severity));
+    formData.append('duration_days', String(symptom.duration_days));
+
+    return this.http.post<any>(this.apiUrl + '/consultations/' + consultationId + '/symptoms', formData);
+  }
+
+  // ===== ADMIN: MANAGE DOCTORS (admin only) =====
+
+  // POST /doctors - name, specialty, city, years_experience, gmc_number (optional)
+  addDoctor(doctor: any) {
+    return this.http.post<any>(this.apiUrl + '/doctors', this.toFormData(doctor));
+  }
+
+  // PUT /doctors/<_id> - only the fields we send are changed
+  updateDoctor(id: string, changes: any) {
+    return this.http.put<any>(this.apiUrl + '/doctors/' + id, this.toFormData(changes));
+  }
+
+  // DELETE /doctors/<_id> - the API refuses (409) if the doctor has upcoming appointments
+  deleteDoctor(id: string) {
+    return this.http.delete<any>(this.apiUrl + '/doctors/' + id);
+  }
+
+  // ===== ADMIN ANALYTICS (admin only) =====
+
+  // GET /analytics/top-symptoms?specialty=Cardiology&limit=5
+  getTopSymptoms(specialty: string = '', limit: number = 5) {
+    let params = new HttpParams().set('limit', limit);
+    if (specialty) {
+      params = params.set('specialty', specialty);
+    }
+    return this.http.get<any[]>(this.apiUrl + '/analytics/top-symptoms', { params });
+  }
+
+  // GET /analytics/top-medicines?specialty=Cardiology&limit=5
+  getTopMedicines(specialty: string = '', limit: number = 5) {
+    let params = new HttpParams().set('limit', limit);
+    if (specialty) {
+      params = params.set('specialty', specialty);
+    }
+    return this.http.get<any[]>(this.apiUrl + '/analytics/top-medicines', { params });
+  }
+
+  // GET /analytics/doctor-ratings
+  getDoctorRatings() {
+    return this.http.get<any[]>(this.apiUrl + '/analytics/doctor-ratings');
+  }
+
+  // GET /analytics/monthly
+  getMonthly() {
+    return this.http.get<any[]>(this.apiUrl + '/analytics/monthly');
+  }
+
+  // GET /analytics/peak-times -> { busiest_days: [...], busiest_time_slots: [...] }
+  getPeakTimes() {
+    return this.http.get<any>(this.apiUrl + '/analytics/peak-times');
   }
 }

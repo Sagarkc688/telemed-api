@@ -2,10 +2,11 @@ import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { DoctorData } from '../../services/doctor-data';
 import { Tilt } from '../../directives/tilt';
+import { Reveal } from '../../directives/reveal';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterModule, Tilt],
+  imports: [RouterModule, Tilt, Reveal],
   providers: [DoctorData],
   templateUrl: './home.html',
   styleUrl: './home.css'

@@ -1,0 +1,156 @@
+<section class="container py-4">
+
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+      <h1 class="mb-1">Manage doctors</h1>
+      <p class="text-muted mb-0">
+        Click a column heading to sort, type in the boxes under the headings to filter,
+        and click a row (or press Enter on it) to edit or delete that doctor.
+      </p>
+    </div>
+    <button type="button" class="btn btn-tm" (click)="startAdd()">
+      <i class="bi bi-person-plus" aria-hidden="true"></i> Add doctor
+    </button>
+  </div>
+
+  @if (message) {
+    <div class="alert alert-success" role="status">{{ message }}</div>
+  }
+  @if (errorMessage) {
+    <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+  }
+
+  <!-- FE18: the data grid -->
+  <ag-grid-angular
+      class="ag-theme-quartz doctor-grid"
+      [rowData]="doctors"
+      [columnDefs]="headings"
+      [pagination]="pagination"
+      [paginationPageSize]="paginationPageSize"
+      [paginationPageSizeSelector]="paginationPageSizeSelector"
+      [loading]="loading"
+      (rowClicked)="onRowClicked($event)"
+      (cellKeyDown)="onCellKeyDown($event)" />
+
+  <!-- SELECTED DOCTOR -->
+  @if (selected && mode != 'add') {
+    <div class="panel mt-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+        <div>
+          <h2 class="h5 mb-1">{{ selected.name }} <span class="text-muted">({{ selected.doctor_id }})</span></h2>
+          <p class="text-muted mb-0">
+            {{ selected.specialty }} · {{ selected.clinic.name }} · {{ selected.years_experience }} years ·
+            {{ selected.accepting_patients ? 'Accepting patients' : 'Not accepting patients' }}
+          </p>
+        </div>
+        @if (mode == '') {
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-outline-tm btn-sm" (click)="startEdit()">
+              <i class="bi bi-pencil" aria-hidden="true"></i> Edit
+            </button>
+            <button type="button" class="btn btn-outline-danger btn-sm" (click)="mode = 'delete'">
+              <i class="bi bi-trash3" aria-hidden="true"></i> Delete
+            </button>
+            <a class="btn btn-outline-secondary btn-sm" [routerLink]="['/doctors', selected._id]">View profile</a>
+          </div>
+        }
+      </div>
+
+      @if (mode == 'delete') {
+        <div class="confirm mt-3" role="group" aria-label="Confirm deleting this doctor">
+          <p class="mb-2"><strong>Delete {{ selected.name }}?</strong> This can't be undone.</p>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-danger btn-sm" (click)="confirmDelete()" [disabled]="saving">Yes, delete</button>
+            <button type="button" class="btn btn-outline-secondary btn-sm" (click)="mode = ''">Keep</button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- ADD / EDIT FORM (FE15) -->
+  @if (mode == 'add' || mode == 'edit') {
+    <form [formGroup]="doctorForm" (ngSubmit)="save()" novalidate class="panel mt-4">
+      <h2 class="h5 mb-3">{{ mode == 'add' ? 'Add a new doctor' : 'Edit ' + selected.name }}</h2>
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label for="d-name" class="form-label">Full name</label>
+          <input id="d-name" type="text" class="form-control" formControlName="name"
+                 placeholder="Dr Jane Smith"
+                 [class.is-invalid]="isInvalid('name')" [attr.aria-invalid]="isInvalid('name')">
+          @if (isInvalid('name')) { <div class="invalid-feedback">Please enter the doctor's name.</div> }
+        </div>
+
+        <div class="col-md-6">
+          <label for="d-spec" class="form-label">Specialty</label>
+          <select id="d-spec" class="form-select" formControlName="specialty"
+                  [class.is-invalid]="isInvalid('specialty')" [attr.aria-invalid]="isInvalid('specialty')">
+            <option value="">Choose…</option>
+            @for (s of specialties; track s) { <option [value]="s">{{ s }}</option> }
+          </select>
+          @if (isInvalid('specialty')) { <div class="invalid-feedback">Please choose a specialty.</div> }
+        </div>
+
+        <div class="col-md-4">
+          <label for="d-city" class="form-label">Town (clinic)</label>
+          <select id="d-city" class="form-select" formControlName="city"
+                  [class.is-invalid]="isInvalid('city')" [attr.aria-invalid]="isInvalid('city')">
+            <option value="">Choose…</option>
+            @for (c of cities; track c) { <option [value]="c">{{ c }}</option> }
+          </select>
+          @if (isInvalid('city')) { <div class="invalid-feedback">Please choose a town.</div> }
+        </div>
+
+        <div class="col-md-4">
+          <label for="d-years" class="form-label">Years of experience</label>
+          <input id="d-years" type="number" min="0" max="60" class="form-control" formControlName="years_experience"
+                 [class.is-invalid]="isInvalid('years_experience')" [attr.aria-invalid]="isInvalid('years_experience')">
+          @if (isInvalid('years_experience')) { <div class="invalid-feedback">Enter 0 to 60.</div> }
+        </div>
+
+        @if (mode == 'add') {
+          <div class="col-md-4">
+            <label for="d-gmc" class="form-label">GMC number (optional)</label>
+            <input id="d-gmc" type="text" inputmode="numeric" class="form-control" formControlName="gmc_number"
+                   [class.is-invalid]="isInvalid('gmc_number')" [attr.aria-invalid]="isInvalid('gmc_number')">
+            @if (isInvalid('gmc_number')) { <div class="invalid-feedback">Must be exactly 7 digits.</div> }
+          </div>
+        } @else {
+          <div class="col-md-4">
+            <label for="d-accepting" class="form-label">Accepting new patients?</label>
+            <select id="d-accepting" class="form-select" formControlName="accepting_patients">
+              <option value="true">Yes</option>
+              <option value="false">No</option>
+            </select>
+          </div>
+
+          <fieldset class="col-12">
+            <legend class="form-label fs-6">Working days</legend>
+            <div class="d-flex flex-wrap gap-2">
+              @for (d of weekDays; track d) {
+                <input type="checkbox" class="btn-check" [id]="'day-' + d"
+                       [checked]="selectedDays.includes(d)" (change)="toggleDay(d)">
+                <label class="btn btn-outline-tm btn-sm" [for]="'day-' + d">{{ d }}</label>
+              }
+            </div>
+          </fieldset>
+        }
+      </div>
+
+      @if (mode == 'add') {
+        <p class="small text-muted mt-3 mb-0">
+          New doctors start with no working days and accepting patients. Edit them afterwards to set their days.
+        </p>
+      }
+
+      <div class="d-flex gap-2 mt-3">
+        <button type="submit" class="btn btn-tm" [disabled]="saving">
+          {{ mode == 'add' ? 'Add doctor' : 'Save changes' }}
+        </button>
+        <button type="button" class="btn btn-outline-secondary" (click)="mode = ''">Cancel</button>
+      </div>
+    </form>
+  }
+
+</section>

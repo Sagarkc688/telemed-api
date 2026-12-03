@@ -38,6 +38,19 @@
                routerLinkActive="active" ariaCurrentWhenActive="page"
                (click)="closeMenu()">Appointments</a>
           </li>
+                    @if (user.role == 'admin') {
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/admin"
+                 routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+                 ariaCurrentWhenActive="page"
+                 (click)="closeMenu()">Dashboard</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/admin/doctors"
+                 routerLinkActive="active" ariaCurrentWhenActive="page"
+                 (click)="closeMenu()">Manage doctors</a>
+            </li>
+          }
           <!-- logged in: who you are + log out -->
           <li class="nav-item ms-md-3 my-2 my-md-0">
             <span class="user-chip">

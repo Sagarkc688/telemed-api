@@ -3,10 +3,11 @@ import { ActivatedRoute, RouterModule } from '@angular/router';
 import { DoctorData } from '../../services/doctor-data';
 import { TelemedApi } from '../../services/telemed-api';
 import { Tilt } from '../../directives/tilt';
+import { Reveal } from '../../directives/reveal';
 
 @Component({
   selector: 'app-doctors',
-  imports: [RouterModule, Tilt],
+  imports: [RouterModule, Tilt, Reveal],
   providers: [DoctorData, TelemedApi],
   templateUrl: './doctors.html',
   styleUrl: './doctors.css'

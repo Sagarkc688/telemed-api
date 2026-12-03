@@ -22,7 +22,7 @@
       </div>
 
       <div class="col-lg-6">
-        <div class="hero-visual">
+        <div class="hero-visual" appReveal [revealDelay]="200">
           <img src="images/hero-doctor.jpg" class="hero-photo"
                alt="A smiling doctor talking to a patient on a video call">
 
@@ -49,7 +49,7 @@
   <p class="text-muted text-center mb-4">See a doctor in three easy steps.</p>
 
   <ol class="steps">
-    <li class="step-card" appTilt>
+    <li class="step-card" appTilt appReveal [revealDelay]="300">
       <span class="step-number" aria-hidden="true">1</span>
       <img src="images/3d/search.png" alt="" width="80" height="80">
       <h3>Choose a doctor</h3>
@@ -61,7 +61,7 @@
       <h3>Book a time</h3>
       <p>Choose a day your doctor works and a time that suits you.</p>
     </li>
-    <li class="step-card" appTilt>
+        <li class="step-card" appTilt appReveal [revealDelay]="150">
       <span class="step-number" aria-hidden="true">3</span>
       <img src="images/3d/laptop.png" alt="" width="80" height="80">
       <h3>Talk by video or phone</h3>
@@ -77,7 +77,7 @@
 
   <div class="row g-4">
     @for (specialty of specialties; track specialty.name) {
-      <div class="col-md-6 col-lg-4">
+      <div class="col-md-6 col-lg-4" appReveal [revealDelay]="$index * 80">
         <a appTilt
            class="specialty-tile {{ doctorData.specialtyClass(specialty.name) }}"
            [routerLink]="['/doctors']"
@@ -102,12 +102,12 @@
   <div class="row g-5 align-items-center">
 
     <div class="col-lg-5">
-      <img src="images/why-us.jpg" class="why-photo" alt="">
+      <img src="images/why-us.jpg" class="why-photo" alt="" appReveal>
     </div>
 
     <div class="col-lg-7">
-      <span class="eyebrow">Why choose us</span>
-      <h2 class="big-heading">Care that fits around your life</h2>
+      <span class="eyebrow" appReveal>Why choose us</span>
+      <h2 class="big-heading" appReveal [revealDelay]="120">Care that fits around your life</h2>
 
       <div class="accordion-list">
         @for (item of whyItems; track item.title; let i = $index) {
@@ -139,9 +139,9 @@
 
     <div class="col-lg-4">
       <span class="eyebrow">FAQs</span>
-      <h2 class="big-heading">Questions? We've got answers.</h2>
+      <h2 class="big-heading" appReveal>Questions? We've got answers.</h2>
       <p class="text-muted">Can't find what you need? Log in and add your question as a symptom note for your doctor.</p>
-      <img src="images/faq.jpg" class="faq-photo" alt="">
+      <img src="images/faq.jpg" class="faq-photo" alt="" appReveal [revealDelay]="150">
     </div>
 
     <div class="col-lg-8">

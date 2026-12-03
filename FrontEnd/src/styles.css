@@ -213,3 +213,23 @@ body {
     transform: none;
   }
 }
+
+/* ===== scroll reveal (used by the appReveal directive) ===== */
+.reveal {
+  opacity: 0;
+}
+.reveal.revealed {
+  opacity: 1;
+  /* "backwards" = only during the animation, so appTilt still works afterwards */
+  animation: revealUp 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

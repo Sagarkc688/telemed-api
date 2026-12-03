@@ -28,7 +28,7 @@
 
     <div class="row g-4">
       @for (doctor of doctor_list; track doctor._id) {
-        <div class="col-sm-6 col-lg-4 col-xl-3">
+        <div class="col-sm-6 col-lg-4 col-xl-3" appReveal [revealDelay]="($index % 4) * 100">
           <article class="doctor-card" appTilt>
 
             <div class="card-band tm-gradient">

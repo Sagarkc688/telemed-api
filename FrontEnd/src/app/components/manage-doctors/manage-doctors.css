@@ -1,0 +1,28 @@
+/* FE18: grid height + our own theme colours (overriding ag-theme-quartz) */
+.doctor-grid {
+  height: 520px;
+  --ag-header-background-color: var(--tm-dark);
+  --ag-header-foreground-color: white;
+  --ag-odd-row-background-color: #f3faf8;
+  --ag-row-hover-color: #e1f3ef;
+  --ag-selected-row-background-color: #cdebe5;
+  --ag-active-color: var(--tm-primary);
+  --ag-font-size: 15px;
+}
+.doctor-grid ::ng-deep .ag-row {
+  cursor: pointer;
+}
+
+.panel {
+  padding: 20px;
+  background: white;
+  border: 1px solid #e2ece9;
+  border-radius: 14px;
+}
+
+.confirm {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}

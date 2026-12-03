@@ -1,0 +1,82 @@
+import { Component } from '@angular/core';
+import { DecimalPipe } from '@angular/common';
+import { forkJoin } from 'rxjs';
+import { TelemedApi } from '../../services/telemed-api';
+
+@Component({
+  selector: 'app-admin-dashboard',
+  imports: [DecimalPipe],
+  templateUrl: './admin-dashboard.html',
+  styleUrl: './admin-dashboard.css'
+})
+export class AdminDashboard {
+  specialties = ['General Practice', 'Dermatology', 'Cardiology',
+                 'Paediatrics', 'Mental Health', 'Respiratory'];
+
+  monthly: any[] = [];
+  ratings: any[] = [];
+  peak: any = { busiest_days: [], busiest_time_slots: [] };
+  symptoms: any[] = [];
+  medicines: any[] = [];
+
+  symptomSpecialty: string = '';
+  medicineSpecialty: string = '';
+
+  loading: boolean = true;
+  errorMessage: string = '';
+
+  constructor(private telemedApi: TelemedApi) {}
+
+  ngOnInit() {
+    // forkJoin = send 3 requests AT THE SAME TIME and wait until all 3 have answered
+    forkJoin({
+      monthly: this.telemedApi.getMonthly(),
+      ratings: this.telemedApi.getDoctorRatings(),
+      peak: this.telemedApi.getPeakTimes()
+    }).subscribe({
+      next: (result) => {
+        this.monthly = result.monthly;
+        this.ratings = result.ratings;
+        this.peak = result.peak;
+        this.loading = false;
+      },
+      error: () => {
+        this.errorMessage = "Sorry, we couldn't load the dashboard. Please check the API is running.";
+        this.loading = false;
+      }
+    });
+
+    // these two have their own filters, so they load separately
+    this.loadSymptoms();
+    this.loadMedicines();
+  }
+
+  loadSymptoms() {
+    this.telemedApi.getTopSymptoms(this.symptomSpecialty)
+      .subscribe(data => this.symptoms = data);
+  }
+
+  loadMedicines() {
+    this.telemedApi.getTopMedicines(this.medicineSpecialty)
+      .subscribe(data => this.medicines = data);
+  }
+
+  // ===== numbers for the tiles =====
+  // reduce = add up one field across the whole list
+  totalOf(field: string) {
+    return this.monthly.reduce((sum, month) => sum + month[field], 0);
+  }
+
+  averageRating() {
+    if (this.ratings.length == 0) {
+      return 0;
+    }
+    return this.ratings.reduce((sum, r) => sum + r.average_rating, 0) / this.ratings.length;
+  }
+
+  // bar length as a % of the BIGGEST value in the list (so the biggest = 100%)
+  barWidth(value: number, list: any[], field: string) {
+    const biggest = Math.max(...list.map(item => item[field]));
+    return biggest ? (value / biggest) * 100 : 0;
+  }
+}
