@@ -91,7 +91,14 @@ export class TelemedApi {
     return this.http.post<any>(this.apiUrl + '/consultations/' + consultationId + '/symptoms', formData);
   }
 
-    // ===== DOCTOR TOOLS (doctor only) =====
+    // POST /consultations/<id>/feedback - rating 1-5, comment (optional, max 500)
+  // patient only, completed appointments only, once only (409 if already given)
+  addFeedback(consultationId: string, feedback: any) {
+    return this.http.post<any>(this.apiUrl + '/consultations/' + consultationId + '/feedback',
+                               this.toFormData(feedback));
+  }  
+  
+  // ===== DOCTOR TOOLS (doctor only) =====
 
   // PUT /consultations/<id>/notes - diagnosis (required), notes, follow_up_date, urgency_level
   // the API also marks the appointment as completed

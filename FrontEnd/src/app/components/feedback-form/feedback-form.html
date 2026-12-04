@@ -1,0 +1,43 @@
+<form [formGroup]="feedbackForm" (ngSubmit)="send()" novalidate class="feedback-box">
+
+  <!-- STARS: real radio buttons, so they work with the keyboard and screen readers -->
+  <fieldset>
+    <legend class="fb-question">How was your appointment?</legend>
+    <div class="star-row" (mouseleave)="hovered = 0">
+      @for (n of stars; track n) {
+        <input type="radio" class="star-radio" formControlName="rating" [value]="n"
+               [id]="'star-' + appointment._id + '-' + n">
+        <label class="star" [for]="'star-' + appointment._id + '-' + n"
+               [class.filled]="n <= shownRating()"
+               (mouseenter)="hovered = n">
+          <span aria-hidden="true">★</span>
+          <span class="visually-hidden">{{ n }} {{ n == 1 ? 'star' : 'stars' }} - {{ words[n] }}</span>
+        </label>
+      }
+      @if (shownRating() > 0) {
+        <span class="star-word">{{ words[shownRating()] }}</span>
+      }
+    </div>
+    @if (isInvalid('rating')) {
+      <p class="text-danger small mt-1 mb-0" role="alert">Please choose 1 to 5 stars.</p>
+    }
+  </fieldset>
+
+  <!-- COMMENT -->
+  <label [for]="'comment-' + appointment._id" class="form-label mt-3">Comments (optional)</label>
+  <textarea [id]="'comment-' + appointment._id" rows="3" class="form-control"
+            formControlName="comment" maxlength="500"
+            [class.is-invalid]="isInvalid('comment')"
+            [attr.aria-describedby]="'count-' + appointment._id"></textarea>
+  <div [id]="'count-' + appointment._id" class="form-text text-end">
+    {{ feedbackForm.value.comment?.length || 0 }} / 500
+  </div>
+
+  @if (errorMessage) {
+    <div class="alert alert-danger mt-2 mb-0" role="alert">{{ errorMessage }}</div>
+  }
+
+  <button type="submit" class="btn btn-tm btn-sm mt-2" [disabled]="saving">
+    <i class="bi bi-send" aria-hidden="true"></i> Send feedback
+  </button>
+</form>

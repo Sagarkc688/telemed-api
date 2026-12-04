@@ -8,10 +8,11 @@ import { SymptomForm } from '../symptom-form/symptom-form';
 import { AppointmentActions } from '../appointment-actions/appointment-actions';
 import { NotesForm } from '../notes-form/notes-form';
 import { Prescriptions } from '../prescriptions/prescriptions';
+import { FeedbackForm } from '../feedback-form/feedback-form';
 
 @Component({
   selector: 'app-appointments',
-  imports: [RouterModule, DatePipe, TitleCasePipe, SymptomForm, AppointmentActions, NotesForm, Prescriptions],
+  imports: [RouterModule, DatePipe, TitleCasePipe, SymptomForm, AppointmentActions, NotesForm, Prescriptions, FeedbackForm],
   templateUrl: './appointments.html',
   styleUrl: './appointments.css'
 })

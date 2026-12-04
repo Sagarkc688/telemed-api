@@ -152,7 +152,11 @@
                     }
                   </p>
                 } @else {
-                  <p class="text-muted small mb-0">No feedback yet.</p>
+                  @if (auth.user()?.role == 'patient' && a.appointment.status == 'completed') {
+                    <app-feedback-form [appointment]="a"></app-feedback-form>
+                  } @else {
+                    <p class="text-muted small mb-0">No feedback yet.</p>
+                  }
                 }
 
                 <!-- FE16 idea: only the right people see the form -->
