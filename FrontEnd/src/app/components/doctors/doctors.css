@@ -109,3 +109,30 @@
   line-height: 1.6;
   color: #374151;
 }
+
+/* ===== search panel ===== */
+.search-panel {
+  margin-bottom: 8px;
+  padding: 20px;
+  background: white;
+  border: 1px solid #e2ece9;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(19, 78, 74, 0.06);
+}
+.search-panel .form-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.near-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed #d5e5e1;
+}
+.doctor-facts .distance {
+  font-weight: 700;
+  color: var(--tm-dark);
+}

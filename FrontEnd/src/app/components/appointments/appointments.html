@@ -9,29 +9,58 @@
     <img src="images/appointments-banner.jpg" class="banner-photo" alt="">
   </div>
 
-  <!-- FILTERS - sent to the API as querystring parameters -->
+  <!-- FILTERS - every one is sent to the API as a querystring parameter -->
   <div class="filter-bar">
     <div>
       <label for="status" class="form-label">Status</label>
       <select id="status" class="form-select" #statusSelect
-              [value]="status" (change)="setStatus(statusSelect.value)">
-        <option value="">All statuses</option>
+              (change)="setFilter('status', statusSelect.value)">
+        <option value="" [selected]="!status">All statuses</option>
         @for (s of statuses; track s) {
-          <option [value]="s">{{ s | titlecase }}</option>
+          <option [value]="s" [selected]="s == status">{{ s | titlecase }}</option>
         }
       </select>
     </div>
     <div>
       <label for="urgency" class="form-label">Urgency</label>
       <select id="urgency" class="form-select" #urgencySelect
-              [value]="urgency" (change)="setUrgency(urgencySelect.value)">
-        <option value="">Any urgency</option>
+              (change)="setFilter('urgency', urgencySelect.value)">
+        <option value="" [selected]="!urgency">Any urgency</option>
         @for (u of urgencies; track u) {
-          <option [value]="u">{{ u | titlecase }}</option>
+          <option [value]="u" [selected]="u == urgency">{{ u | titlecase }}</option>
         }
       </select>
     </div>
-    @if (status || urgency) {
+    <div>
+      <label for="a-specialty" class="form-label">Specialty</label>
+      <select id="a-specialty" class="form-select" #specialtySelect
+              (change)="setFilter('specialty', specialtySelect.value)">
+        <option value="" [selected]="!specialty">All specialties</option>
+        @for (s of specialties; track s) {
+          <option [value]="s" [selected]="s == specialty">{{ s }}</option>
+        }
+      </select>
+    </div>
+    <div>
+      <label for="a-symptom" class="form-label">Symptom</label>
+      <input id="a-symptom" type="text" class="form-control" list="symptom-list" #symptomInput
+             placeholder="e.g. Cough" [value]="symptom"
+             (change)="setFilter('symptom', symptomInput.value)">
+      <datalist id="symptom-list">
+        @for (s of commonSymptoms; track s) { <option [value]="s"></option> }
+      </datalist>
+    </div>
+    <div>
+      <label for="a-from" class="form-label">From</label>
+      <input id="a-from" type="date" class="form-control" #fromInput
+             [value]="dateFrom" (change)="setFilter('date_from', fromInput.value)">
+    </div>
+    <div>
+      <label for="a-to" class="form-label">To</label>
+      <input id="a-to" type="date" class="form-control" #toInput
+             [value]="dateTo" [min]="dateFrom" (change)="setFilter('date_to', toInput.value)">
+    </div>
+    @if (hasFilters()) {
       <button type="button" class="btn btn-outline-secondary" (click)="clearFilters()">
         <i class="bi bi-x-lg" aria-hidden="true"></i> Clear filters
       </button>
@@ -48,7 +77,7 @@
       @if (page > 1) {
         <p>No more appointments.</p>
       } @else {
-        <p>No appointments found{{ status || urgency ? ' for these filters' : '' }}.</p>
+        <p>No appointments found{{ hasFilters() ? ' for these filters' : '' }}.</p>
       }
     </div>
   } @else {
@@ -159,7 +188,7 @@
                   }
                 }
 
-                <!-- FE16 idea: only the right people see the form -->
+                <!-- SYMPTOM FORM: patients and admins, booked or pending only -->
                 @if (auth.user()?.role != 'doctor' &&
                      (a.appointment.status == 'booked' || a.appointment.status == 'pending')) {
                   <app-symptom-form [consultationId]="a._id"
@@ -168,7 +197,7 @@
                   </app-symptom-form>
                 }
 
-                                <!-- PRESCRIPTIONS: everyone can see them, only doctors can change them -->
+                <!-- PRESCRIPTIONS: everyone can see them, only doctors can change them -->
                 <app-prescriptions [consultationId]="a._id"
                                    [canEdit]="auth.user()?.role == 'doctor' && a.appointment.status != 'cancelled'">
                 </app-prescriptions>
@@ -177,6 +206,8 @@
                 @if (auth.user()?.role == 'doctor' && a.appointment.status != 'cancelled') {
                   <app-notes-form [appointment]="a"></app-notes-form>
                 }
+
+                <!-- RESCHEDULE / CANCEL / DELETE -->
                 <app-appointment-actions [appointment]="a" (deleted)="onDeleted($event)">
                 </app-appointment-actions>
 

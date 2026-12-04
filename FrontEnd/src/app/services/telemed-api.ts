@@ -8,6 +8,8 @@ export class TelemedApi {
 
   constructor(private http: HttpClient) {}
 
+  // ===== HELPERS =====
+
   // turns an object into form data (the API reads request.form), skipping empty values
   private toFormData(values: any) {
     const formData = new FormData();
@@ -20,18 +22,31 @@ export class TelemedApi {
     return formData;
   }
 
+  // turns an object into querystring parameters, skipping empty values
+  // e.g. { specialty: 'Cardiology', city: '' } -> ?specialty=Cardiology
+  private toParams(values: any) {
+    let params = new HttpParams();
+    for (const key in values) {
+      const value = values[key];
+      if (value !== null && value !== undefined && value !== '') {
+        params = params.set(key, value);
+      }
+    }
+    return params;
+  }
+
   // ===== DOCTORS (public) =====
 
-  // GET /doctors  or  /doctors?specialty=Dermatology
-  getDoctors(specialty: string = '') {
-    let params = new HttpParams();
+  // GET /doctors?specialty=Cardiology&city=Belfast&accepting=true  (all filters optional)
+  getDoctors(filters: any = {}) {
+    return this.http.get<any[]>(this.apiUrl + '/doctors', { params: this.toParams(filters) });
+  }
 
-    // only send specialty if one was chosen
-    if (specialty) {
-      params = params.set('specialty', specialty);
-    }
-
-    return this.http.get<any[]>(this.apiUrl + '/doctors', { params });
+  // GET /doctors/nearby?lat=54.597&lng=-5.930&distance=25&specialty=Cardiology
+  // the API sorts nearest first and adds distance_km to each doctor
+  getNearbyDoctors(lat: number, lng: number, distance: number, specialty: string = '') {
+    const params = this.toParams({ lat: lat, lng: lng, distance: distance, specialty: specialty });
+    return this.http.get<any[]>(this.apiUrl + '/doctors/nearby', { params });
   }
 
   // GET /doctors/<_id>  - one doctor by their MongoDB id
@@ -41,20 +56,15 @@ export class TelemedApi {
 
   // ===== CONSULTATIONS (need login - the interceptor adds the token) =====
 
-  // GET /consultations?pn=1&ps=5&status=completed&urgency=high
-  getConsultations(page: number, pageSize: number, status: string = '', urgency: string = '') {
-    let params = new HttpParams()
-      .set('pn', page)
-      .set('ps', pageSize);
-
-    if (status) {
-      params = params.set('status', status);
-    }
-    if (urgency) {
-      params = params.set('urgency', urgency);
-    }
-
+  // GET /consultations?pn=1&ps=5 + any of: status, urgency, specialty, symptom, date_from, date_to
+  getConsultations(page: number, pageSize: number, filters: any = {}) {
+    const params = this.toParams({ pn: page, ps: pageSize, ...filters });
     return this.http.get<any[]>(this.apiUrl + '/consultations', { params });
+  }
+
+  // GET /consultations/<id> - one consultation
+  getConsultation(id: string) {
+    return this.http.get<any>(this.apiUrl + '/consultations/' + id);
   }
 
   // POST /consultations - book (patient)
@@ -81,7 +91,7 @@ export class TelemedApi {
     return this.http.delete<any>(this.apiUrl + '/consultations/' + id);
   }
 
-  // POST /consultations/<id>/symptoms (patient or admin)
+  // POST /consultations/<id>/symptoms (patient or admin) - 999 warning for emergencies
   addSymptom(consultationId: string, symptom: any) {
     const formData = new FormData();
     formData.append('name', symptom.name);
@@ -91,13 +101,13 @@ export class TelemedApi {
     return this.http.post<any>(this.apiUrl + '/consultations/' + consultationId + '/symptoms', formData);
   }
 
-    // POST /consultations/<id>/feedback - rating 1-5, comment (optional, max 500)
+  // POST /consultations/<id>/feedback - rating 1-5, comment (optional, max 500)
   // patient only, completed appointments only, once only (409 if already given)
   addFeedback(consultationId: string, feedback: any) {
     return this.http.post<any>(this.apiUrl + '/consultations/' + consultationId + '/feedback',
                                this.toFormData(feedback));
-  }  
-  
+  }
+
   // ===== DOCTOR TOOLS (doctor only) =====
 
   // PUT /consultations/<id>/notes - diagnosis (required), notes, follow_up_date, urgency_level
@@ -143,6 +153,7 @@ export class TelemedApi {
     return this.http.delete<any>(this.apiUrl + '/consultations/' + consultationId +
                                  '/prescriptions/' + prescriptionId);
   }
+
   // ===== ADMIN: MANAGE DOCTORS (admin only) =====
 
   // POST /doctors - name, specialty, city, years_experience, gmc_number (optional)
@@ -164,20 +175,14 @@ export class TelemedApi {
 
   // GET /analytics/top-symptoms?specialty=Cardiology&limit=5
   getTopSymptoms(specialty: string = '', limit: number = 5) {
-    let params = new HttpParams().set('limit', limit);
-    if (specialty) {
-      params = params.set('specialty', specialty);
-    }
-    return this.http.get<any[]>(this.apiUrl + '/analytics/top-symptoms', { params });
+    return this.http.get<any[]>(this.apiUrl + '/analytics/top-symptoms',
+                                { params: this.toParams({ specialty: specialty, limit: limit }) });
   }
 
   // GET /analytics/top-medicines?specialty=Cardiology&limit=5
   getTopMedicines(specialty: string = '', limit: number = 5) {
-    let params = new HttpParams().set('limit', limit);
-    if (specialty) {
-      params = params.set('specialty', specialty);
-    }
-    return this.http.get<any[]>(this.apiUrl + '/analytics/top-medicines', { params });
+    return this.http.get<any[]>(this.apiUrl + '/analytics/top-medicines',
+                                { params: this.toParams({ specialty: specialty, limit: limit }) });
   }
 
   // GET /analytics/doctor-ratings

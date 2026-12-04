@@ -12,7 +12,8 @@ import { FeedbackForm } from '../feedback-form/feedback-form';
 
 @Component({
   selector: 'app-appointments',
-  imports: [RouterModule, DatePipe, TitleCasePipe, SymptomForm, AppointmentActions, NotesForm, Prescriptions, FeedbackForm],
+  imports: [RouterModule, DatePipe, TitleCasePipe, SymptomForm, AppointmentActions,
+            NotesForm, Prescriptions, FeedbackForm],
   templateUrl: './appointments.html',
   styleUrl: './appointments.css'
 })
@@ -20,8 +21,14 @@ export class Appointments {
   appointments: any[] = [];
   page: number = 1;
   pageSize: number = 5;
+
+  // filters - all read from (and written to) the URL
   status: string = '';
   urgency: string = '';
+  specialty: string = '';
+  symptom: string = '';
+  dateFrom: string = '';
+  dateTo: string = '';
 
   loading: boolean = true;
   errorMessage: string = '';
@@ -29,6 +36,11 @@ export class Appointments {
 
   statuses = ['pending', 'booked', 'completed', 'cancelled'];
   urgencies = ['low', 'medium', 'high'];
+  specialties = ['General Practice', 'Dermatology', 'Cardiology',
+                 'Paediatrics', 'Mental Health', 'Respiratory'];
+  // suggestions for the symptom box (the API matches the name exactly)
+  commonSymptoms = ['Headache', 'Fever', 'Cough', 'Sore throat', 'Rash', 'Chest pain',
+                    'Shortness of breath', 'Anxiety', 'Low mood', 'Dry skin', 'Acne'];
 
   constructor(private telemedApi: TelemedApi,
               private route: ActivatedRoute,
@@ -36,21 +48,31 @@ export class Appointments {
               protected auth: Auth) {}
 
   ngOnInit() {
-    // the page number and filters live in OUR url too: /appointments?page=2&status=completed
+    // /appointments?page=2&status=completed&specialty=Cardiology&date_from=2026-01-01 ...
     this.route.queryParamMap.pipe(
       switchMap(params => {
         this.page = Math.max(Number(params.get('page')) || 1, 1);
         this.status = params.get('status') || '';
         this.urgency = params.get('urgency') || '';
+        this.specialty = params.get('specialty') || '';
+        this.symptom = params.get('symptom') || '';
+        this.dateFrom = params.get('date_from') || '';
+        this.dateTo = params.get('date_to') || '';
         this.loading = true;
         this.errorMessage = '';
         this.openId = null;
 
-        return this.telemedApi.getConsultations(this.page, this.pageSize, this.status, this.urgency).pipe(
+        const filters = {
+          status: this.status, urgency: this.urgency, specialty: this.specialty,
+          symptom: this.symptom, date_from: this.dateFrom, date_to: this.dateTo
+        };
+
+        return this.telemedApi.getConsultations(this.page, this.pageSize, filters).pipe(
           catchError(error => {
             // 401 is handled by the interceptor (sends you to log in)
             if (error.status != 401) {
-              this.errorMessage = "Sorry, we couldn't load the appointments. Please try again.";
+              this.errorMessage = error.error?.error ||
+                                  "Sorry, we couldn't load the appointments. Please try again.";
             }
             return of([]);
           })
@@ -79,16 +101,19 @@ export class Appointments {
     });
   }
 
-  setStatus(value: string) {
-    this.updateUrl({ status: value || null, page: 1 });   // null removes it from the URL
+  // one method for every filter: setFilter('status', 'completed') - always back to page 1
+  setFilter(name: string, value: string) {
+    this.updateUrl({ [name]: value.trim() || null, page: 1 });   // null removes it from the URL
   }
 
-  setUrgency(value: string) {
-    this.updateUrl({ urgency: value || null, page: 1 });
+  hasFilters() {
+    return !!(this.status || this.urgency || this.specialty ||
+              this.symptom || this.dateFrom || this.dateTo);
   }
 
   clearFilters() {
-    this.updateUrl({ status: null, urgency: null, page: 1 });
+    this.updateUrl({ status: null, urgency: null, specialty: null, symptom: null,
+                     date_from: null, date_to: null, page: 1 });
   }
 
   previousPage() {
@@ -112,17 +137,17 @@ export class Appointments {
     this.openId = this.openId == id ? null : id;
   }
 
-
-    // the child form told us a symptom was added - show it straight away
+  // the child form told us a symptom was added - show it straight away
   onSymptomAdded(appointment: any, response: any) {
     appointment.symptoms = [...(appointment.symptoms || []), response.symptom];
     appointment.urgency_level = response.urgency_level;
   }
-  
-    // admin deleted one - take it off the list
+
+  // admin deleted one - take it off the list
   onDeleted(id: string) {
     this.appointments = this.appointments.filter(a => a._id != id);
   }
+
   // 4 -> "★★★★☆"
   stars(rating: number) {
     return '★'.repeat(rating) + '☆'.repeat(5 - rating);
