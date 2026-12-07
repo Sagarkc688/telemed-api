@@ -45,14 +45,22 @@ export class DoctorDashboard implements OnInit {
       week: this.telemedApi.getConsultations(1, 50, { date_from: toIsoDate(monday), date_to: toIsoDate(sunday) }),
       upcoming: this.telemedApi.getConsultations(1, 50, { status: 'booked', date_from: this.today }),
       review: this.telemedApi.getConsultations(1, 50, { status: 'booked', date_to: this.yesterday }),
-      doctors: this.telemedApi.getDoctors()
+      doctors: this.telemedApi.getDoctors(),
+      all: this.telemedApi.getConsultations(1, 50)      // my latest 50, for "My patients"
     }).subscribe({
       next: (result) => {
         this.todays = this.sortByTime(result.today.filter(a => a.appointment.status != 'cancelled'));
-        this.weekCount = result.week.filter(a => a.appointment.status != 'cancelled').length;
+        const thisWeek = result.week.filter(a => a.appointment.status != 'cancelled');
+        this.weekCount = thisWeek.length;
+        // count per weekday: getDay() 0 = Sunday, so (day + 6) % 7 makes Monday 0
+        this.weekBars = [0, 0, 0, 0, 0, 0, 0];
+        for (const a of thisWeek) {
+          this.weekBars[(new Date(a.appointment.date).getDay() + 6) % 7]++;
+        }
         this.upcoming = this.sortByTime(result.upcoming);
         this.toReview = result.review;
         this.doctor = result.doctors.find(d => d.doctor_id == this.auth.user()?.doctor_id) || null;
+        this.patients = this.groupByPatient(result.all);
         this.loading = false;
       },
       error: () => {
@@ -122,6 +130,53 @@ export class DoctorDashboard implements OnInit {
     if (appointment.appointment.status == 'completed') return 'Completed';
     if (appointment == this.nextAppointment()) return 'Next';
     return 'Upcoming';
+  }
+
+  // ===== MY PATIENTS (history) =====
+  patients: any[] = [];
+  patientSearch: string = '';
+  openPatient: string | null = null;      // whose history is open
+
+  // one entry per patient (by email): their visits newest first + quick facts
+  groupByPatient(consultations: any[]) {
+    const groups: any = {};
+    for (const c of consultations) {
+      const email = c.patient?.contact?.email || '';
+      const key = (email || c.patient?.name || '?').toLowerCase();
+      if (!groups[key]) {
+        groups[key] = { key: key, name: c.patient?.name || 'Unknown', email: email, visits: [] };
+      }
+      groups[key].visits.push(c);
+    }
+    return Object.values(groups).map((p: any) => {
+      p.visits = this.sortByTime(p.visits).reverse();                 // newest first
+      p.past = p.visits.filter((v: any) => v.appointment.date < this.today || v.appointment.status == 'completed');
+      p.lastVisit = p.past[0] || null;
+      p.lastDiagnosis = p.visits.find((v: any) => v.consultation_notes?.diagnosis)?.consultation_notes.diagnosis || '';
+      p.next = [...p.visits].reverse().find((v: any) => v.appointment.status == 'booked' && v.appointment.date >= this.today) || null;
+      return p;
+    }).sort((a: any, b: any) => a.name.localeCompare(b.name));
+  }
+
+  filteredPatients() {
+    const search = this.patientSearch.trim().toLowerCase();
+    return this.patients.filter(p => !search || p.name.toLowerCase().includes(search));
+  }
+
+  togglePatient(key: string) {
+    this.openPatient = this.openPatient == key ? null : key;
+  }
+
+  // booked appointments AFTER today (for the "Coming up" list)
+  comingUp() {
+    return this.upcoming.filter(a => a.appointment.date > this.today).slice(0, 5);
+  }
+
+  // appointments per weekday this week, for the small bar chart (Mon..Sun)
+  weekBars: number[] = [0, 0, 0, 0, 0, 0, 0];
+
+  maxWeekBar() {
+    return Math.max(...this.weekBars, 1);
   }
 
   worksOn(day: string) {

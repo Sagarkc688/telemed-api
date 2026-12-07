@@ -6,9 +6,14 @@
       <p class="today-date mb-1">{{ now | date: 'EEEE d MMMM' }}</p>
       <h1>{{ greeting() }}, {{ doctorName() }}</h1>
     </div>
-    <a routerLink="/my-availability" class="btn btn-outline-tm">
-      <i class="bi bi-calendar-week" aria-hidden="true"></i> Edit working days
-    </a>
+    <div class="d-flex flex-wrap gap-2">
+      <a routerLink="/my-availability" class="btn btn-outline-tm">
+        <i class="bi bi-calendar-week" aria-hidden="true"></i> Edit working days
+      </a>
+      <a routerLink="/appointments" class="btn btn-tm">
+        <i class="bi bi-calendar2-check" aria-hidden="true"></i> All appointments
+      </a>
+    </div>
   </header>
 
   @if (loading) {
@@ -17,56 +22,56 @@
     <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
   } @else {
 
-    <!-- 4 STATS -->
-    <div class="row g-3 mb-4">
-      <div class="col-6 col-lg-3">
-        <div class="stat lift"><span class="stat-label">Appointments today</span><span class="stat-number" [appCountUp]="todays.length"></span></div>
+    <!-- 4 STATS (icon + number + label) -->
+    <div class="row g-4 mb-4">
+      <div class="col-6 col-xl-3 stagger-in" style="--i: 0">
+        <div class="stat lift">
+          <span class="stat-icon"><i class="bi bi-calendar-day" aria-hidden="true"></i></span>
+          <div><span class="stat-number" [appCountUp]="todays.length"></span><span class="stat-label">Appointments today</span></div>
+        </div>
       </div>
-      <div class="col-6 col-lg-3">
-        <div class="stat lift"><span class="stat-label">Completed today</span><span class="stat-number" [appCountUp]="completedToday()"></span></div>
+      <div class="col-6 col-xl-3 stagger-in" style="--i: 1">
+        <div class="stat lift">
+          <span class="stat-icon icon-green"><i class="bi bi-check2-circle" aria-hidden="true"></i></span>
+          <div><span class="stat-number" [appCountUp]="completedToday()"></span><span class="stat-label">Completed today</span></div>
+        </div>
       </div>
-      <div class="col-6 col-lg-3">
-        <div class="stat lift"><span class="stat-label">This week</span><span class="stat-number" [appCountUp]="weekCount"></span></div>
+      <div class="col-6 col-xl-3 stagger-in" style="--i: 2">
+        <div class="stat lift">
+          <span class="stat-icon icon-purple"><i class="bi bi-calendar-week" aria-hidden="true"></i></span>
+          <div><span class="stat-number" [appCountUp]="weekCount"></span><span class="stat-label">This week</span></div>
+        </div>
       </div>
-      <div class="col-6 col-lg-3">
+      <div class="col-6 col-xl-3 stagger-in" style="--i: 3">
         <a class="stat stat-link lift" routerLink="/appointments" [queryParams]="{ status: 'booked', date_to: yesterday }">
-          <span class="stat-label">Notes to write</span>
-          <span class="stat-number" [appCountUp]="toReview.length"></span>
+          <span class="stat-icon icon-amber"><i class="bi bi-journal-medical" aria-hidden="true"></i></span>
+          <div><span class="stat-number" [appCountUp]="toReview.length"></span><span class="stat-label">Notes to write</span></div>
         </a>
       </div>
     </div>
 
     <div class="row g-4">
 
-      <!-- LEFT: today's list (or what's coming up if today is empty) -->
-      <div class="col-lg-8">
-        <section class="tm-card p-0" aria-labelledby="list-title">
+      <!-- ===== LEFT ===== -->
+      <div class="col-xl-8 d-grid gap-4 align-content-start">
+
+        <!-- TODAY -->
+        <section class="tm-card p-0" aria-labelledby="today-title">
           <div class="list-head">
-            <h2 id="list-title" class="h6 m-0">
-              {{ todays.length ? "Today's appointments" : 'Coming up' }}
+            <h2 id="today-title" class="h6 m-0">
+              <i class="bi bi-sun" aria-hidden="true"></i> Today's appointments
             </h2>
-            <a routerLink="/appointments">View all</a>
+            <a routerLink="/appointments" [queryParams]="{ date_from: today, date_to: today }">View all</a>
           </div>
-
-          @if (todays.length == 0 && upcoming.length == 0) {
-            <p class="empty">
-              <i class="bi bi-calendar2-x" aria-hidden="true"></i>
-              No booked appointments. Patients can book you on your working days.
-            </p>
+          @if (todays.length == 0) {
+            <p class="empty"><i class="bi bi-cup-hot" aria-hidden="true"></i> No appointments today.</p>
           }
-
           <ul class="appt-list">
-            @for (a of (todays.length ? todays : upcoming.slice(0, 6)); track a._id; let i = $index) {
-              <!-- rows fade in one after another (80ms apart) -->
+            @for (a of todays; track a._id; let i = $index) {
               <li class="stagger-in" [style.--i]="i">
                 <a class="appt-row" routerLink="/appointments"
                    [queryParams]="{ date_from: a.appointment.date, date_to: a.appointment.date }">
-                  <span class="appt-time">
-                    {{ a.appointment.time_slot }}
-                    @if (!todays.length) {
-                      <span class="appt-day">{{ a.appointment.date | date: 'EEE d MMM' }}</span>
-                    }
-                  </span>
+                  <span class="appt-time">{{ a.appointment.time_slot }}</span>
                   <span class="avatar avatar-sm" aria-hidden="true">{{ initials(a.patient.name) }}</span>
                   <span class="appt-main">
                     <span class="appt-patient">{{ a.patient.name }}</span>
@@ -83,14 +88,135 @@
             }
           </ul>
         </section>
+
+        <!-- COMING UP (after today) -->
+        <section class="tm-card p-0" aria-labelledby="coming-title">
+          <div class="list-head">
+            <h2 id="coming-title" class="h6 m-0">
+              <i class="bi bi-calendar-event" aria-hidden="true"></i> Coming up
+            </h2>
+            <a routerLink="/appointments" [queryParams]="{ status: 'booked' }">View all booked</a>
+          </div>
+          @if (comingUp().length == 0) {
+            <p class="empty"><i class="bi bi-calendar2-x" aria-hidden="true"></i> Nothing booked after today yet.</p>
+          }
+          <ul class="appt-list">
+            @for (a of comingUp(); track a._id; let i = $index) {
+              <li class="stagger-in" [style.--i]="i">
+                <a class="appt-row" routerLink="/appointments"
+                   [queryParams]="{ date_from: a.appointment.date, date_to: a.appointment.date }">
+                  <span class="date-box" aria-hidden="true">
+                    <span class="date-day">{{ a.appointment.date | date: 'd' }}</span>
+                    <span class="date-month">{{ a.appointment.date | date: 'MMM' }}</span>
+                  </span>
+                  <span class="appt-main">
+                    <span class="appt-patient">{{ a.patient.name }}</span>
+                    <span class="appt-note">
+                      <span class="visually-hidden">{{ a.appointment.date | date: 'EEEE d MMMM' }}, </span>
+                      {{ a.appointment.date | date: 'EEE' }} {{ a.appointment.time_slot }} · {{ symptomPreview(a) }}
+                    </span>
+                  </span>
+                  <span class="appt-type">
+                    <i class="bi" [class.bi-camera-video]="a.appointment.type == 'video'"
+                       [class.bi-telephone]="a.appointment.type != 'video'" aria-hidden="true"></i>
+                    {{ a.appointment.type == 'video' ? 'Video' : 'Phone' }}
+                  </span>
+                </a>
+              </li>
+            }
+          </ul>
+        </section>
+        <!-- ===== MY PATIENTS + their history with me ===== -->
+        <section class="tm-card p-0" aria-labelledby="patients-title">
+          <div class="list-head flex-wrap gap-2">
+            <h2 id="patients-title" class="h6 m-0">
+              <i class="bi bi-people" aria-hidden="true"></i> My patients
+              <span class="count-pill">{{ patients.length }}</span>
+            </h2>
+            <div class="search-box">
+              <i class="bi bi-search" aria-hidden="true"></i>
+              <label for="patient-search" class="visually-hidden">Search patients by name</label>
+              <input id="patient-search" type="search" class="form-control form-control-sm"
+                     placeholder="Search patients" #searchBox (input)="patientSearch = searchBox.value">
+            </div>
+          </div>
+
+          @if (filteredPatients().length == 0) {
+            <p class="empty">No patients found.</p>
+          }
+
+          <ul class="patient-list">
+            @for (p of filteredPatients(); track p.key) {
+              <li>
+                <button type="button" class="patient-row" (click)="togglePatient(p.key)"
+                        [attr.aria-expanded]="openPatient == p.key" [attr.aria-controls]="'history-' + p.key">
+                  <span class="avatar avatar-sm" aria-hidden="true">{{ initials(p.name) }}</span>
+                  <span class="appt-main">
+                    <span class="appt-patient">{{ p.name }}</span>
+                    <span class="appt-note">{{ p.email }}</span>
+                  </span>
+                  <span class="p-fact">
+                    <span class="p-label">Visits</span>{{ p.visits.length }}
+                  </span>
+                  <span class="p-fact">
+                    <span class="p-label">Last visit</span>{{ p.lastVisit ? (p.lastVisit.appointment.date | date: 'd MMM y') : '–' }}
+                  </span>
+                  <span class="p-fact p-wide">
+                    <span class="p-label">Last diagnosis</span>{{ p.lastDiagnosis || '–' }}
+                  </span>
+                  <span class="p-fact">
+                    <span class="p-label">Next</span>{{ p.next ? (p.next.appointment.date | date: 'd MMM') : '–' }}
+                  </span>
+                  <i class="bi bi-chevron-down p-arrow" [class.open]="openPatient == p.key" aria-hidden="true"></i>
+                </button>
+
+                <!-- HISTORY: every consultation this patient had with me, newest first -->
+                @if (openPatient == p.key) {
+                  <ol class="history" [id]="'history-' + p.key">
+                    @for (v of p.visits; track v._id) {
+                      <li class="h-item">
+                        <span class="h-dot h-{{ v.appointment.status }}" aria-hidden="true"></span>
+                        <div class="flex-grow-1">
+                          <div class="d-flex flex-wrap justify-content-between gap-2">
+                            <strong>{{ v.appointment.date | date: 'EEE d MMM y' }} · {{ v.appointment.time_slot }}</strong>
+                            <span class="chip chip-{{ v.appointment.status == 'completed' ? 'completed' : 'upcoming' }}">{{ v.appointment.status }}</span>
+                          </div>
+                          <p class="h-line">
+                            <i class="bi bi-thermometer-half" aria-hidden="true"></i>
+                            {{ symptomPreview(v) }}
+                          </p>
+                          @if (v.consultation_notes?.diagnosis) {
+                            <p class="h-line">
+                              <i class="bi bi-journal-medical" aria-hidden="true"></i>
+                              <strong>Diagnosis:</strong> {{ v.consultation_notes.diagnosis }}
+                            </p>
+                          }
+                          @if (v.prescriptions?.length) {
+                            <p class="h-line">
+                              <i class="bi bi-capsule" aria-hidden="true"></i>
+                              @for (rx of v.prescriptions; track $index; let last = $last) {
+                                {{ rx.medicine }} {{ rx.dosage }}{{ last ? '' : ', ' }}
+                              }
+                            </p>
+                          }
+                        </div>
+                      </li>
+                    }
+                  </ol>
+                }
+              </li>
+            }
+          </ul>
+        </section>
       </div>
 
-      <!-- RIGHT: next appointment + working days -->
-      <div class="col-lg-4 d-grid gap-4 align-content-start">
+      <!-- ===== RIGHT ===== -->
+      <div class="col-xl-4 d-grid gap-4 align-content-start">
 
-        @if (nextAppointment(); as next) {
-          <section class="next-card stagger-in" style="--i: 2" aria-labelledby="next-title">
-            <h2 id="next-title" class="next-eyebrow">Next appointment</h2>
+        <!-- NEXT APPOINTMENT (or a calm empty card) -->
+        <section class="next-card stagger-in" style="--i: 2" aria-labelledby="next-title">
+          <h2 id="next-title" class="next-eyebrow">Next appointment</h2>
+          @if (nextAppointment(); as next) {
             <div class="d-flex align-items-center gap-3 mb-3">
               <span class="avatar next-avatar" aria-hidden="true">{{ initials(next.patient.name) }}</span>
               <div>
@@ -101,16 +227,60 @@
                 </p>
               </div>
             </div>
-            <p class="next-symptoms">
-              <span class="visually-hidden">Symptoms: </span>{{ symptomPreview(next) }}
-            </p>
+            <p class="next-symptoms"><span class="visually-hidden">Symptoms: </span>{{ symptomPreview(next) }}</p>
             <a class="btn btn-light w-100" routerLink="/appointments"
                [queryParams]="{ date_from: next.appointment.date, date_to: next.appointment.date }">
               <i class="bi bi-folder2-open" aria-hidden="true"></i> Open appointment
             </a>
-          </section>
-        }
+          } @else {
+            <p class="next-name">You're all caught up</p>
+            <p class="next-meta mb-0">No booked appointments from now on. Patients can book you on your working days.</p>
+          }
+        </section>
 
+        <!-- THIS WEEK: appointments per day -->
+        <section class="tm-card" aria-labelledby="week-title">
+          <h2 id="week-title" class="h6">This week</h2>
+          <p class="visually-hidden">
+            @for (d of weekDays; track d; let i = $index) { {{ d }}: {{ weekBars[i] }}. }
+          </p>
+          <div class="week-chart" aria-hidden="true">
+            @for (d of weekDays; track d; let i = $index) {
+              <div class="week-col">
+                <span class="week-num">{{ weekBars[i] }}</span>
+                <span class="week-track">
+                  <span class="week-bar" [class.on]="worksOn(d)"
+                        [style.height.%]="weekBars[i] / maxWeekBar() * 100"></span>
+                </span>
+                <span class="week-day">{{ d.charAt(0) }}</span>
+              </div>
+            }
+          </div>
+        </section>
+
+        <!-- NOTES TO WRITE -->
+        <section class="tm-card" aria-labelledby="notes-title">
+          <h2 id="notes-title" class="h6">
+            <i class="bi bi-journal-medical" aria-hidden="true"></i> Notes to write
+          </h2>
+          @if (toReview.length == 0) {
+            <p class="small text-muted mb-0">All done – every past appointment has notes.</p>
+          } @else {
+            <ul class="todo-list">
+              @for (a of toReview.slice(0, 4); track a._id) {
+                <li>
+                  <a routerLink="/appointments"
+                     [queryParams]="{ date_from: a.appointment.date, date_to: a.appointment.date }">
+                    <strong>{{ a.patient.name }}</strong>
+                    <span>{{ a.appointment.date | date: 'd MMM' }} · {{ a.appointment.time_slot }}</span>
+                  </a>
+                </li>
+              }
+            </ul>
+          }
+        </section>
+
+        <!-- MY WORKING DAYS -->
         <section class="tm-card" aria-labelledby="days-title">
           <h2 id="days-title" class="h6">My working days</h2>
           <ul class="day-row" aria-label="Days you work">
@@ -130,6 +300,7 @@
         </section>
 
       </div>
+
     </div>
   }
 </div>

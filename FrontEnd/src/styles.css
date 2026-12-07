@@ -350,7 +350,14 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
 
 /* every page gets space above the footer - except the home page,
    whose last section (FAQ) runs straight into the footer */
+/* the footer always sits at the BOTTOM of the window, even on short pages */
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
 main {
+  flex: 1;
   padding-bottom: 96px;
 }
 main:has(app-home) {
