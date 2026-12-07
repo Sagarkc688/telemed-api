@@ -24,6 +24,9 @@ export class BookAppointment {
   errorMessage: string = '';
 
   dates: { iso: string, date: Date }[] = [];
+  history: any[] = [];          // MY consultations with THIS doctor, newest first
+  historyLoaded: boolean = false;
+  today = toIsoDate(new Date());
   timeSlots = TIME_SLOTS;
   bookingForm: any;
 
@@ -58,8 +61,44 @@ export class BookAppointment {
         // only the days this doctor works
         this.dates = nextWorkingDates(doctor.available_days)
                        .map(date => ({ iso: toIsoDate(date), date: date }));
+        this.loadHistory();
       }
     });
+  }
+
+  // a logged-in PATIENT: find my past + upcoming appointments with this doctor
+  // (the API only returns my own consultations, so we just keep this doctor's ones)
+  loadHistory() {
+    if (this.auth.user()?.role != 'patient') {
+      return;
+    }
+    this.telemedApi.getConsultations(1, 50).subscribe({
+      next: (data) => {
+        this.history = data
+          .filter(c => c.doctor?.doctor_id == this.doctor.doctor_id)
+          .sort((a, b) => (b.appointment.date + b.appointment.time_slot)
+                            .localeCompare(a.appointment.date + a.appointment.time_slot));
+        // fill in my name from my last booking, so I don't type it again
+        const lastName = data[0]?.patient?.name;
+        if (lastName && !this.bookingForm.value.patient_name) {
+          this.bookingForm.patchValue({ patient_name: lastName });
+        }
+        this.historyLoaded = true;
+      },
+      error: () => this.history = []
+    });
+  }
+
+  // REMINDER: booked appointments with this doctor that are still to come (soonest first)
+  upcoming() {
+    return this.history
+      .filter(c => c.appointment.status == 'booked' && c.appointment.date >= this.today)
+      .reverse();
+  }
+
+  // past visits (everything that isn't still to come)
+  pastVisits() {
+    return this.history.filter(c => !(c.appointment.status == 'booked' && c.appointment.date >= this.today));
   }
 
   isInvalid(control: string) {

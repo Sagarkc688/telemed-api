@@ -88,3 +88,104 @@ fieldset {
   border: 4px solid var(--tm-mint);
   box-shadow: 0 8px 16px rgba(19, 78, 74, 0.18);
 }
+/* ===== About the doctor ===== */
+.about {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--tm-border);
+  text-align: left;
+}
+.side-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.side-title i {
+  color: var(--tm-brand);
+}
+.about p {
+  color: var(--tm-muted);
+  font-size: 0.95rem;
+}
+.facts {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+}
+.facts i {
+  width: 20px;
+  color: var(--tm-brand);
+}
+
+/* ===== my history with this doctor ===== */
+.history-card {
+  padding: 22px;
+  background: white;
+  border: 1px solid var(--tm-border);
+  border-radius: 18px;
+  box-shadow: var(--tm-shadow);
+}
+.history {
+  display: grid;
+  gap: 0;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.history li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--tm-border);
+}
+.h-note {
+  color: var(--tm-muted);
+  font-size: 0.88rem;
+}
+.h-status {
+  padding: 1px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.h-completed { background: #dcfce7; color: #166534; }
+.h-cancelled { background: #f1f3f2; color: #4b5563; }
+.h-booked,
+.h-pending   { background: var(--tm-mint); color: var(--tm-brand); }
+
+/* ===== reminder ===== */
+.reminder {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding: 16px 20px;
+  border: 1px solid #f5d58a;
+  border-left: 5px solid var(--tm-amber);
+  border-radius: 14px;
+  background: #fff8e6;
+  color: #3f3a2c;
+}
+.reminder-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--tm-amber);
+  color: var(--tm-footer);
+  font-size: 1.15rem;
+}
+
+
+.history-empty {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--tm-muted);
+}

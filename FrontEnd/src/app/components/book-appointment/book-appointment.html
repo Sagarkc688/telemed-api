@@ -25,8 +25,8 @@
   } @else {
     <div class="row g-4 mt-1">
 
-      <!-- LEFT: who you're booking with -->
-      <div class="col-lg-4">
+      <!-- LEFT: who you're booking with + your history with them -->
+      <div class="col-lg-4 d-grid gap-4 align-content-start">
         <div class="doctor-summary">
           <img class="summary-photo" [src]="doctorData.doctorImage(doctor.doctor_id)"
                alt="" width="104" height="104" (error)="doctorData.useFallbackImage($event)">
@@ -36,11 +36,74 @@
             <i class="bi bi-hospital" aria-hidden="true"></i>
             {{ doctor.clinic.name }}, {{ doctor.clinic.city }}
           </p>
+
+          <!-- ABOUT - written from the doctor's real data -->
+          <div class="about">
+            <h2 class="side-title">About</h2>
+            <p>{{ doctorData.doctorAbout(doctor) }}</p>
+            <ul class="facts">
+              <li><i class="bi bi-award" aria-hidden="true"></i> {{ doctor.years_experience }} years' experience</li>
+              <li><i class="bi bi-calendar-week" aria-hidden="true"></i> Works {{ doctorData.sortDays(doctor.available_days) }}</li>
+              <li><i class="bi bi-camera-video" aria-hidden="true"></i> Video and phone appointments</li>
+              <li>
+                @if (doctor.accepting_patients) {
+                  <i class="bi bi-check-circle text-success" aria-hidden="true"></i> Taking new patients
+                } @else {
+                  <i class="bi bi-x-circle" aria-hidden="true"></i> Not taking new patients
+                }
+              </li>
+            </ul>
+          </div>
         </div>
+
+        <!-- MY HISTORY with this doctor (patients only, real consultations) -->
+        @if (pastVisits().length) {
+          <section class="history-card" aria-labelledby="history-title">
+            <h2 id="history-title" class="side-title">
+              <i class="bi bi-clock-history" aria-hidden="true"></i> Your history with {{ doctor.name }}
+            </h2>
+            <ol class="history">
+              @for (c of pastVisits().slice(0, 4); track c._id) {
+                <li>
+                  <div class="d-flex justify-content-between gap-2">
+                    <strong>{{ c.appointment.date | date: 'd MMM y' }}</strong>
+                    <span class="h-status h-{{ c.appointment.status }}">{{ c.appointment.status | titlecase }}</span>
+                  </div>
+                  <span class="h-note">
+                    {{ c.consultation_notes?.diagnosis || (c.appointment.type == 'video' ? 'Video' : 'Phone') + ' appointment' }}
+                  </span>
+                </li>
+              }
+            </ol>
+            <a routerLink="/appointments" class="small fw-semibold">See all my appointments</a>
+          </section>
+        } @else if (historyLoaded) {
+          <!-- a patient who has never seen this doctor -->
+          <section class="history-card history-empty">
+            <span class="icon-circle" aria-hidden="true"><i class="bi bi-person-plus"></i></span>
+            <div>
+              <h2 class="side-title mb-1">First appointment</h2>
+              <p class="mb-0">You haven't had an appointment with {{ doctor.name }} before.</p>
+            </div>
+          </section>
+        }
       </div>
 
       <!-- RIGHT: the form -->
       <div class="col-lg-8">
+        <!-- REMINDER: you already have an appointment with this doctor -->
+        @if (upcoming().length) {
+          <div class="reminder" role="status">
+            <span class="reminder-icon" aria-hidden="true"><i class="bi bi-bell"></i></span>
+            <div>
+              <strong>Reminder:</strong> you already have
+              {{ upcoming()[0].appointment.type == 'video' ? 'a video' : 'a phone' }} appointment with {{ doctor.name }}
+              on <strong>{{ upcoming()[0].appointment.date | date: 'EEEE d MMMM' }} at {{ upcoming()[0].appointment.time_slot }}</strong>.
+              <a routerLink="/appointments" class="d-block mt-1 fw-semibold">View or reschedule it</a>
+            </div>
+          </div>
+        }
+
         @if (auth.user()?.role == 'doctor') {
           <div class="alert alert-info">Doctors can't book appointments. Please log in as a patient.</div>
         } @else if (!doctor.accepting_patients) {
