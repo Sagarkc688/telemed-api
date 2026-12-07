@@ -44,8 +44,9 @@ export class TelemedApi {
 
   // GET /doctors/nearby?lat=54.597&lng=-5.930&distance=25&specialty=Cardiology
   // the API sorts nearest first and adds distance_km to each doctor
-  getNearbyDoctors(lat: number, lng: number, distance: number, specialty: string = '') {
-    const params = this.toParams({ lat: lat, lng: lng, distance: distance, specialty: specialty });
+  getNearbyDoctors(lat: number, lng: number, distance: number, specialty: string = '', filters: any = {}) {
+    // filters = optional extra querystring values, e.g. { name: 'wil', accepting: 'true' }
+    const params = this.toParams({ lat: lat, lng: lng, distance: distance, specialty: specialty, ...filters });
     return this.http.get<any[]>(this.apiUrl + '/doctors/nearby', { params });
   }
 

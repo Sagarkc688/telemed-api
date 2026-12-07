@@ -1,138 +1,129 @@
+/* ===== filter bar: one white card, fields side by side ===== */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px;
+  background: white;
+  border: 1px solid var(--tm-border);
+  border-radius: 12px;
+  box-shadow: var(--tm-shadow);
+}
+.fb-field {
+  flex: 1 1 180px;
+}
+.fb-search {
+  flex: 2 1 240px;
+}
+.fb-small {
+  flex: 0 1 110px;
+}
+.fb-field .form-label {
+  margin-bottom: 4px;
+}
+
+/* search box with a magnifier inside */
+.input-icon {
+  position: relative;
+}
+.input-icon i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--tm-muted);
+}
+.input-icon .form-control {
+  padding-left: 36px;
+}
+.locate-btn {
+  flex-shrink: 0;
+}
+
+/* count + toggle */
+.results-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 16px;
+  color: var(--tm-muted);
+}
+.results-row strong {
+  color: var(--tm-text);
+}
+
+/* ===== doctor card: white, left-aligned, equal heights ===== */
 .doctor-card {
   display: flex;
   flex-direction: column;
+  gap: 16px;
   height: 100%;
+  padding: 20px;
   background: white;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow:
-    0 1px 2px rgba(19, 78, 74, 0.06),
-    0 4px 8px rgba(19, 78, 74, 0.06),
-    0 12px 24px rgba(19, 78, 74, 0.08);
-  transition: transform 0.2s ease-out, box-shadow 0.2s;
+  border: 1px solid var(--tm-border);
+  border-radius: 12px;
 }
 .doctor-card:hover {
-  box-shadow:
-    0 2px 4px rgba(19, 78, 74, 0.08),
-    0 12px 24px rgba(19, 78, 74, 0.12),
-    0 24px 48px rgba(19, 78, 74, 0.16);
+  border-color: #c9d6d2;       /* the lift + shadow come from .lift in styles.css */
 }
-/* keyboard users get a lift instead of the tilt */
-.doctor-card:focus-within {
-  transform: translateY(-4px);
-}
-
-/* teal band at the top */
-.card-band {
-  position: relative;
-  height: 76px;
-}
-.band-icon {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.25));
-}
-
-/* round photo overlapping the band */
-.doctor-photo {
-  position: relative;
-  display: block;
-  width: 104px;
-  height: 104px;
-  margin: -52px auto 0;
-  object-fit: cover;
-  border-radius: 50%;
-  background: var(--tm-mint);
-  border: 4px solid white;
-  box-shadow: 0 8px 16px rgba(19, 78, 74, 0.18);
-}
-
-.card-content {
-  flex-grow: 1;              /* pushes the buttons to the bottom */
-  padding: 10px 20px 0;
-  text-align: center;
+.min-w-0 {
+  min-width: 0;
 }
 .doctor-name {
-  margin: 8px 0 6px;
-  font-size: 1.1rem;
-  font-weight: 700;
+  margin-bottom: 4px;
+  font-size: 1rem;
 }
 
 .doctor-facts {
   display: grid;
   gap: 6px;
-  margin: 14px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
-  text-align: left;
-  font-size: 0.9rem;
-  color: #374151;
+  color: var(--tm-muted);
+  font-size: 0.875rem;
 }
 .doctor-facts i {
-  margin-right: 6px;
+  width: 16px;
+  margin-right: 4px;
   color: var(--tm-primary);
 }
 
-.card-actions {
+/* footer of the card always sits at the bottom, same height whether accepting or not */
+.card-foot {
   display: flex;
+  justify-content: space-between;
+  align-items: center;
   gap: 8px;
-  padding: 16px 20px 20px;
+  min-height: 56px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--tm-border);
 }
-.card-actions .btn,
-.unavailable {
-  flex: 1;                   /* both take equal width */
+.next-label {
+  display: block;
+  color: var(--tm-muted);
+  font-size: 0.75rem;
 }
-.unavailable {
-  padding: 5px 8px;
-  border-radius: 8px;
-  background: #f1f5f4;
-  color: #4b5563;
-  font-size: 0.85rem;
-  text-align: center;
-}
-
-/* doctor's photo in the header */
-.avatar-img {
-  flex-shrink: 0;
-  width: 104px;
-  height: 104px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 4px solid white;
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-}
-
-/* the "About" paragraph */
-.about-text {
-  margin-bottom: 24px;
-  line-height: 1.6;
-  color: #374151;
-}
-
-/* ===== search panel ===== */
-.search-panel {
-  margin-bottom: 8px;
-  padding: 20px;
-  background: white;
-  border: 1px solid #e2ece9;
-  border-radius: 16px;
-  box-shadow: 0 2px 8px rgba(19, 78, 74, 0.06);
-}
-.search-panel .form-label {
-  font-weight: 600;
+.next-value {
   font-size: 0.9rem;
 }
-.near-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px dashed #d5e5e1;
+.not-taking {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #f1f3f2;
+  color: #4b5563;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
-.doctor-facts .distance {
-  font-weight: 700;
-  color: var(--tm-dark);
+
+.empty {
+  padding: 48px 16px;
+  background: white;
+  border: 1px dashed var(--tm-border);
+  border-radius: 12px;
+  color: var(--tm-muted);
+  text-align: center;
 }

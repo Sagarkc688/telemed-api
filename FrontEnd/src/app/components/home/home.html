@@ -1,41 +1,214 @@
-<!-- HERO -->
+<!-- DOCTORS see their own dashboard here; patients and guests see the normal home page -->
+@if (auth.user()?.role == 'doctor') {
+  <app-doctor-dashboard />
+} @else {
+
+<!-- ===== HERO - fills the screen like a cover page ===== -->
 <section class="hero">
-  <div class="container py-5">
-    <div class="row align-items-center g-5">
+  <div class="container">
+    <div class="hero-grid">
 
-      <div class="col-lg-6">
-        <span class="hero-tag">
-          <i class="bi bi-camera-video" aria-hidden="true"></i> Online appointments
+      <!-- COLUMN 1: text - each part fades up 80ms after the one before (--i) -->
+      <div class="hero-text">
+        <span class="hero-tag stagger-in" style="--i: 0">
+          <i class="bi bi-activity" aria-hidden="true"></i> Your health, our priority
         </span>
-        <h1 class="hero-title">
-          Feeling unwell?<br>
-          <span>Talk to a doctor today.</span>
+        <h1 class="hero-title stagger-in" style="--i: 1">
+          See a doctor today, <span class="accent">by video or phone.</span>
         </h1>
-        <p class="hero-lead">See a GP or specialist by video or phone, without leaving home.</p>
-        <a routerLink="/doctors" class="btn btn-tm btn-lg hero-btn">Find a doctor</a>
-
-        <ul class="hero-stats">
-          <li><strong>{{ doctorData.filterDoctors().length }}</strong> doctors</li>
-          <li><strong>{{ specialties.length }}</strong> specialties</li>
-          <li><strong>Video</strong> or phone</li>
-        </ul>
+        <p class="hero-lead stagger-in" style="--i: 2">
+          Book a GP or specialist across Northern Ireland in minutes, share your symptoms
+          beforehand and manage all your appointments in one place.
+        </p>
+        <div class="hero-actions stagger-in" style="--i: 3">
+          <a routerLink="/doctors" class="btn btn-tm btn-lg">
+            Find a doctor <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a routerLink="/" fragment="how" class="how-link">
+            <span class="play" aria-hidden="true"><i class="bi bi-play-fill"></i></span> How it works
+          </a>
+        </div>
       </div>
 
-      <div class="col-lg-6">
-        <div class="hero-visual" appReveal [revealDelay]="200">
-          <img src="images/hero-doctor.jpg" class="hero-photo"
-               alt="A smiling doctor talking to a patient on a video call">
+      <!-- COLUMN 2: the photo on a soft teal circle -->
+      <div class="hero-visual">
+        <span class="blob" aria-hidden="true"></span>
+        <img src="images/hero-doctor.jpg" class="hero-photo" width="640" height="460"
+             alt="A doctor talking to a patient during a remote consultation">
+        <!-- floating facts (true for every appointment) -->
+        <span class="float-chip chip-heart" aria-hidden="true"><i class="bi bi-heart-pulse-fill"></i></span>
+        <span class="float-chip chip-info" aria-hidden="true">
+          <span class="icon-circle icon-sm"><i class="bi bi-camera-video"></i></span>
+          <span><strong>Video or phone</strong><small>You choose when booking</small></span>
+        </span>
+      </div>
 
-          <!-- decoration only - screen readers skip it -->
-          <div class="float-card" aria-hidden="true">
-            <img src="images/3d/video-camera.png" alt="" width="44" height="44">
-            <div>
-              <strong>Video consultation</strong>
-              <span class="d-block small"><span class="live-dot"></span> Doctor online now</span>
-            </div>
+      <!-- COLUMN 3: booking card = the quick search (goes to Find a doctor with the choices in the URL) -->
+      <form class="booking-card stagger-in" style="--i: 3" (submit)="$event.preventDefault(); search()"
+            role="search" aria-labelledby="book-title">
+        <div class="d-flex align-items-start gap-3 mb-4">
+          <span class="icon-circle"><i class="bi bi-calendar2-plus" aria-hidden="true"></i></span>
+          <div>
+            <h2 id="book-title" class="h5 mb-1">Book an appointment</h2>
+            <p class="small text-muted mb-0">Find the right doctor for your needs</p>
           </div>
-          <img src="images/3d/cardiology.png" class="float-icon icon-heart" alt="" aria-hidden="true">
-          <img src="images/3d/pill.png" class="float-icon icon-pill" alt="" aria-hidden="true">
+        </div>
+
+        <label for="qs-spec" class="form-label">Specialty</label>
+        <select id="qs-spec" class="form-select mb-3" #qsSpec (change)="searchSpecialty = qsSpec.value">
+          <option value="">All specialties</option>
+          @for (s of specialties; track s.name) { <option [value]="s.name">{{ s.name }}</option> }
+        </select>
+
+        <label for="qs-city" class="form-label">Location</label>
+        <select id="qs-city" class="form-select mb-4" #qsCity (change)="searchCity = qsCity.value">
+          <option value="">Anywhere in NI</option>
+          @for (t of towns(); track t) { <option [value]="t">{{ t }}</option> }
+        </select>
+
+        <button type="submit" class="btn btn-tm btn-lg w-100">
+          Find a doctor <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </button>
+
+        <!-- bottom of the card: a patient's REAL next appointment, otherwise a short promise -->
+        @if (nextAppointment) {
+          <a class="card-foot next-appt" routerLink="/appointments">
+            <span class="icon-circle"><i class="bi bi-calendar-event" aria-hidden="true"></i></span>
+            <span>
+              <span class="foot-label">Your next appointment</span>
+              <strong class="d-block">
+                {{ nextAppointment.appointment.date | date: 'EEE d MMM' }}, {{ nextAppointment.appointment.time_slot }}
+              </strong>
+              <span class="foot-label">with {{ nextAppointment.doctor.name }}</span>
+            </span>
+          </a>
+        } @else {
+          <div class="card-foot">
+            <span class="shield" aria-hidden="true"><i class="bi bi-shield-plus"></i></span>
+            <p class="mb-0"><strong>GMC-registered doctors</strong><br>
+              <span class="foot-label">Free to book · cancel any time</span></p>
+          </div>
+        }
+      </form>
+
+      <!-- STATS: three cards under the text and photo - count up from 0, all from the API -->
+      <dl class="hero-stats stagger-in" style="--i: 4">
+        <div class="stat-card">
+          <span class="icon-circle icon-lg"><i class="bi bi-person-badge" aria-hidden="true"></i></span>
+          <div><dt><span [appCountUp]="count()"></span></dt><dd>GPs and specialists</dd></div>
+        </div>
+        <div class="stat-card">
+          <span class="icon-circle icon-lg"><i class="bi bi-plus-square" aria-hidden="true"></i></span>
+          <div><dt><span [appCountUp]="specialties.length"></span></dt><dd>Specialties</dd></div>
+        </div>
+        <div class="stat-card">
+          <span class="icon-circle icon-lg"><i class="bi bi-geo-alt" aria-hidden="true"></i></span>
+          <div><dt><span [appCountUp]="loaded ? towns().length : '…'"></span> towns</dt><dd>Health centres covered</dd></div>
+        </div>
+      </dl>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS (white band, edge to edge) ===== -->
+<section class="band band-white section-anchor" id="how">
+  <div class="container">
+    <div appReveal>
+      <span class="eyebrow">How it works</span>
+      <h2 class="section-title">Three steps to your appointment</h2>
+      <p class="section-intro">From choosing a doctor to talking with them – it only takes a few minutes.</p>
+    </div>
+
+    <ol class="steps">
+      @for (step of steps; track step.title; let i = $index) {
+        <li class="step-card lift" appReveal [revealDelay]="i * 80">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <span class="step-icon"><i class="bi {{ step.icon }}" aria-hidden="true"></i></span>
+            <span class="step-number" aria-hidden="true">0{{ i + 1 }}</span>
+          </div>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.text }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<!-- ===== SPECIALTIES (soft mint band) ===== -->
+<section class="band band-mint section-anchor" id="specialties">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4" appReveal>
+      <div>
+        <span class="eyebrow">Specialties</span>
+        <h2 class="section-title mb-2">What do you need help with?</h2>
+        <p class="section-intro mb-0 mt-0">Choose a specialty to see the doctors who can help.</p>
+      </div>
+      <a routerLink="/doctors" class="view-all">View all doctors <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </div>
+
+    <div class="row g-4">
+      @for (specialty of specialties; track specialty.name; let i = $index) {
+        <div class="col-sm-6 col-lg-4" appReveal [revealDelay]="i * 80">
+          <a class="specialty-tile lift" [routerLink]="['/doctors']" [queryParams]="{ specialty: specialty.name }">
+            <!-- each specialty has its own soft tint + darker icon (icons are decoration; the name is written) -->
+            <span class="icon-circle" [style.background]="specialty.tint" [style.color]="specialty.colour">
+              <i class="bi {{ specialty.icon }}" aria-hidden="true"></i>
+            </span>
+            <span class="tile-body">
+              <span class="tile-name">{{ specialty.name }}</span>
+              <span class="tile-text">{{ specialty.text }} · {{ count(specialty.name) }} doctors</span>
+            </span>
+            <i class="bi bi-chevron-right tile-arrow" aria-hidden="true"></i>
+          </a>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQS (white band, runs straight into the footer) ===== -->
+<section class="band faq-band" id="faq">
+  <div class="container">
+    <div class="row g-5">
+
+      <div class="col-lg-4" appReveal>
+        <span class="eyebrow">FAQs</span>
+        <h2 class="section-title">Common questions</h2>
+        <p class="text-muted">
+          Can't find an answer? Add your question to your symptom note when you book, and your
+          doctor will cover it.
+        </p>
+
+        <!-- teal help card - fills the space under the intro -->
+        <div class="help-card">
+          <span class="help-icon"><i class="bi bi-chat-dots" aria-hidden="true"></i></span>
+          <h3 class="h5 text-white">Still have a question?</h3>
+          <p>Our team replies within one working day.</p>
+          <a routerLink="/info" fragment="contact" class="btn help-btn">Contact us</a>
+        </div>
+      </div>
+
+      <div class="col-lg-8" appReveal [revealDelay]="80">
+        <div class="faq-list">
+          @for (faq of faqs(); track faq.q; let i = $index) {
+            <div class="faq-item" [class.open]="openFaq == i">
+              <h3 class="m-0">
+                <button type="button" class="faq-button" (click)="toggleFaq(i)"
+                        [attr.aria-expanded]="openFaq == i" [attr.aria-controls]="'faq-' + i">
+                  <span class="flex-grow-1">{{ faq.q }}</span>
+                  <!-- two bars: the upright one turns flat when open, so + becomes - -->
+                  <span class="plus-minus" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <!-- always in the page so the height can animate; hidden from screen readers when closed -->
+              <div class="faq-panel" [id]="'faq-' + i" [attr.aria-hidden]="openFaq != i">
+                <div class="faq-panel-inner">
+                  <p class="faq-answer">{{ faq.a }}</p>
+                </div>
+              </div>
+            </div>
+          }
         </div>
       </div>
 
@@ -43,127 +216,4 @@
   </div>
 </section>
 
-<!-- HOW IT WORKS -->
-<section class="container pt-5">
-  <h2 class="section-heading text-center">How it works</h2>
-  <p class="text-muted text-center mb-4">See a doctor in three easy steps.</p>
-
-  <ol class="steps">
-    <li class="step-card" appTilt appReveal [revealDelay]="300">
-      <span class="step-number" aria-hidden="true">1</span>
-      <img src="images/3d/search.png" alt="" width="80" height="80">
-      <h3>Choose a doctor</h3>
-      <p>Pick what you need help with, or browse all {{ doctorData.filterDoctors().length }} doctors.</p>
-    </li>
-    <li class="step-card" appTilt>
-      <span class="step-number" aria-hidden="true">2</span>
-      <img src="images/3d/calendar.png" alt="" width="80" height="80">
-      <h3>Book a time</h3>
-      <p>Choose a day your doctor works and a time that suits you.</p>
-    </li>
-        <li class="step-card" appTilt appReveal [revealDelay]="150">
-      <span class="step-number" aria-hidden="true">3</span>
-      <img src="images/3d/laptop.png" alt="" width="80" height="80">
-      <h3>Talk by video or phone</h3>
-      <p>Add your symptoms beforehand, then your doctor calls you at the booked time.</p>
-    </li>
-  </ol>
-</section>
-
-<!-- SPECIALTIES -->
-<section class="container py-5">
-  <h2 class="section-heading">What do you need help with?</h2>
-  <p class="text-muted mb-4">Choose a specialty to see doctors who can help.</p>
-
-  <div class="row g-4">
-    @for (specialty of specialties; track specialty.name) {
-      <div class="col-md-6 col-lg-4" appReveal [revealDelay]="$index * 80">
-        <a appTilt
-           class="specialty-tile {{ doctorData.specialtyClass(specialty.name) }}"
-           [routerLink]="['/doctors']"
-           [queryParams]="{ specialty: specialty.name }">
-          <img class="tile-img" [src]="doctorData.specialtyImage(specialty.name)"
-               alt="" width="60" height="60">
-          <span class="tile-body">
-            <span class="tile-name">{{ specialty.name }}</span>
-            <span class="tile-text">
-              {{ specialty.text }} · {{ doctorData.filterDoctors(specialty.name).length }} doctors
-            </span>
-          </span>
-          <i class="bi bi-chevron-right tile-arrow" aria-hidden="true"></i>
-        </a>
-      </div>
-    }
-  </div>
-</section>
-
-<!-- WHY CHOOSE US (photo + accordion) -->
-<section class="container py-5">
-  <div class="row g-5 align-items-center">
-
-    <div class="col-lg-5">
-      <img src="images/why-us.jpg" class="why-photo" alt="" appReveal>
-    </div>
-
-    <div class="col-lg-7">
-      <span class="eyebrow" appReveal>Why choose us</span>
-      <h2 class="big-heading" appReveal [revealDelay]="120">Care that fits around your life</h2>
-
-      <div class="accordion-list">
-        @for (item of whyItems; track item.title; let i = $index) {
-          <div class="acc-item" [class.open]="openWhy == i">
-            <h3 class="m-0">
-              <button type="button" class="acc-button" (click)="toggleWhy(i)"
-                      [attr.aria-expanded]="openWhy == i"
-                      [attr.aria-controls]="'why-' + i">
-                <span class="acc-number" aria-hidden="true">0{{ i + 1 }}</span>
-                <span class="flex-grow-1">{{ item.title }}</span>
-                <i class="bi" aria-hidden="true"
-                   [class.bi-plus-lg]="openWhy != i" [class.bi-dash-lg]="openWhy == i"></i>
-              </button>
-            </h3>
-            @if (openWhy == i) {
-              <p class="acc-panel" [id]="'why-' + i">{{ item.text }}</p>
-            }
-          </div>
-        }
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- FAQS -->
-<section class="container py-5">
-  <div class="row g-5">
-
-    <div class="col-lg-4">
-      <span class="eyebrow">FAQs</span>
-      <h2 class="big-heading" appReveal>Questions? We've got answers.</h2>
-      <p class="text-muted">Can't find what you need? Log in and add your question as a symptom note for your doctor.</p>
-      <img src="images/faq.jpg" class="faq-photo" alt="" appReveal [revealDelay]="150">
-    </div>
-
-    <div class="col-lg-8">
-      <div class="accordion-list">
-        @for (faq of faqs; track faq.question; let i = $index) {
-          <div class="acc-item" [class.open]="openFaq == i">
-            <h3 class="m-0">
-              <button type="button" class="acc-button" (click)="toggleFaq(i)"
-                      [attr.aria-expanded]="openFaq == i"
-                      [attr.aria-controls]="'faq-' + i">
-                <span class="flex-grow-1">{{ faq.question }}</span>
-                <i class="bi" aria-hidden="true"
-                   [class.bi-plus-lg]="openFaq != i" [class.bi-dash-lg]="openFaq == i"></i>
-              </button>
-            </h3>
-            @if (openFaq == i) {
-              <p class="acc-panel" [id]="'faq-' + i">{{ faq.answer }}</p>
-            }
-          </div>
-        }
-      </div>
-    </div>
-
-  </div>
-</section>
+}

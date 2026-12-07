@@ -27,6 +27,16 @@ export class Auth {
     );
   }
 
+  // POST /register - creates a PATIENT account (the API reads request.form, so we send FormData)
+  register(details: { name: string, username: string, email: string, password: string }) {
+    const formData = new FormData();
+    formData.append('name', details.name);
+    formData.append('username', details.username);
+    formData.append('email', details.email);
+    formData.append('password', details.password);
+    return this.http.post<any>(this.apiUrl + '/register', formData);
+  }
+
   // GET /logout - the API puts the token on its blacklist
   // (the interceptor adds the token header for us)
   logout() {

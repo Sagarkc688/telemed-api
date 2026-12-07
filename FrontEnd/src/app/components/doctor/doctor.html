@@ -16,7 +16,7 @@
       <!-- LEFT: the doctor -->
       <div class="col-lg-7">
         <div class="profile-card">
-          <div class="profile-top tm-gradient">
+          <div class="profile-top">
             <img class="avatar-img" [src]="doctorData.doctorImage(doctor.doctor_id)"
                  alt="" width="104" height="104"
                  (error)="doctorData.useFallbackImage($event)">
@@ -26,8 +26,7 @@
                 {{ doctor.specialty }}
               </span>
             </div>
-            <img class="profile-spec-img" [src]="doctorData.specialtyImage(doctor.specialty)"
-                 alt="" width="88" height="88">
+
           </div>
 
           <div class="p-4">

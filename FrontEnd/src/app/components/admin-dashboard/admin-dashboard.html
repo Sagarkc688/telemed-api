@@ -1,92 +1,173 @@
 <section class="container py-4">
-  <h1 class="mb-1">Admin dashboard</h1>
-  <p class="text-muted mb-4">Live figures from all consultations in the database.</p>
+
+  <!-- HEADER -->
+  <header class="page-header">
+    <div>
+      <span class="role-chip"><i class="bi bi-shield-lock" aria-hidden="true"></i> Admin</span>
+      <h1>Admin dashboard</h1>
+      <p>Live figures from every consultation in the database.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <a routerLink="/appointments" class="btn btn-outline-tm">
+        <i class="bi bi-calendar2-week" aria-hidden="true"></i> All appointments
+      </a>
+      <a routerLink="/admin/doctors" class="btn btn-tm">
+        <i class="bi bi-person-gear" aria-hidden="true"></i> Manage doctors
+      </a>
+    </div>
+  </header>
 
   @if (loading) {
-    <p role="status">Loading dashboard…</p>
+    <p role="status">
+      <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span> Loading dashboard…
+    </p>
   } @else if (errorMessage) {
     <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
   } @else {
 
-    <!-- NUMBER TILES -->
-    <div class="row g-3 mb-4">
-      <div class="col-6 col-lg-3">
-        <div class="tile"><span class="tile-number">{{ totalOf('total') }}</span>
-          <span class="tile-label">Consultations</span></div>
+    <!-- ===== 4 NUMBER TILES (icon + number + label + a short extra line) ===== -->
+    <div class="row g-4 mb-4">
+      <div class="col-sm-6 col-xl-3 stagger-in" style="--i: 0">
+        <div class="tile lift tile-total">
+          <div class="tile-top">
+            <span class="tile-label">Consultations</span>
+            <span class="tile-icon"><i class="bi bi-clipboard2-pulse" aria-hidden="true"></i></span>
+          </div>
+          <span class="tile-number" [appCountUp]="totalOf('total')"></span>
+          <span class="tile-extra">{{ monthly.length }} months of data</span>
+        </div>
       </div>
-      <div class="col-6 col-lg-3">
-        <div class="tile"><span class="tile-number">{{ totalOf('completed') }}</span>
-          <span class="tile-label">Completed</span></div>
+      <div class="col-sm-6 col-xl-3 stagger-in" style="--i: 1">
+        <div class="tile lift tile-done">
+          <div class="tile-top">
+            <span class="tile-label">Completed</span>
+            <span class="tile-icon"><i class="bi bi-check2-circle" aria-hidden="true"></i></span>
+          </div>
+          <span class="tile-number" [appCountUp]="totalOf('completed')"></span>
+          <span class="tile-extra"><strong>{{ percentOf('completed') }}%</strong> of all consultations</span>
+        </div>
       </div>
-      <div class="col-6 col-lg-3">
-        <div class="tile"><span class="tile-number">{{ totalOf('cancelled') }}</span>
-          <span class="tile-label">Cancelled</span></div>
+      <div class="col-sm-6 col-xl-3 stagger-in" style="--i: 2">
+        <div class="tile lift tile-cancel">
+          <div class="tile-top">
+            <span class="tile-label">Cancelled</span>
+            <span class="tile-icon"><i class="bi bi-x-circle" aria-hidden="true"></i></span>
+          </div>
+          <span class="tile-number" [appCountUp]="totalOf('cancelled')"></span>
+          <span class="tile-extra"><strong>{{ percentOf('cancelled') }}%</strong> cancellation rate</span>
+        </div>
       </div>
-      <div class="col-6 col-lg-3">
-        <div class="tile"><span class="tile-number">{{ averageRating() | number: '1.1-1' }} ★</span>
-          <span class="tile-label">Average doctor rating</span></div>
+      <div class="col-sm-6 col-xl-3 stagger-in" style="--i: 3">
+        <div class="tile lift tile-rating">
+          <div class="tile-top">
+            <span class="tile-label">Average doctor rating</span>
+            <span class="tile-icon"><i class="bi bi-star-fill" aria-hidden="true"></i></span>
+          </div>
+          <span class="tile-number">{{ averageRating() | number: '1.1-1' }}<small> / 5</small></span>
+          <span class="tile-extra">from {{ ratings.length }} rated doctors</span>
+        </div>
       </div>
     </div>
 
     <div class="row g-4">
 
-      <!-- MONTHLY -->
-      <div class="col-lg-7">
-        <div class="panel">
-          <h2 class="panel-title">Consultations per month</h2>
-          <table class="table table-sm align-middle mb-0">
-            <thead>
-              <tr><th scope="col">Month</th><th scope="col">Total</th>
-                  <th scope="col">Completed</th><th scope="col">Cancelled</th>
-                  <th scope="col" class="w-50"><span class="visually-hidden">Chart</span></th></tr>
-            </thead>
-            <tbody>
-              @for (m of monthly; track m.month) {
-                <tr>
-                  <td>{{ m.month }}</td>
-                  <td>{{ m.total }}</td>
-                  <td>{{ m.completed }}</td>
-                  <td>{{ m.cancelled }}</td>
-                  <td aria-hidden="true">
-                    <div class="bar"><span [style.width.%]="barWidth(m.total, monthly, 'total')"></span></div>
-                  </td>
-                </tr>
+      <!-- ===== MONTHLY COLUMN CHART ===== -->
+      <div class="col-xl-8">
+        <section class="panel h-100" aria-labelledby="monthly-title">
+          <div class="panel-head">
+            <div>
+              <h2 id="monthly-title" class="panel-title mb-1">
+                <i class="bi bi-bar-chart" aria-hidden="true"></i> Consultations per month
+              </h2>
+              @if (busiestMonth(); as best) {
+                <p class="panel-sub">Busiest month: <strong>{{ monthLabel(best.month) }} {{ best.month.substring(0, 4) }}</strong> with {{ best.total }}</p>
               }
-            </tbody>
-          </table>
-        </div>
+            </div>
+            <!-- legend: colour AND words -->
+            <ul class="legend" aria-hidden="true">
+              <li><span class="key key-done"></span> Completed</li>
+              <li><span class="key key-other"></span> Booked / pending</li>
+              <li><span class="key key-cancel"></span> Cancelled</li>
+            </ul>
+          </div>
+
+          <!-- the chart is a picture for sighted users; screen readers get the table below -->
+          <div class="month-chart" aria-hidden="true">
+            @for (m of monthly; track m.month; let i = $index) {
+              <div class="month" [title]="monthLabel(m.month) + ': ' + m.total + ' total, ' + m.completed + ' completed, ' + m.cancelled + ' cancelled'">
+                <span class="month-value">{{ m.total }}</span>
+                <div class="month-track">
+                  <div class="month-bar grow-up" [style.height.%]="columnHeight(m.total)" [style.--i]="i">
+                    <span class="seg seg-cancel" [style.flex-grow]="m.cancelled"></span>
+                    <span class="seg seg-other" [style.flex-grow]="m.total - m.completed - m.cancelled"></span>
+                    <span class="seg seg-done" [style.flex-grow]="m.completed"></span>
+                  </div>
+                </div>
+                <span class="month-label">{{ monthLabel(m.month) }}</span>
+              </div>
+            }
+          </div>
+
+          <details class="table-toggle">
+            <summary>Show the numbers as a table</summary>
+            <div class="table-responsive mt-2">
+              <table class="table table-sm align-middle mb-0 dash-table">
+                <thead>
+                  <tr><th scope="col">Month</th><th scope="col">Total</th>
+                      <th scope="col">Completed</th><th scope="col">Cancelled</th></tr>
+                </thead>
+                <tbody>
+                  @for (m of monthly; track m.month) {
+                    <tr><td>{{ m.month }}</td><td>{{ m.total }}</td><td>{{ m.completed }}</td><td>{{ m.cancelled }}</td></tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </section>
       </div>
 
-      <!-- PEAK TIMES -->
-      <div class="col-lg-5">
-        <div class="panel">
-          <h2 class="panel-title">Busiest days</h2>
+      <!-- ===== BUSIEST DAYS ===== -->
+      <div class="col-xl-4">
+        <section class="panel h-100" aria-labelledby="days-title">
+          <h2 id="days-title" class="panel-title"><i class="bi bi-calendar3" aria-hidden="true"></i> Busiest days</h2>
           <ul class="bar-list">
-            @for (d of peak.busiest_days; track d.day) {
+            @for (d of peak.busiest_days; track d.day; let i = $index) {
               <li>
-                <div class="d-flex justify-content-between"><span>{{ d.day }}</span><strong>{{ d.bookings }}</strong></div>
+                <div class="bar-row">
+                  <span>@if (i == 0) { <span class="top-badge">Top</span> } {{ d.day }}</span>
+                  <strong>{{ d.bookings }}</strong>
+                </div>
                 <div class="bar" aria-hidden="true"><span [style.width.%]="barWidth(d.bookings, peak.busiest_days, 'bookings')"></span></div>
               </li>
             }
           </ul>
+        </section>
+      </div>
 
-          <h2 class="panel-title mt-4">Busiest time slots</h2>
+      <!-- ===== BUSIEST TIME SLOTS ===== -->
+      <div class="col-lg-4">
+        <section class="panel h-100" aria-labelledby="slots-title">
+          <h2 id="slots-title" class="panel-title"><i class="bi bi-clock" aria-hidden="true"></i> Busiest time slots</h2>
           <ul class="bar-list">
-            @for (t of peak.busiest_time_slots; track t.time_slot) {
+            @for (t of peak.busiest_time_slots; track t.time_slot; let i = $index) {
               <li>
-                <div class="d-flex justify-content-between"><span>{{ t.time_slot }}</span><strong>{{ t.bookings }}</strong></div>
+                <div class="bar-row">
+                  <span>@if (i == 0) { <span class="top-badge">Top</span> } {{ t.time_slot }}</span>
+                  <strong>{{ t.bookings }}</strong>
+                </div>
                 <div class="bar" aria-hidden="true"><span [style.width.%]="barWidth(t.bookings, peak.busiest_time_slots, 'bookings')"></span></div>
               </li>
             }
           </ul>
-        </div>
+        </section>
       </div>
 
-      <!-- TOP SYMPTOMS (with filter) -->
-      <div class="col-lg-6">
-        <div class="panel">
-          <div class="d-flex justify-content-between align-items-center mb-3 gap-2">
-            <h2 class="panel-title m-0">Top symptoms</h2>
+      <!-- ===== TOP SYMPTOMS (with filter) ===== -->
+      <div class="col-lg-4">
+        <section class="panel h-100" aria-labelledby="symptoms-title">
+          <div class="panel-head mb-3">
+            <h2 id="symptoms-title" class="panel-title m-0"><i class="bi bi-thermometer-half" aria-hidden="true"></i> Top symptoms</h2>
             <label for="symptom-spec" class="visually-hidden">Filter symptoms by specialty</label>
             <select id="symptom-spec" class="form-select form-select-sm w-auto" #symptomSelect
                     (change)="symptomSpecialty = symptomSelect.value; loadSymptoms()">
@@ -95,27 +176,30 @@
             </select>
           </div>
           @if (symptoms.length == 0) {
-            <p class="text-muted small mb-0">No data.</p>
+            <p class="empty">No symptoms recorded for this specialty yet.</p>
           }
-          <ul class="bar-list">
-            @for (s of symptoms; track s.symptom) {
+          <ol class="rank-list">
+            @for (s of symptoms; track s.symptom; let i = $index) {
               <li>
-                <div class="d-flex justify-content-between">
-                  <span>{{ s.symptom }}</span>
-                  <span><strong>{{ s.count }}</strong> <span class="text-muted small">· avg severity {{ s.average_severity }}/10</span></span>
+                <span class="rank" aria-hidden="true">{{ i + 1 }}</span>
+                <div class="flex-grow-1">
+                  <div class="bar-row">
+                    <span class="fw-semibold">{{ s.symptom }}</span>
+                    <strong>{{ s.count }}</strong>
+                  </div>
+                  <span class="rank-note">Average severity {{ s.average_severity }}/10</span>
                 </div>
-                <div class="bar" aria-hidden="true"><span [style.width.%]="barWidth(s.count, symptoms, 'count')"></span></div>
               </li>
             }
-          </ul>
-        </div>
+          </ol>
+        </section>
       </div>
 
-      <!-- TOP MEDICINES (with filter) -->
-      <div class="col-lg-6">
-        <div class="panel">
-          <div class="d-flex justify-content-between align-items-center mb-3 gap-2">
-            <h2 class="panel-title m-0">Top medicines</h2>
+      <!-- ===== TOP MEDICINES (with filter) ===== -->
+      <div class="col-lg-4">
+        <section class="panel h-100" aria-labelledby="medicines-title">
+          <div class="panel-head mb-3">
+            <h2 id="medicines-title" class="panel-title m-0"><i class="bi bi-capsule" aria-hidden="true"></i> Top medicines</h2>
             <label for="medicine-spec" class="visually-hidden">Filter medicines by specialty</label>
             <select id="medicine-spec" class="form-select form-select-sm w-auto" #medicineSelect
                     (change)="medicineSpecialty = medicineSelect.value; loadMedicines()">
@@ -124,28 +208,31 @@
             </select>
           </div>
           @if (medicines.length == 0) {
-            <p class="text-muted small mb-0">No data.</p>
+            <p class="empty">No prescriptions for this specialty yet.</p>
           }
-          <ul class="bar-list">
-            @for (m of medicines; track m.medicine) {
+          <ol class="rank-list">
+            @for (m of medicines; track m.medicine; let i = $index) {
               <li>
-                <div class="d-flex justify-content-between">
-                  <span>{{ m.medicine }}</span>
-                  <span><strong>{{ m.times_prescribed }}</strong> <span class="text-muted small">· avg {{ m.average_days }} days</span></span>
+                <span class="rank" aria-hidden="true">{{ i + 1 }}</span>
+                <div class="flex-grow-1">
+                  <div class="bar-row">
+                    <span class="fw-semibold">{{ m.medicine }}</span>
+                    <strong>{{ m.times_prescribed }}×</strong>
+                  </div>
+                  <span class="rank-note">Average {{ m.average_days }} days</span>
                 </div>
-                <div class="bar" aria-hidden="true"><span [style.width.%]="barWidth(m.times_prescribed, medicines, 'times_prescribed')"></span></div>
               </li>
             }
-          </ul>
-        </div>
+          </ol>
+        </section>
       </div>
 
-      <!-- DOCTOR RATINGS -->
+      <!-- ===== DOCTOR RATINGS ===== -->
       <div class="col-12">
-        <div class="panel">
-          <h2 class="panel-title">Doctor ratings</h2>
+        <section class="panel" aria-labelledby="ratings-title">
+          <h2 id="ratings-title" class="panel-title"><i class="bi bi-award" aria-hidden="true"></i> Doctor ratings</h2>
           <div class="table-responsive">
-            <table class="table table-sm align-middle mb-0">
+            <table class="table align-middle mb-0 dash-table">
               <thead>
                 <tr><th scope="col">Doctor</th><th scope="col">Specialty</th>
                     <th scope="col">Average rating</th><th scope="col">Rated consultations</th></tr>
@@ -153,16 +240,28 @@
               <tbody>
                 @for (r of ratings; track r.doctor_id) {
                   <tr>
-                    <td>{{ r.name }} <span class="text-muted small">({{ r.doctor_id }})</span></td>
-                    <td>{{ r.specialty }}</td>
-                    <td><strong>{{ r.average_rating }}</strong> / 5</td>
+                    <td>
+                      <div class="d-flex align-items-center gap-2">
+                        <img [src]="'images/doctors/' + r.doctor_id + '.jpg'" class="rating-photo" alt=""
+                             width="40" height="40"
+                             (error)="$any($event.target).src = 'images/avatar-placeholder.svg'">
+                        <span><span class="fw-semibold">{{ r.name }}</span> <span class="text-muted small">({{ r.doctor_id }})</span></span>
+                      </div>
+                    </td>
+                    <td><span class="badge spec-chip">{{ r.specialty }}</span></td>
+                    <td>
+                      <span class="stars" aria-hidden="true">
+                        <span class="stars-fill" [style.width.%]="r.average_rating * 20">★★★★★</span>★★★★★
+                      </span>
+                      <strong>{{ r.average_rating }}</strong> / 5
+                    </td>
                     <td>{{ r.total_consultations }}</td>
                   </tr>
                 }
               </tbody>
             </table>
           </div>
-        </div>
+        </section>
       </div>
 
     </div>

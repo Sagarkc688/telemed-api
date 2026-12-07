@@ -167,3 +167,19 @@
   gap: 16px;
   margin-top: 24px;
 }
+/* "All my appointments" + Filters button */
+.list-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.filter-count {
+  margin-left: 4px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--tm-amber);
+  color: var(--tm-footer);
+  font-size: 0.75rem;
+}

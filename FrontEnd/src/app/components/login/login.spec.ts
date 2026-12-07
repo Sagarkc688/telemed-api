@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { Login } from './login';
+import { testProviders } from '../../testing/test-providers';
 
 describe('Login', () => {
   let component: Login;
@@ -8,9 +8,9 @@ describe('Login', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Login]
-    })
-    .compileComponents();
+      imports: [Login],
+      providers: testProviders
+    }).compileComponents();
 
     fixture = TestBed.createComponent(Login);
     component = fixture.componentInstance;
@@ -19,5 +19,20 @@ describe('Login', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should be invalid when empty', () => {
+    expect(component.loginForm.valid).toBeFalse();
+  });
+
+  it('should not send anything when the form is empty', () => {
+    component.onSubmit();
+    expect(component.loading).toBeFalse();
+    expect(component.isInvalid('username')).toBeTrue();     // red message shows
+  });
+
+  it('should be valid with a username and password', () => {
+    component.loginForm.setValue({ username: 'sarah', password: 'patient123' });
+    expect(component.loginForm.valid).toBeTrue();
   });
 });

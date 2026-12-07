@@ -1,0 +1,35 @@
+/* side menu stays in view while you scroll (desktop) */
+.info-menu {
+  position: sticky;
+  top: 88px;
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.info-menu a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--tm-text);
+  font-weight: 500;
+  text-decoration: none;
+}
+.info-menu a:hover,
+.info-menu a:focus {
+  background: var(--tm-tint);
+}
+.info-menu i {
+  color: var(--tm-primary);
+}
+
+/* when you jump to a section, leave room for the sticky navbar */
+section {
+  scroll-margin-top: 88px;
+}
+section li {
+  margin-bottom: 6px;
+}

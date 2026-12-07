@@ -1,36 +1,239 @@
+/* deep teal bar - the same colour as the home hero, so they merge into one block */
 .tm-navbar {
-  box-shadow: 0 2px 12px rgba(59, 52, 134, 0.25);
+  min-height: 76px;
+  background: var(--tm-brand);
+}
+/* after scrolling 10px: a soft shadow shows it floats above the page */
+.tm-navbar.scrolled {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tm-navbar {
+    transition: box-shadow 250ms ease;
+  }
+}
+/* amber focus ring - easy to see on teal */
+.tm-navbar :focus-visible {
+  outline-color: var(--tm-amber);
 }
 
-.tm-brand,
-.tm-brand:hover {
-  color: white;
+/* logo: white rounded square with a teal pulse + white name */
+.tm-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.3rem;
   font-weight: 700;
+  color: white;
+}
+.tm-brand:hover,
+.tm-brand:focus {
+  color: white;
+}
+.logo-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: white;
+  color: var(--tm-brand);
+  font-size: 1.05rem;
 }
 
-/* links are white "pills" */
+/* links: soft mint text, the page you are on = white on a light pill */
 .tm-navbar .nav-link {
-  color: white;
+  margin: 0 2px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  color: var(--tm-brand-text);
+  font-size: 1.02rem;
   font-weight: 500;
-  padding: 6px 16px;
-  margin-left: 4px;
-  border-radius: 999px;
 }
 .tm-navbar .nav-link:hover,
 .tm-navbar .nav-link:focus {
   color: white;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
 }
-
-/* the page you are on */
 .tm-navbar .nav-link.active {
-  color: var(--tm-dark);
-  background: white;
+  color: white;
+  background: rgba(255, 255, 255, 0.14);
   font-weight: 600;
 }
 
-.tm-toggler {
-  border-color: rgba(255, 255, 255, 0.6);
+/* "Emergency? 999" - amber pill, dark text (7.9:1) */
+.urgent-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 20px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 0.9rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.urgent-pill i {
+  color: var(--tm-amber);
+}
+.urgent-pill:hover,
+.urgent-pill:focus {
+  background: rgba(255, 255, 255, 0.18);
+  color: white;
+}
+/* medium screens: hide it so the links fit (it is also in the footer) */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .urgent-pill {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .urgent-pill {
+    margin: 8px 0;
+  }
+}
+
+/* Sign up: white text link before the Log in button */
+.signup-link {
+  margin-right: 16px;
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+}
+.signup-link:hover,
+.signup-link:focus {
+  text-decoration: underline;
+}
+@media (max-width: 767px) {
+  .signup-link {
+    display: inline-block;
+    margin: 8px 16px 12px 0;
+  }
+}
+
+/* Log in: white button, teal text */
+.login-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 20px;
+  border: 0;
+  background: white;
+  color: var(--tm-brand);
+}
+.login-btn:hover,
+.login-btn:focus {
+  background: var(--tm-mint);
+  color: var(--tm-brand);
+}
+
+/* ===== user dropdown ===== */
+.user-menu {
+  position: relative;
+}
+.user-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 12px 4px 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  color: white;
+}
+.user-button:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+.user-initials {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--tm-amber);
+  color: var(--tm-footer);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.user-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+}
+.user-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.user-role {
+  font-size: 0.75rem;
+  color: var(--tm-brand-muted);
+  text-transform: capitalize;
+}
+
+.user-dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 1050;
+  width: 240px;
+  padding: 8px;
+  background: white;
+  border: 1px solid var(--tm-border);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(16, 40, 38, 0.12);
+}
+.dropdown-who {
+  margin: 0 0 8px;
+  padding: 8px 10px 12px;
+  border-bottom: 1px solid var(--tm-border);
+  font-size: 0.85rem;
+  color: var(--tm-muted);
+}
+.dropdown-who strong {
+  color: var(--tm-text);
+}
+.dropdown-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dropdown-links a,
+.dropdown-links button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--tm-text);
+  font-size: 0.9rem;
+  text-align: left;
+  text-decoration: none;
+}
+.dropdown-links a:hover,
+.dropdown-links button:hover {
+  background: var(--tm-tint);
+}
+.dropdown-links i {
+  color: var(--tm-primary);
+}
+
+/* phones: the menu opens underneath, dropdown sits in the page flow */
+@media (max-width: 767px) {
+  .user-menu {
+    margin: 8px 0 12px;
+  }
+  .user-dropdown {
+    position: static;
+    width: 100%;
+    margin-top: 8px;
+    box-shadow: none;
+  }
 }
 
 /* hidden until a keyboard user presses Tab */
@@ -42,45 +245,8 @@
   left: 16px;
   top: 8px;
   z-index: 2000;
-  background: white;
-  color: var(--tm-dark);
   padding: 8px 16px;
   border-radius: 8px;
-}
-
-/* white circle so the dark emoji shows on the dark bar */
-.brand-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  margin-right: 6px;
-  border-radius: 50%;
-  background: white;
-  color: var(--tm-primary);   /* teal icon in the white circle */
-}
-
-/* logged-in user */
-.user-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: white;
-  font-weight: 500;
-}
-.role-badge {
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.2);
-  font-size: 0.75rem;
-  text-transform: capitalize;
-}
-
-/* log in / log out button */
-.auth-btn {
-  border-radius: 999px;
-  padding: 6px 16px;
-  font-weight: 600;
-  color: var(--tm-dark);
+  background: var(--tm-amber);
+  color: var(--tm-footer);
 }

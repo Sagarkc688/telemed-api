@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, HostListener } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { Auth } from '../../services/auth';
 
@@ -9,16 +9,68 @@ import { Auth } from '../../services/auth';
   styleUrl: './navigation.css'
 })
 export class Navigation {
-  menuOpen: boolean = false;
+  menuOpen: boolean = false;        // the phone menu (☰)
+  userMenuOpen: boolean = false;    // the name / avatar dropdown
+  scrolled: boolean = false;        // true after scrolling 10px -> soft shadow under the navbar
 
-  constructor(protected auth: Auth, protected router: Router) {}
+  constructor(protected auth: Auth, protected router: Router, private el: ElementRef) {}
 
   toggleMenu() {
     this.menuOpen = !this.menuOpen;
   }
 
+  toggleUserMenu() {
+    this.userMenuOpen = !this.userMenuOpen;
+  }
+
   closeMenu() {
     this.menuOpen = false;
+    this.userMenuOpen = false;
+  }
+
+  // click anywhere OUTSIDE the navbar -> close the dropdown
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: Event) {
+    if (!this.el.nativeElement.contains(event.target)) {
+      this.userMenuOpen = false;
+    }
+  }
+
+  // the page was scrolled: add the shadow once we are more than 10px down
+  @HostListener('window:scroll')
+  onScroll() {
+    this.scrolled = window.scrollY > 10;
+  }
+
+  // Escape key closes the dropdown (keyboard users)
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    this.userMenuOpen = false;
+  }
+
+  // the name shown in the navbar, made from the username in the token
+  // "drwilson" (doctor) -> "Dr Wilson",  "sarah" -> "Sarah",  "admin" -> "Admin"
+  displayName() {
+    const user = this.auth.user();
+    if (!user) {
+      return '';
+    }
+    let name: string = user.user;
+    if (user.role == 'doctor' && name.toLowerCase().startsWith('dr')) {
+      name = name.substring(2);
+      return 'Dr ' + name.charAt(0).toUpperCase() + name.slice(1);
+    }
+    return name.charAt(0).toUpperCase() + name.slice(1);
+  }
+
+  // "Dr Wilson" -> "DW",  "Sarah" -> "S"
+  initials() {
+    return this.displayName()
+      .split(' ')
+      .map(word => word.charAt(0))
+      .join('')
+      .substring(0, 2)
+      .toUpperCase();
   }
 
   // the page to come back to after logging in - never the login page itself

@@ -1,156 +1,206 @@
 <div class="container py-4">
 
-  <!-- BANNER -->
-  <section class="page-banner">
-    <div class="banner-text">
-      @if (specialty) {
-        <h1>{{ specialty }} doctors</h1>
-        <p>Doctors who can help with {{ specialty }}, by video or phone.</p>
-      } @else {
-        <h1>Find a Doctor</h1>
-        <p>Browse our doctors across Northern Ireland and book a video or phone appointment.</p>
-      }
+  <!-- COMPACT HEADER - so the filters and results are visible straight away -->
+  <header class="page-header">
+    <div>
+      <h1>{{ specialty ? specialty + ' doctors' : 'Find a doctor' }}</h1>
+      <p>Browse GPs and specialists across Northern Ireland and book a video or phone appointment.</p>
     </div>
-    <img src="images/doctors-banner.jpg" class="banner-photo" alt="">
-  </section>
+  </header>
 
-  <!-- SEARCH - every choice becomes a querystring parameter for the API -->
-  <section class="search-panel" aria-label="Search doctors">
-    <div class="row g-3 align-items-end">
-      <div class="col-md-4">
-        <label for="f-spec" class="form-label">Specialty</label>
-        <select id="f-spec" class="form-select" #specSelect
-                [value]="specialty" (change)="setSpecialty(specSelect.value)">
-          <option value="">All specialties</option>
-          @for (s of specialties; track s) { <option [value]="s">{{ s }}</option> }
+  <!-- ONE FILTER BAR - every value goes into the URL and is sent to the API as a querystring -->
+  <section class="filter-bar" aria-label="Search and filter doctors">
+    <div class="fb-field fb-search">
+      <label for="f-name" class="form-label">Search</label>
+      <div class="input-icon">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input id="f-name" type="search" class="form-control" placeholder="Doctor name"
+               [value]="name" #nameBox (input)="onNameInput(nameBox.value)" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="fb-field">
+      <label for="f-spec" class="form-label">Specialty</label>
+      <select id="f-spec" class="form-select" #specSelect (change)="setSpecialty(specSelect.value)">
+        <option value="" [selected]="specialty == ''">All specialties</option>
+        @for (s of specialties; track s) { <option [value]="s" [selected]="s == specialty">{{ s }}</option> }
+      </select>
+    </div>
+
+    <!-- LOCATION: towns + "near me" in ONE control -->
+    <div class="fb-field">
+      <label for="f-location" class="form-label">Location</label>
+      <div class="d-flex gap-2">
+        <select id="f-location" class="form-select" #locSelect (change)="setLocation(locSelect.value)">
+          <option value="" [selected]="!city && !isNearby()">All towns</option>
+          @if (isNearby()) {
+            <option value="near" selected>Near you</option>
+          }
+          @for (c of cities; track c) { <option [value]="c" [selected]="c == city">{{ c }}</option> }
+        </select>
+        <button type="button" class="btn btn-outline-tm locate-btn" (click)="useMyLocation()"
+                [disabled]="locating" title="Use my location">
+          @if (locating) {
+            <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+          } @else {
+            <i class="bi bi-crosshair" aria-hidden="true"></i>
+          }
+          <span class="visually-hidden">Use my location</span>
+        </button>
+      </div>
+    </div>
+
+    @if (isNearby()) {
+      <div class="fb-field fb-small">
+        <label for="f-distance" class="form-label">Within</label>
+        <select id="f-distance" class="form-select" #distanceSelect (change)="setDistance(distanceSelect.value)">
+          @for (d of distances; track d) { <option [value]="d" [selected]="d == distance">{{ d }} km</option> }
         </select>
       </div>
+    }
 
-      @if (!isNearby()) {
-        <div class="col-md-4">
-          <label for="f-city" class="form-label">Town</label>
-          <select id="f-city" class="form-select" #citySelect
-                  [value]="city" (change)="setCity(citySelect.value)">
-            <option value="">All towns</option>
-            @for (c of cities; track c) { <option [value]="c">{{ c }}</option> }
-          </select>
-        </div>
-        <div class="col-md-4">
-          <div class="form-check form-switch mb-2">
-            <input class="form-check-input" type="checkbox" role="switch" id="f-accepting"
-                   [checked]="accepting" (change)="setAccepting($any($event.target).checked)">
-            <label class="form-check-label" for="f-accepting">Only doctors taking new patients</label>
-          </div>
-        </div>
-      } @else {
-        <div class="col-md-4">
-          <label for="f-distance" class="form-label">Within</label>
-          <select id="f-distance" class="form-select" #distanceSelect
-                  [value]="distance" (change)="setDistance(distanceSelect.value)">
-            @for (d of distances; track d) { <option [value]="d">{{ d }} km</option> }
-          </select>
-        </div>
-        <div class="col-md-4">
-          <button type="button" class="btn btn-outline-secondary w-100" (click)="clearNearby()">
-            <i class="bi bi-x-lg" aria-hidden="true"></i> Stop searching near {{ nearLabel }}
-          </button>
-        </div>
-      }
-    </div>
-
-    <div class="near-row">
-      <span class="fw-semibold"><i class="bi bi-geo-alt" aria-hidden="true"></i> Doctors near:</span>
-      <button type="button" class="btn btn-tm btn-sm" (click)="useMyLocation()" [disabled]="locating">
-        @if (locating) {
-          <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span> Finding you…
+    <div class="fb-field">
+      <label for="f-sort" class="form-label">Sort by</label>
+      <select id="f-sort" class="form-select" #sortSelect (change)="setSort(sortSelect.value)">
+        @if (isNearby()) {
+          <option value="" [selected]="sort == ''">Nearest</option>
         } @else {
-          <i class="bi bi-crosshair" aria-hidden="true"></i> My location
+          <option value="" [selected]="sort == ''">Soonest available</option>
+          <option value="nearest">Nearest (uses your location)</option>
         }
-      </button>
-      <span class="text-muted small">or</span>
-      <label for="f-town" class="visually-hidden">Search near a town</label>
-      <select id="f-town" class="form-select form-select-sm w-auto" #townSelect
-              (change)="useTown(townSelect.value); townSelect.value = ''">
-        <option value="">a town…</option>
-        @for (c of cities; track c) { <option [value]="c">{{ c }}</option> }
+        <option value="experience" [selected]="sort == 'experience'">Most experienced</option>
+        <option value="name" [selected]="sort == 'name'">Name A–Z</option>
       </select>
-      @if (hasFilters()) {
-        <button type="button" class="btn btn-link btn-sm ms-auto" (click)="clearAll()">Clear all</button>
-      }
     </div>
   </section>
 
+  <!-- RESULTS ROW: count + accepting toggle -->
+  <div class="results-row">
+    <p class="m-0" role="status">
+      @if (loading) {
+        Searching…
+      } @else {
+        <strong>{{ doctor_list.length }}</strong> {{ doctor_list.length == 1 ? 'doctor' : 'doctors' }} found
+        @if (isNearby()) { within {{ distance }} km of you }
+      }
+      @if (hasFilters()) {
+        <button type="button" class="btn btn-link btn-sm p-0 ms-2 align-baseline" (click)="clearAll()">Clear all</button>
+      }
+    </p>
+    <div class="form-check form-switch m-0">
+      <input class="form-check-input" type="checkbox" role="switch" id="f-accepting"
+             [checked]="accepting" (change)="setAccepting($any($event.target).checked)">
+      <label class="form-check-label" for="f-accepting">Accepting new patients only</label>
+    </div>
+  </div>
+
   @if (errorMessage) {
-    <div class="alert alert-warning mt-3" role="alert">{{ errorMessage }}</div>
+    <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
   }
 
+  @if (!loading && doctor_list.length == 0 && !errorMessage) {
+    <div class="empty">
+      <span class="icon-circle mb-2"><i class="bi bi-search" aria-hidden="true"></i></span>
+      <p class="mb-2">No doctors match your search.</p>
+      <button type="button" class="btn btn-outline-tm btn-sm" (click)="clearAll()">Clear all filters</button>
+    </div>
+  }
+
+  <!-- SKELETON CARDS while loading (screen readers hear "Searching…" above instead) -->
   @if (loading) {
-    <p class="mt-4" role="status">Loading doctors…</p>
-  } @else {
-    <p class="text-muted mt-3" role="status">
-      {{ doctor_list.length }} doctors found
-      @if (isNearby()) { within {{ distance }} km of {{ nearLabel }}, nearest first }
-    </p>
-
-    @if (doctor_list.length == 0) {
-      <p>No doctors match this search. Try removing a filter or a bigger distance.</p>
-    }
-
-    <div class="row g-4">
-      @for (doctor of doctor_list; track doctor._id) {
-        <div class="col-sm-6 col-lg-4 col-xl-3" appReveal [revealDelay]="($index % 4) * 100">
-          <article class="doctor-card" appTilt>
-
-            <div class="card-band tm-gradient">
-              <img class="band-icon" [src]="doctorData.specialtyImage(doctor.specialty)"
-                   alt="" width="44" height="44">
+    <div class="row g-3" aria-hidden="true">
+      @for (n of skeletons; track n) {
+        <div class="col-sm-6 col-lg-4">
+          <div class="doctor-card">
+            <div class="d-flex gap-3 align-items-center">
+              <span class="skeleton rounded-circle" style="width: 48px; height: 48px"></span>
+              <div class="flex-grow-1">
+                <span class="skeleton mb-2" style="width: 70%; height: 14px"></span>
+                <span class="skeleton" style="width: 40%; height: 12px"></span>
+              </div>
             </div>
-
-            <img class="doctor-photo" [src]="doctorData.doctorImage(doctor.doctor_id)"
-                 alt="" width="104" height="104"
-                 (error)="doctorData.useFallbackImage($event)">
-
-            <div class="card-content">
-              <h2 class="doctor-name">{{ doctor.name }}</h2>
-              <span class="badge {{ doctorData.specialtyClass(doctor.specialty) }}">
-                {{ doctor.specialty }}
-              </span>
-
-              <ul class="doctor-facts">
-                @if (doctor.distance_km !== undefined) {
-                  <li class="distance"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
-                      {{ doctor.distance_km }} km away</li>
-                }
-                <li><i class="bi bi-hospital" aria-hidden="true"></i>
-                    {{ doctor.clinic.name }}, {{ doctor.clinic.city }}</li>
-                <li><i class="bi bi-award" aria-hidden="true"></i>
-                    {{ doctor.years_experience }} years' experience</li>
-                <li><i class="bi bi-calendar-week" aria-hidden="true"></i>
-                    {{ doctorData.sortDays(doctor.available_days) }}</li>
-              </ul>
+            <div>
+              <span class="skeleton mb-2" style="width: 90%; height: 10px"></span>
+              <span class="skeleton mb-2" style="width: 60%; height: 10px"></span>
+              <span class="skeleton" style="width: 50%; height: 10px"></span>
             </div>
-
-            <div class="card-actions">
-              <a class="btn btn-outline-tm btn-sm" [routerLink]="['/doctors', doctor._id]"
-                 [attr.aria-label]="'View profile of ' + doctor.name">
-                View profile
-              </a>
-              @if (doctor.accepting_patients) {
-                <a class="btn btn-tm btn-sm" [routerLink]="['/doctors', doctor._id, 'book']"
-                   [attr.aria-label]="'Book an appointment with ' + doctor.name">
-                  <i class="bi bi-calendar-plus" aria-hidden="true"></i> Book
-                </a>
-              } @else {
-                <span class="unavailable">
-                  <i class="bi bi-x-circle" aria-hidden="true"></i> Not accepting
-                </span>
-              }
+            <div class="card-foot">
+              <span class="skeleton" style="width: 35%; height: 12px"></span>
+              <span class="skeleton" style="width: 30%; height: 30px"></span>
             </div>
-
-          </article>
+          </div>
         </div>
       }
     </div>
   }
 
+  <!-- DOCTOR CARDS - rebuilt after every search, so they fade in one after another (--i) -->
+  <div class="row g-3">
+    @for (doctor of (loading ? [] : visibleDoctors()); track doctor._id; let i = $index) {
+      <div class="col-sm-6 col-lg-4 stagger-in" [style.--i]="i % pageSize">
+        <article class="doctor-card lift">
+
+          <div class="d-flex gap-3 align-items-start">
+            @if (brokenPhotos.has(doctor._id)) {
+              <span class="avatar" aria-hidden="true">{{ initials(doctor.name) }}</span>
+            } @else {
+              <img class="avatar" [src]="doctorData.doctorImage(doctor.doctor_id)" alt=""
+                   width="48" height="48" loading="lazy" (error)="brokenPhotos.add(doctor._id)">
+            }
+            <div class="min-w-0">
+              <h2 class="doctor-name">{{ doctor.name }}</h2>
+              <span class="badge {{ doctorData.specialtyClass(doctor.specialty) }}">{{ doctor.specialty }}</span>
+            </div>
+          </div>
+
+          <ul class="doctor-facts">
+            <li class="text-truncate" [title]="doctor.clinic.name + ', ' + doctor.clinic.city">
+              <i class="bi bi-geo-alt" aria-hidden="true"></i> {{ doctor.clinic.name }}, {{ doctor.clinic.city }}
+            </li>
+            <li><i class="bi bi-award" aria-hidden="true"></i> {{ doctor.years_experience }} years' experience</li>
+            <li>
+              <i class="bi bi-camera-video" aria-hidden="true"></i>
+              <i class="bi bi-telephone" aria-hidden="true"></i> Video and phone
+            </li>
+            @if (doctor.distance_km != null) {
+              <li><i class="bi bi-signpost" aria-hidden="true"></i> {{ doctor.distance_km }} km away</li>
+            }
+          </ul>
+
+          <div class="card-foot">
+            @if (doctor.accepting_patients) {
+              <div>
+                <span class="next-label">Next working day</span>
+                <strong class="next-value">
+                  @if (nextDate(doctor); as next) { {{ next | date: 'EEE d MMM' }} } @else { – }
+                </strong>
+              </div>
+            } @else {
+              <span class="not-taking">Not taking new patients</span>
+            }
+
+            <div class="d-flex gap-2">
+              <a class="btn btn-outline-tm btn-sm" [routerLink]="['/doctors', doctor._id]">
+                View profile<span class="visually-hidden"> of {{ doctor.name }}</span>
+              </a>
+              @if (doctor.accepting_patients && canBook()) {
+                <a class="btn btn-tm btn-sm" [routerLink]="['/doctors', doctor._id, 'book']">
+                  Book<span class="visually-hidden"> with {{ doctor.name }}</span>
+                </a>
+              }
+            </div>
+          </div>
+
+        </article>
+      </div>
+    }
+  </div>
+
+  <!-- SHOW MORE -->
+  @if (doctor_list.length > visibleCount) {
+    <div class="text-center mt-4">
+      <p class="small text-muted mb-2">Showing {{ visibleCount }} of {{ doctor_list.length }}</p>
+      <button type="button" class="btn btn-outline-tm" (click)="showMore()">Show more doctors</button>
+    </div>
+  }
 </div>

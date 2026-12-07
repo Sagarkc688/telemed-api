@@ -1,6 +1,6 @@
 /* FE18: grid height + our own theme colours (overriding ag-theme-quartz) */
 .doctor-grid {
-  height: 520px;
+  width: 100%;
   --ag-header-background-color: var(--tm-dark);
   --ag-header-foreground-color: white;
   --ag-odd-row-background-color: #f3faf8;
@@ -8,6 +8,7 @@
   --ag-selected-row-background-color: #cdebe5;
   --ag-active-color: var(--tm-primary);
   --ag-font-size: 15px;
+  --ag-header-height: 52px;
 }
 .doctor-grid ::ng-deep .ag-row {
   cursor: pointer;
@@ -26,3 +27,73 @@
   background: #fef2f2;
   border: 1px solid #fecaca;
 }
+/* ===== summary tiles ===== */
+.mini-tile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 100%;
+  padding: 20px 22px;
+  background: white;
+  border: 1px solid var(--tm-border);
+  border-radius: 18px;
+  box-shadow: var(--tm-shadow);
+}
+.mini-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #e3f2ef;
+  color: var(--tm-brand);
+  font-size: 1.4rem;
+}
+.mini-green  { background: #dcfce7; color: #166534; }
+.mini-amber  { background: #fff4db; color: #b45309; }
+.mini-purple { background: #efe9fd; color: #6d28d9; }
+.mini-number {
+  display: block;
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.mini-label {
+  color: var(--tm-muted);
+  font-size: 0.9rem;
+}
+
+.grid-panel {
+  border-radius: 18px;
+}
+
+/* ===== the hand-made grid cells ===== */
+.doctor-grid ::ng-deep .ag-cell {
+  display: flex;
+  align-items: center;
+}
+.doctor-grid ::ng-deep .grid-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+.doctor-grid ::ng-deep .grid-name img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.doctor-grid ::ng-deep .grid-chip,
+.doctor-grid ::ng-deep .grid-yes,
+.doctor-grid ::ng-deep .grid-no {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.doctor-grid ::ng-deep .grid-chip { background: var(--tm-mint); color: var(--tm-brand); }
+.doctor-grid ::ng-deep .grid-yes  { background: #dcfce7; color: #166534; }   /* tick + word, not colour alone */
+.doctor-grid ::ng-deep .grid-no   { background: #f1f3f2; color: #4b5563; }

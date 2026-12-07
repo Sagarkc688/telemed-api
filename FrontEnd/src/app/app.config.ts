@@ -1,7 +1,7 @@
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { authInterceptor } from './interceptors/auth-interceptor';
 import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZoneChangeDetection } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withInMemoryScrolling } from '@angular/router';
 
 import { routes } from './app.routes';
 
@@ -10,5 +10,8 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
 provideHttpClient(withInterceptors([authInterceptor])),
-    provideRouter(routes)  ]
+    provideRouter(routes, withInMemoryScrolling({
+      anchorScrolling: 'enabled',              // /info#privacy jumps to that section
+      scrollPositionRestoration: 'enabled'     // new page = start at the top
+    }))  ]
 };

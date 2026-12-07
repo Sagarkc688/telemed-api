@@ -1,0 +1,60 @@
+<section class="container py-4">
+  <h1 class="mb-1">Web Service test report</h1>
+  <p class="text-muted">
+    Calls every method in TelemedApi against the real API as a patient, a doctor and an admin.
+    It creates a test appointment and a test doctor and deletes them both at the end.
+    You will be logged out when it finishes.
+  </p>
+
+  <button type="button" class="btn btn-tm mb-4" (click)="runAll()" [disabled]="running">
+    @if (running) {
+      <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span> Running tests…
+    } @else {
+      <i class="bi bi-play-fill" aria-hidden="true"></i> Run all tests
+    }
+  </button>
+
+  <!-- summary, announced to screen readers when it changes -->
+  <div aria-live="polite">
+    @if (finished) {
+      <div class="summary" [class.all-pass]="passedCount() == results.length">
+        <strong>{{ passedCount() }} / {{ results.length }} tests passed</strong>
+        @if (passedCount() == results.length) { <span> - everything works 🎉</span> }
+      </div>
+    }
+  </div>
+
+  @if (results.length > 0) {
+    <div class="table-responsive">
+      <table class="table align-middle report">
+        <caption class="visually-hidden">Test results</caption>
+        <thead>
+          <tr>
+            <th scope="col">Area</th>
+            <th scope="col">Test</th>
+            <th scope="col">Endpoint</th>
+            <th scope="col">Result</th>
+            <th scope="col">Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of results; track $index) {
+            <tr>
+              <td class="small text-muted">{{ r.group }}</td>
+              <td>{{ r.name }}</td>
+              <td><code>{{ r.endpoint }}</code></td>
+              <td>
+                @if (r.pass) {
+                  <span class="badge status-yes"><i class="bi bi-check-lg" aria-hidden="true"></i> PASS</span>
+                } @else {
+                  <span class="badge fail"><i class="bi bi-x-lg" aria-hidden="true"></i> FAIL</span>
+                }
+              </td>
+              <td class="small">{{ r.detail }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

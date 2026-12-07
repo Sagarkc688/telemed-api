@@ -1,11 +1,13 @@
 import { Component } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
+import { RouterModule } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { TelemedApi } from '../../services/telemed-api';
+import { CountUp } from '../../directives/count-up';
 
 @Component({
   selector: 'app-admin-dashboard',
-  imports: [DecimalPipe],
+  imports: [DecimalPipe, RouterModule, CountUp],
   templateUrl: './admin-dashboard.html',
   styleUrl: './admin-dashboard.css'
 })
@@ -78,5 +80,31 @@ export class AdminDashboard {
   barWidth(value: number, list: any[], field: string) {
     const biggest = Math.max(...list.map(item => item[field]));
     return biggest ? (value / biggest) * 100 : 0;
+  }
+
+  // ===== helpers for the new layout =====
+
+  // "2026-03" -> "Mar"
+  monthLabel(month: string) {
+    return new Date(month + '-01').toLocaleString('en-GB', { month: 'short' });
+  }
+
+  // part of the total as a whole %, e.g. completed 197 of 302 -> 65
+  percentOf(field: string) {
+    const total = this.totalOf('total');
+    return total ? Math.round(this.totalOf(field) / total * 100) : 0;
+  }
+
+  // the month with the most consultations
+  busiestMonth() {
+    if (this.monthly.length == 0) {
+      return null;
+    }
+    return this.monthly.reduce((best, month) => month.total > best.total ? month : best);
+  }
+
+  // bar HEIGHT for the monthly chart: % of the biggest month
+  columnHeight(value: number) {
+    return this.barWidth(value, this.monthly, 'total');
   }
 }

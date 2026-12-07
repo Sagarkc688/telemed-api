@@ -18,7 +18,6 @@ export class Doctor {
   notFound: boolean = false;
   errorMessage: string = '';
 
-  initials: string = '';
   weekDays: string[] = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   mapUrl: SafeResourceUrl | null = null;
   directionsUrl: string = '';
@@ -53,19 +52,12 @@ export class Doctor {
       this.doctor = doctor;
       this.loading = false;
       if (doctor) {
-        this.initials = this.makeInitials(doctor.name);
         this.makeMap();
       }
     });
   }
 
-  // "Dr Aoife Wilson" -> "AW"
-  makeInitials(name: string) {
-    return name.replace('Dr ', '')
-               .split(' ')
-               .map(word => word[0])
-               .join('');
-  }
+
 
   // true if the doctor works on this day
   isAvailable(day: string) {

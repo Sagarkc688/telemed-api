@@ -1,57 +1,29 @@
 import { Injectable } from '@angular/core';
-import jsonData from '../data/doctors.json';
 
+// Display helpers for doctors: CSS classes, photos and text.
+// All doctor DATA comes from the API (TelemedApi) - this service only decides how it LOOKS.
 @Injectable({ providedIn: 'root' })
 export class DoctorData {
-  pageSize: number = 8;
 
-  // all doctors, or only one specialty (used for the home page counts)
-  filterDoctors(specialty: string = '') {
-    if (specialty) {
-      return jsonData.filter(doctor => doctor.specialty == specialty);
-    }
-    return jsonData;
-  }
-
-  getDoctors(page: number, specialty: string = '') {
-    let pageStart = (page - 1) * this.pageSize;
-    let pageEnd = pageStart + this.pageSize;
-    return this.filterDoctors(specialty).slice(pageStart, pageEnd);
-  }
-
-  getLastPageNumber(specialty: string = '') {
-    return Math.ceil(this.filterDoctors(specialty).length / this.pageSize);
-  }
-
-  // Find ONE doctor by their id, e.g. "D101"
-  getDoctor(id: string) {
-    return jsonData.find(doctor => doctor.doctor_id == id);
-  }
-
-  // "Mental Health" -> "spec-mental-health" (colour classes in styles.css)
+  // "Mental Health" -> "spec-mental-health" (the specialty chip style in styles.css)
   specialtyClass(specialty: string) {
     return 'spec-' + specialty.toLowerCase().replace(/ /g, '-');
   }
 
-  // "Mental Health" -> "images/3d/mental-health.png"
-  specialtyImage(specialty: string) {
-    return 'images/3d/' + specialty.toLowerCase().replace(/ /g, '-') + '.png';
-  }
-
-    // ["Tue", "Wed", "Mon"] -> "Mon, Tue, Wed" (week order)
+  // ["Tue", "Wed", "Mon"] -> "Mon, Tue, Wed" (week order)
   sortDays(days: string[]) {
     const week = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     return week.filter(day => days.includes(day)).join(', ');
   }
-  
+
   // each doctor's photo: D101 -> "images/doctors/D101.jpg"
   doctorImage(doctorId: string) {
     return 'images/doctors/' + doctorId + '.jpg';
   }
 
-  // if a photo is missing (e.g. a new doctor added by admin), show a general picture instead
+  // if a photo is missing (e.g. a new doctor added by admin), show a plain placeholder instead
   useFallbackImage(event: Event) {
-    (event.target as HTMLImageElement).src = 'images/3d/health-worker.png';
+    (event.target as HTMLImageElement).src = 'images/avatar-placeholder.svg';
   }
 
   // a short "About" paragraph built from the doctor's real data

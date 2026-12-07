@@ -1,27 +1,53 @@
 <section class="container py-4">
-  <h1 class="mb-1">My working days</h1>
-  <p class="text-muted mb-4">Patients can only book you on the days you choose here.</p>
+
+  <!-- BANNER (shared style from styles.css) -->
+  <div class="page-banner banner-compact">
+    <div class="banner-text">
+      <span class="role-chip"><i class="bi bi-person-badge" aria-hidden="true"></i> Doctor</span>
+      <h1>My working days</h1>
+      <p>Patients can only book you on the days you choose here.</p>
+    </div>
+    <img src="images/3d/calendar.png" class="banner-icon" alt="" width="110" height="110">
+  </div>
 
   @if (loading) {
     <p role="status">Loading…</p>
   } @else if (doctor) {
-    <div class="panel">
-      <h2 class="h5 mb-1">{{ doctor.name }} <span class="text-muted">({{ doctor.doctor_id }})</span></h2>
-      <p class="text-muted">{{ doctor.specialty }} · {{ doctor.clinic.name }}</p>
+    <div class="panel availability-card">
+
+      <!-- who you are -->
+      <div class="who">
+        <img [src]="'images/doctors/' + doctor.doctor_id + '.jpg'" class="who-photo" alt=""
+             width="64" height="64">
+        <div>
+          <h2 class="h5 mb-0">{{ doctor.name }}</h2>
+          <p class="text-muted mb-0">{{ doctor.specialty }} · {{ doctor.clinic.name }} · {{ doctor.doctor_id }}</p>
+        </div>
+      </div>
 
       <fieldset class="mb-4">
-        <legend class="fs-6 fw-semibold">Days I work</legend>
+        <legend class="panel-title">
+          <i class="bi bi-calendar-week" aria-hidden="true"></i> Days I work
+        </legend>
         <div class="d-flex flex-wrap gap-2">
           @for (d of weekDays; track d) {
             <input type="checkbox" class="btn-check" [id]="'my-day-' + d"
                    [checked]="selectedDays.includes(d)" (change)="toggleDay(d)">
-            <label class="btn btn-outline-tm day-btn" [for]="'my-day-' + d">{{ d }}</label>
+            <label class="btn btn-outline-tm day-btn" [for]="'my-day-' + d">
+              @if (selectedDays.includes(d)) {
+                <i class="bi bi-check-lg" aria-hidden="true"></i>
+              }
+              {{ d }}
+            </label>
           }
         </div>
+        <p class="small text-muted mt-2 mb-0">{{ selectedDays.length }} of 7 days selected</p>
       </fieldset>
 
       <fieldset class="mb-4">
-        <legend class="fs-6 fw-semibold">Taking new patients?</legend>
+        <legend class="panel-title">
+          <i class="bi bi-people" aria-hidden="true"></i> Taking new patients?
+        </legend>
         <div class="d-flex gap-2">
           <input type="radio" class="btn-check" name="accepting" id="acc-yes"
                  [checked]="accepting == 'true'" (change)="accepting = 'true'; message = ''">
@@ -36,12 +62,20 @@
         </div>
       </fieldset>
 
-      <button type="button" class="btn btn-tm" (click)="save()" [disabled]="saving">Save changes</button>
+      <button type="button" class="btn btn-tm btn-lg" (click)="save()" [disabled]="saving">
+        @if (saving) {
+          <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span> Saving…
+        } @else {
+          <i class="bi bi-save" aria-hidden="true"></i> Save changes
+        }
+      </button>
     </div>
   }
 
   @if (message) {
-    <div class="alert alert-success mt-3" role="status">{{ message }}</div>
+    <div class="alert alert-success mt-3" role="status">
+      <i class="bi bi-check-circle-fill" aria-hidden="true"></i> {{ message }}
+    </div>
   }
   @if (errorMessage) {
     <div class="alert alert-danger mt-3" role="alert">{{ errorMessage }}</div>

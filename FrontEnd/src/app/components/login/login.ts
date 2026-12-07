@@ -33,6 +33,20 @@ export class Login {
     const returnUrl = params.get('returnUrl') || '/';
     // must be inside our app, and never the login page itself (that would loop)
     this.returnUrl = returnUrl.startsWith('/') && !returnUrl.startsWith('/login') ? returnUrl : '/';
+    // "/" (the home page) is not a real page they were trying to reach -
+    // after login we send them to their OWN page instead (see startPage)
+  }
+
+  // each role has its own "start page" after logging in
+  startPage() {
+    const role = this.auth.user()?.role;
+    if (role == 'admin') {
+      return '/admin';            // admin dashboard
+    }
+    if (role == 'doctor') {
+      return '/';                 // doctors: their dashboard (shown on the home page)
+    }
+    return '/appointments';       // patients: their appointments
   }
 
   isInvalid(field: string) {
@@ -54,7 +68,10 @@ export class Login {
     this.auth.login(username, password).subscribe({
       next: () => {
         this.loading = false;
-        this.router.navigateByUrl(this.returnUrl);   // back to where they were
+        // were they trying to open a page (e.g. booking a doctor)? go back there
+        // otherwise (they came from the home page) go to their own start page
+        const goTo = this.returnUrl != '/' ? this.returnUrl : this.startPage();
+        this.router.navigateByUrl(goTo);
       },
       error: (error) => {
         this.loading = false;

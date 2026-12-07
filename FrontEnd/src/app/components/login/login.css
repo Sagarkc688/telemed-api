@@ -1,93 +1,225 @@
-.login-page {
+/* shared by the Log in AND Sign up pages (register.ts points here too) */
+
+/* soft mint page, card fills most of the screen */
+.auth-page {
   display: flex;
-  align-items: flex-start;
-  min-height: calc(100vh - 70px);
-  padding: 40px 16px;
-  background:
-    radial-gradient(circle at 85% 15%, rgba(45, 212, 191, 0.3), transparent 40%),
-    linear-gradient(135deg, var(--tm-mint), #ccfbf1);
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 76px);
+  padding: 40px clamp(20px, 4.5vw, 72px);
+  background: var(--tm-mint);
 }
 
-/* one big card split in two */
-.login-split {
+/* one big card split in two: photo panel | form */
+.auth-card {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.1fr 1fr;
   width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
+  max-width: 1280px;
+  min-height: min(720px, calc(100vh - 156px));
+  overflow: hidden;
   background: white;
   border-radius: 28px;
-  overflow: hidden;
-  box-shadow:
-    0 2px 4px rgba(19, 78, 74, 0.08),
-    0 12px 24px rgba(19, 78, 74, 0.12),
-    0 32px 64px rgba(19, 78, 74, 0.16);
+  box-shadow: 0 2px 4px rgba(16, 40, 38, 0.06), 0 32px 64px rgba(16, 40, 38, 0.16);
 }
 
-/* LEFT: photo fills the whole half */
-.login-photo {
+/* ===== LEFT: photo + teal shade + text at the bottom ===== */
+.auth-panel {
   position: relative;
-  min-height: 580px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 44px;
+  overflow: hidden;
+  background: var(--tm-brand);          /* shows if the photo is missing */
+  color: white;
 }
-.login-photo img {
+.auth-photo {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-/* dark teal fade at the bottom so the white text is readable */
-.photo-caption {
+/* light at the top, almost solid dark teal at the bottom where the text sits */
+.auth-shade {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 80px 32px 32px;
+  inset: 0;
+  background: linear-gradient(180deg,
+              rgba(18, 48, 46, 0.35) 0%,
+              rgba(18, 48, 46, 0.25) 35%,
+              rgba(18, 48, 46, 0.88) 65%,
+              rgba(18, 48, 46, 0.96) 100%);
+}
+.auth-brand,
+.auth-message {
+  position: relative;                  /* above the photo and the shade */
+}
+.auth-brand {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 10px;
+  padding: 8px 14px 8px 8px;
+  border-radius: 14px;
+  background: rgba(18, 48, 46, 0.55);
   color: white;
-  background: linear-gradient(transparent, rgba(19, 78, 74, 0.95) 55%);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration: none;
 }
-.photo-caption h2 {
-  font-weight: 800;
+.auth-logo {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: white;
+  color: var(--tm-brand);
 }
-.photo-caption p {
+.auth-headline {
+  margin-bottom: 14px;
+  color: white;
+  font-size: clamp(2rem, 3.2vw, 2.9rem);
+  line-height: 1.1;
+}
+.auth-tagline {
+  max-width: 440px;
+  margin-bottom: 24px;
+  color: var(--tm-brand-text);
+  font-size: 1.1rem;
+}
+.auth-points {
+  display: grid;
+  gap: 10px;
   margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 500;
+}
+.auth-points i {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--tm-amber);
+}
+.auth-panel :focus-visible {
+  outline-color: var(--tm-amber);
 }
 
-/* RIGHT: the form */
-.login-side {
+/* ===== RIGHT: the form ===== */
+.auth-form {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: center;
-  padding: 48px 40px;
+  padding: 56px clamp(28px, 5vw, 72px);
 }
-.login-card {
-  width: 100%;
-  max-width: 400px;
+.auth-title {
+  margin-bottom: 6px;
+  font-size: clamp(2rem, 2.6vw, 2.5rem);
 }
-.login-img {
-  display: block;
-  margin: 0 auto 12px;
-  filter: drop-shadow(0 12px 12px rgba(0, 0, 0, 0.2));
+.auth-sub {
+  margin-bottom: 32px;
+  color: var(--tm-muted);
+  font-size: 1.08rem;
+}
+
+/* input with an icon on the left (and an optional button on the right) */
+.icon-input {
+  position: relative;
+}
+.icon-input > i {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--tm-muted);
+  pointer-events: none;
+}
+.icon-input .form-control {
+  height: 54px;
+  padding-left: 42px;
+  padding-right: 44px;
+  border-radius: 10px;
+}
+.icon-input .form-control.is-invalid {
+  background-image: none;          /* our own message is enough */
+}
+.show-btn {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--tm-muted);
+}
+.show-btn:hover {
+  background: var(--tm-light);
+  color: var(--tm-text);
+}
+.field-error {
+  margin-top: 4px;
+  color: #b91c1c;                   /* 6:1 on white */
+  font-size: 0.85rem;
+}
+.auth-submit {
+  height: 56px;
+  border-radius: 10px;
+}
+
+.auth-switch {
+  margin: 20px 0;
+  color: var(--tm-muted);
+  text-align: center;
+}
+.auth-switch a {
+  font-weight: 600;
 }
 
 .demo-box {
   padding: 12px 16px;
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--tm-mint);
   font-size: 0.9rem;
 }
 .demo-box summary {
   cursor: pointer;
   font-weight: 600;
-  color: var(--tm-dark);
 }
 
-/* tablets and phones: photo on top, form underneath */
-@media (max-width: 900px) {
-  .login-split {
+/* tablets and phones: the panel becomes a short strip on top */
+@media (max-width: 767px) {
+  .auth-card {
     grid-template-columns: 1fr;
   }
-  .login-photo {
-    min-height: 240px;
+  .auth-card {
+    min-height: 0;
+  }
+  .auth-panel {
+    gap: 24px;
+    padding: 28px;
+    min-height: 280px;
+  }
+  .auth-points {
+    display: none;
+  }
+  .auth-form {
+    padding: 32px 24px;
+  }
+}
+
+/* the card fades up when the page opens */
+@media (prefers-reduced-motion: no-preference) {
+  .auth-card {
+    animation: fadeUp 500ms ease-out both;
   }
 }

@@ -1,26 +1,66 @@
-/* ===== Theme colours - Calm teal, all checked for WCAG AA (4.5:1+) ===== */
+/* =====================================================================
+   TELEMEDICINE DESIGN SYSTEM
+   one teal + one light tint + neutral greys, one font (Inter),
+   8px spacing, 12px card corners, flat buttons, 1px borders + soft shadows.
+   Every text colour below is checked for WCAG AA (4.5:1 or more).
+   ===================================================================== */
 :root {
-  --tm-primary: #0f766e;   /* teal - white text 5.5:1 */
-  --tm-dark: #134e4a;      /* deep teal - white text 9.5:1 */
-  --tm-mint: #f0fdfa;      /* soft mint backgrounds */
-  --tm-accent: #f59e0b;    /* amber - decoration only, never for text */
-  --tm-light: #f7faf9;     /* page background */
-  --tm-text: #1c2b2a;      /* body text 14:1 */
-  --bs-secondary-color: #4b5563;   /* darker grey for Bootstrap's .text-muted */
+  --tm-primary: #2d5e5a;     /* deep teal - white text 7.4:1 */
+  --tm-dark: #1f4441;        /* darker teal for hover + footer - white text 10:1 */
+  --tm-tint: #eef5f3;        /* light teal tint for backgrounds and chips */
+  --tm-light: #f7f9f8;       /* page background */
+  --tm-border: #e3e8e6;      /* 1px borders */
+  --tm-text: #1b2624;        /* body text 15:1 */
+  --tm-muted: #5b6664;       /* secondary text 6:1 */
+  --spec: var(--tm-primary);   /* old specialty colour - now the same calm teal */
+  --tm-brand: #1f5c57;       /* deep teal for the navbar + hero - white text 7.7:1 */
+  --tm-brand-text: #d7eae6;  /* soft text on the brand teal - 6.2:1 */
+  --tm-brand-muted: #b8d6d1; /* labels on the brand teal - 5:1 */
+  --tm-footer: #12302e;      /* footer, darker than the hero */
+  --tm-amber: #f5b841;       /* warm accent - always with dark text #12302e (7.9:1) */
+  --tm-mint: #e8f3f0;        /* soft mint section background */
+  --tm-radius: 12px;
+  --tm-shadow: 0 1px 2px rgba(16, 40, 38, 0.05), 0 4px 12px rgba(16, 40, 38, 0.05);
+
+  /* make Bootstrap use our font, colours and corners */
+  --bs-body-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --bs-body-color: var(--tm-text);
+  --bs-secondary-color: var(--tm-muted);       /* Bootstrap's .text-muted */
+  --bs-border-color: var(--tm-border);
+  --bs-border-radius: 8px;
+  --bs-link-color: var(--tm-primary);
+  --bs-link-color-rgb: 45, 94, 90;
+  --bs-link-hover-color: var(--tm-dark);
+  --bs-link-hover-color-rgb: 31, 68, 65;
+}
+
+/* slightly bigger text on large screens (everything in rem grows with it) */
+@media (min-width: 1400px) {
+  html {
+    font-size: 17px;
+  }
 }
 
 body {
   background-color: var(--tm-light);
   color: var(--tm-text);
+  -webkit-font-smoothing: antialiased;
 }
 
-/* dark teal bars - navbar, card headers, profile header */
-.tm-gradient {
-  background: linear-gradient(135deg, var(--tm-dark), var(--tm-primary));
-  color: white;
+/* one heading style everywhere: bold, dark, slightly tight */
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--tm-text);
 }
 
-/* main button - uses Bootstrap's own button variables */
+/* ===== buttons: flat, no 3D edges ===== */
+.btn {
+  font-weight: 600;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
 .btn-tm {
   --bs-btn-bg: var(--tm-primary);
   --bs-btn-border-color: var(--tm-primary);
@@ -29,9 +69,9 @@ body {
   --bs-btn-hover-border-color: var(--tm-dark);
   --bs-btn-hover-color: white;
   --bs-btn-active-bg: var(--tm-dark);
+  --bs-btn-active-border-color: var(--tm-dark);
   --bs-btn-active-color: white;
 }
-
 /* .btn.btn-tm is stronger than Bootstrap's .btn, so the text stays white */
 .btn.btn-tm,
 .btn.btn-tm:hover,
@@ -39,47 +79,88 @@ body {
 .btn.btn-tm:active {
   color: white;
 }
-
-/* disabled: pale but still clearly visible */
+/* disabled: pale but still readable */
 .btn.btn-tm:disabled {
-  background: #cfe7e2;
-  border-color: #cfe7e2;
+  background: #d6e3e0;
+  border-color: #d6e3e0;
   color: #4b5563;
 }
 
-/* ===== Keyboard focus - always clearly visible ===== */
-:focus-visible {
-  outline: 3px solid var(--tm-text);
-  outline-offset: 2px;
+/* secondary button: white with a grey border, teal text */
+.btn-outline-tm {
+  --bs-btn-color: var(--tm-primary);
+  --bs-btn-bg: white;
+  --bs-btn-border-color: var(--tm-border);
+  --bs-btn-hover-color: var(--tm-dark);
+  --bs-btn-hover-bg: var(--tm-tint);
+  --bs-btn-hover-border-color: #c9d6d2;
+  --bs-btn-active-color: var(--tm-dark);
+  --bs-btn-active-bg: var(--tm-tint);
+  --bs-btn-active-border-color: var(--tm-primary);
 }
-/* on dark backgrounds use a bright amber ring instead */
-.tm-gradient :focus-visible {
-  outline-color: #fbbf24;
-}
-
-/* ===== Specialties: STRONG colour (badges, 5.3:1+ with white)
-         and SOFT colour (light icon backgrounds) ===== */
-/* colour is never the only clue - the name and icon are always shown */
-.spec-general-practice { --spec: #1d4ed8; --spec-soft: #dbeafe; }
-.spec-dermatology      { --spec: #9d174d; --spec-soft: #fce7f3; }
-.spec-cardiology       { --spec: #b91c1c; --spec-soft: #fee2e2; }
-.spec-paediatrics      { --spec: #92400e; --spec-soft: #ffedd5; }
-.spec-mental-health    { --spec: #6d28d9; --spec-soft: #ede9fe; }
-.spec-respiratory      { --spec: #0e7490; --spec-soft: #cffafe; }
-
-/* anything with a spec- class gets the strong colour by default */
-[class*="spec-"] {
-  background-color: var(--spec);
+/* chosen toggle buttons (working days, Yes/No) = solid teal */
+.btn-check:checked + .btn-outline-tm {
+  background: var(--tm-primary);
+  border-color: var(--tm-primary);
   color: white;
 }
 
-/* ===== Accepting patients - icon + text, not colour alone ===== */
-.status-yes { background-color: #166534; color: white; }
-.status-no  { background-color: #4b5563; color: white; }
+/* ===== form controls ===== */
+.form-control,
+.form-select {
+  border-color: var(--tm-border);
+  border-radius: 8px;
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--tm-primary);
+  box-shadow: 0 0 0 3px rgba(45, 94, 90, 0.15);
+}
+.form-label {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.form-check-input:checked {
+  background-color: var(--tm-primary);
+  border-color: var(--tm-primary);
+}
 
-/* ===== "Back" style links used on several pages ===== */
+/* ===== keyboard focus - always clearly visible ===== */
+:focus-visible {
+  outline: 3px solid var(--tm-primary);
+  outline-offset: 2px;
+}
+/* on dark backgrounds use a bright amber ring instead */
+.tm-gradient :focus-visible,
+.site-footer :focus-visible {
+  outline-color: #fbbf24;
+}
+
+/* old name kept so existing pages still work - now a FLAT teal, no gradient */
+.tm-gradient {
+  background: var(--tm-primary);
+  color: white;
+}
+
+/* ===== specialty chips: one calm style for all specialties =====
+   (soft tint + dark teal text, 8:1) - the name is always written, so colour is never the only clue */
+[class*="spec-"] {
+  background-color: var(--tm-tint);
+  color: var(--tm-primary);
+  font-weight: 600;
+}
+.badge[class*="spec-"] {
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+/* ===== accepting patients - icon + text, not colour alone ===== */
+.status-yes { background-color: #e7f4ec; color: #166534; }    /* 6.5:1 */
+.status-no  { background-color: #f1f3f2; color: #4b5563; }    /* 7:1 */
+
+/* ===== "Back" links ===== */
 .back-link {
-  color: var(--tm-dark);
+  color: var(--tm-primary);
   font-weight: 600;
   text-decoration: none;
 }
@@ -88,42 +169,127 @@ body {
   text-decoration: underline;
 }
 
-/* teal outline button - for secondary actions like "View profile" */
-.btn-outline-tm {
-  --bs-btn-color: var(--tm-primary);
-  --bs-btn-border-color: var(--tm-primary);
-  --bs-btn-hover-color: white;
-  --bs-btn-hover-bg: var(--tm-primary);
-  --bs-btn-hover-border-color: var(--tm-primary);
-  --bs-btn-active-color: white;
-  --bs-btn-active-bg: var(--tm-dark);
-  --bs-btn-active-border-color: var(--tm-dark);
-  font-weight: 600;
+/* ===== compact page header (title + one line) =====
+   .page-banner is the old name - restyled here so every page gets the same calm header */
+.page-header,
+.page-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.page-header h1,
+.page-banner h1 {
+  margin-bottom: 4px;
+  font-size: 1.9rem;
+}
+.page-header p,
+.page-banner p {
+  margin-bottom: 0;
+  color: var(--tm-muted);
+}
+.banner-text {
+  flex: 1;
+}
+/* the big photos and 3D icons in old headers are no longer shown */
+.banner-photo,
+.banner-icon {
+  display: none;
+}
+.banner-compact {
+  padding: 0;
 }
 
-/* ===== big footer ===== */
+/* small label above a heading, e.g. "HOW IT WORKS" */
+.eyebrow,
+.role-chip {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--tm-primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.role-chip i {
+  margin-right: 4px;
+}
+
+/* ===== cards ===== */
+.panel,
+.tm-card {
+  padding: 24px;
+  background: white;
+  border: 1px solid var(--tm-border);
+  border-radius: var(--tm-radius);
+  box-shadow: var(--tm-shadow);
+}
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--tm-text);
+}
+.panel-title i {
+  color: var(--tm-primary);
+}
+
+/* line icon in a soft teal circle (replaces the 3D emoji pictures) */
+.icon-circle {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--tm-tint);
+  color: var(--tm-primary);
+  font-size: 1.25rem;
+}
+
+/* round photo or initials */
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--tm-tint);
+  color: var(--tm-primary);
+  font-weight: 700;
+  object-fit: cover;
+}
+
+/* ===== footer ===== */
 .site-footer {
-  margin-top: 64px;
+  margin-top: 0;
   padding: 56px 0 24px;
-  background: var(--tm-dark);
+  background: var(--tm-footer);
   color: white;
-  border-radius: 40px 40px 0 0;
-  overflow: hidden;
 }
 .footer-brand {
-  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.15rem;
   font-weight: 700;
 }
 .footer-text {
-  color: #d1e7e3;               /* 9:1 on dark teal */
+  color: #d3e2df;               /* 10:1 on the footer */
 }
 .footer-title {
   margin-bottom: 12px;
-  font-size: 0.85rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #99d6cc;
+  color: #a8cfc8;               /* 6.8:1 */
 }
 .footer-links {
   display: grid;
@@ -140,96 +306,143 @@ body {
 .site-footer a:focus {
   text-decoration: underline;
 }
-
-/* giant faint wordmark across the bottom */
-.footer-wordmark {
-  margin: 24px 0 0;
-  font-size: clamp(3rem, 13vw, 10rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: rgba(255, 255, 255, 0.08);
-  text-align: center;
-  white-space: nowrap;
-  user-select: none;
+/* the 999 box stands out */
+.emergency-box {
+  padding: 16px;
+  border-radius: var(--tm-radius);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.emergency-box .footer-title {
+  color: #fca5a5;               /* soft red, 7:1 on the footer */
 }
 .footer-small {
-  margin: 16px 0 0;
+  margin: 32px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
   font-size: 0.8rem;
-  color: #b8d9d3;
-  text-align: center;
+  color: #b9d1cc;
 }
 
-/* ===== photo banner at the top of a page ===== */
-.page-banner {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  margin-bottom: 28px;
-  padding: 28px 32px;
-  border-radius: 24px;
-  background:
-    radial-gradient(circle at 90% 10%, rgba(45, 212, 191, 0.3), transparent 45%),
-    linear-gradient(135deg, var(--tm-mint), #ccfbf1);
-  box-shadow: 0 4px 16px rgba(19, 78, 74, 0.08);
-}
-.banner-text {
-  flex: 1;
-}
-.banner-text h1 {
-  font-weight: 800;
-  color: var(--tm-text);
-}
-.banner-text p {
-  max-width: 520px;
-  color: #374151;
-  font-size: 1.1rem;
+/* footer logo: same shape as the navbar logo, white on the dark footer */
+.logo-mark-footer {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: white;
+  color: var(--tm-dark);
+  font-size: 1.05rem;
 }
 
-/* photo turned slightly in 3D, like the home page */
-.banner-photo {
-  width: 42%;
-  max-width: 460px;
-  height: 210px;
-  object-fit: cover;
-  border-radius: 18px;
-  border: 5px solid white;
-  box-shadow:
-    0 2px 4px rgba(19, 78, 74, 0.08),
-    0 12px 24px rgba(19, 78, 74, 0.12),
-    0 24px 48px rgba(19, 78, 74, 0.16);
-  transform: perspective(1000px) rotateY(-6deg);
+/* =====================================================================
+   FULL-WIDTH LAYOUT
+   ===================================================================== */
+/* content fills the screen: only the side padding is left
+   (20px on phones -> 72px on wide screens). The cap only stops lines getting silly on huge monitors.
+   ".container.container" is stronger than Bootstrap's own .container widths, so this always wins */
+.container.container {
+  width: 100%;
+  max-width: 1920px;
+  padding-inline: clamp(20px, 4.5vw, 72px);
 }
 
-/* phones: photo goes underneath, full width, flat */
+/* every page gets space above the footer - except the home page,
+   whose last section (FAQ) runs straight into the footer */
+main {
+  padding-bottom: 96px;
+}
+main:has(app-home) {
+  padding-bottom: 0;
+}
+
+/* a full-width section: the BACKGROUND goes edge to edge, the content stays in .container */
+.band {
+  padding: 80px 0;
+}
+.band-mint {
+  background: var(--tm-mint);
+}
+.band-white {
+  background: white;
+  border-top: 1px solid var(--tm-border);
+  border-bottom: 1px solid var(--tm-border);
+}
 @media (max-width: 767px) {
-  .page-banner {
-    flex-direction: column;
-    align-items: stretch;
+  .band {
+    padding: 56px 0;
   }
-  .banner-photo {
-    width: 100%;
-    max-width: none;
-    transform: none;
+  main {
+    padding-bottom: 64px;
   }
 }
 
-/* ===== scroll reveal (used by the appReveal directive) ===== */
-.reveal {
-  opacity: 0;
+/* grey "loading" blocks used by skeleton cards */
+.skeleton {
+  display: block;
+  border-radius: 6px;
+  background: #e9eeec;
 }
-.reveal.revealed {
-  opacity: 1;
-  /* "backwards" = only during the animation, so appTilt still works afterwards */
-  animation: revealUp 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-}
-@keyframes revealUp {
-  from {
-    opacity: 0;
-    transform: translateY(40px) scale(0.98);
+
+/* =====================================================================
+   MOTION - calm and short. ALL of it sits inside this media query,
+   so people who switch animations off in their device settings get none.
+   ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+
+  /* fade up - used on page load and when scrolled into view */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: none; }
   }
-  to {
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* appReveal: hidden until 15% is on screen, then fades up ONCE */
+  .reveal {
+    opacity: 0;
+  }
+  .reveal.revealed {
     opacity: 1;
-    transform: none;
+    animation: fadeUp 500ms ease-out backwards;
+  }
+
+  /* one-after-another on load: style="--i: 0", "--i: 1" ... = 80ms apart */
+  .stagger-in {
+    animation: fadeUp 500ms ease-out both;
+    animation-delay: calc(var(--i, 0) * 80ms);
+  }
+
+  /* cards lift a little on hover */
+  .lift {
+    transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+  }
+  .lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 2px 4px rgba(16, 40, 38, 0.06), 0 12px 28px rgba(16, 40, 38, 0.10);
+  }
+
+  /* buttons: darken (colours above) and lift 1px */
+  .btn-tm,
+  .btn-outline-tm {
+    transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, transform 200ms ease;
+  }
+  .btn-tm:hover:not(:disabled),
+  .btn-outline-tm:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  /* skeleton cards: a very gentle shimmer - the only thing that moves continuously */
+  @keyframes shimmer {
+    from { background-position: 100% 0; }
+    to   { background-position: -100% 0; }
+  }
+  .skeleton {
+    background: linear-gradient(90deg, #e9eeec 25%, #f3f6f5 50%, #e9eeec 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.6s ease-in-out infinite;
   }
 }

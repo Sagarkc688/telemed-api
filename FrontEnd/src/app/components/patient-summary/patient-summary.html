@@ -1,0 +1,137 @@
+@if (!loading) {
+<div class="summary">
+
+  <!-- PROFILE CARD -->
+  <section class="profile-card" aria-label="Your profile">
+    <span class="profile-avatar" aria-hidden="true">{{ initials() }}</span>
+    <div class="flex-grow-1">
+      <h2 class="profile-name">{{ name() }}</h2>
+      <p class="profile-meta">{{ auth.user()?.email }}</p>
+      <span class="status-pill"><span class="dot" aria-hidden="true"></span> Active patient</span>
+    </div>
+    <!-- heartbeat line (decoration only) -->
+    <svg class="profile-pulse" viewBox="0 0 260 60" aria-hidden="true">
+      <polyline points="0,32 90,32 102,32 112,12 124,52 136,4 148,44 158,32 260,32" />
+    </svg>
+    <a routerLink="/doctors" class="btn btn-tm profile-btn">
+      <i class="bi bi-calendar2-plus" aria-hidden="true"></i> Book appointment
+    </a>
+  </section>
+
+  <!-- 4 STATS from my real consultations -->
+  <div class="row g-3 my-1">
+    <div class="col-6 col-lg-3">
+      <div class="stat lift">
+        <span class="stat-icon"><i class="bi bi-calendar-event" aria-hidden="true"></i></span>
+        <div><span class="stat-number" [appCountUp]="upcoming().length"></span><span class="stat-label">Upcoming</span></div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="stat lift">
+        <span class="stat-icon icon-green"><i class="bi bi-check2-circle" aria-hidden="true"></i></span>
+        <div><span class="stat-number" [appCountUp]="completedCount()"></span><span class="stat-label">Completed</span></div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="stat lift">
+        <span class="stat-icon icon-purple"><i class="bi bi-capsule" aria-hidden="true"></i></span>
+        <div><span class="stat-number" [appCountUp]="prescriptions().length"></span><span class="stat-label">Prescriptions</span></div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="stat lift">
+        <span class="stat-icon icon-red"><i class="bi bi-activity" aria-hidden="true"></i></span>
+        <div><span class="stat-number">{{ averageSeverity() }}<small> / 10</small></span><span class="stat-label">Average symptom severity</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+
+    <!-- SYMPTOM TREND (line chart drawn with SVG) -->
+    <div class="col-lg-8">
+      <section class="card-box h-100" aria-labelledby="trend-title">
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <div>
+            <h2 id="trend-title" class="box-title">Symptom severity over time</h2>
+            <p class="box-sub">Average severity of the symptoms you added, per appointment (0 = none, 10 = worst).</p>
+          </div>
+        </div>
+
+        <p class="visually-hidden">{{ chartSummary() }}</p>
+        @if (severityPoints().length < 2) {
+          <p class="empty-box">Add symptoms to your appointments to see a trend here.</p>
+        } @else {
+          <svg class="trend" [attr.viewBox]="'0 0 ' + chartWidth + ' ' + chartHeight" preserveAspectRatio="none" aria-hidden="true">
+            <!-- guide lines at 0, 5 and 10 -->
+            <line [attr.x1]="0" [attr.x2]="chartWidth" [attr.y1]="y(10)" [attr.y2]="y(10)" class="guide" />
+            <line [attr.x1]="0" [attr.x2]="chartWidth" [attr.y1]="y(5)" [attr.y2]="y(5)" class="guide" />
+            <line [attr.x1]="0" [attr.x2]="chartWidth" [attr.y1]="y(0)" [attr.y2]="y(0)" class="guide" />
+            <polygon [attr.points]="areaPoints()" class="area" />
+            <polyline [attr.points]="linePoints()" class="line" />
+            @for (p of severityPoints(); track $index; let i = $index) {
+              <circle [attr.cx]="x(i)" [attr.cy]="y(p.value)" r="5" class="point" />
+            }
+          </svg>
+          <div class="trend-labels" aria-hidden="true">
+            @for (p of severityPoints(); track $index) {
+              <span><strong>{{ p.value }}</strong>{{ p.date | date: 'd MMM' }}</span>
+            }
+          </div>
+        }
+      </section>
+    </div>
+
+    <!-- NEXT APPOINTMENT + LATEST NOTE -->
+    <div class="col-lg-4 d-grid gap-3 align-content-start">
+      <section class="next-box" aria-labelledby="next-title">
+        <h2 id="next-title" class="next-eyebrow">Next appointment</h2>
+        @if (nextAppointment(); as next) {
+          <p class="next-when">{{ next.appointment.date | date: 'EEE d MMM' }} · {{ next.appointment.time_slot }}</p>
+          <p class="next-with">
+            <i class="bi" [class.bi-camera-video]="next.appointment.type == 'video'"
+               [class.bi-telephone]="next.appointment.type != 'video'" aria-hidden="true"></i>
+            {{ next.appointment.type == 'video' ? 'Video' : 'Phone' }} with {{ next.doctor.name }}
+          </p>
+        } @else {
+          <p class="next-with mb-3">Nothing booked yet.</p>
+          <a routerLink="/doctors" class="btn btn-light btn-sm">Find a doctor</a>
+        }
+      </section>
+
+      <section class="card-box" aria-labelledby="note-title">
+        <h2 id="note-title" class="box-title"><i class="bi bi-journal-medical" aria-hidden="true"></i> Latest doctor's note</h2>
+        @if (latestNote(); as note) {
+          <p class="note-diagnosis">{{ note.consultation_notes.diagnosis }}</p>
+          <p class="box-sub mb-0">{{ note.doctor.name }} · {{ note.appointment.date | date: 'd MMM y' }}</p>
+        } @else {
+          <p class="box-sub mb-0">No notes yet – they appear after your doctor completes an appointment.</p>
+        }
+      </section>
+    </div>
+
+    <!-- RECENT PRESCRIPTIONS -->
+    <div class="col-12">
+      <section class="card-box" aria-labelledby="rx-title">
+        <h2 id="rx-title" class="box-title"><i class="bi bi-capsule" aria-hidden="true"></i> Recent prescriptions</h2>
+        @if (prescriptions().length == 0) {
+          <p class="box-sub mb-0">No prescriptions yet.</p>
+        } @else {
+          <ul class="rx-list">
+            @for (p of prescriptions().slice(0, 4); track $index) {
+              <li>
+                <span class="rx-icon" aria-hidden="true"><i class="bi bi-capsule-pill"></i></span>
+                <div>
+                  <p class="rx-name">{{ p.medicine }} <span class="rx-dose">{{ p.dosage }}</span></p>
+                  <p class="box-sub mb-0">{{ p.frequency }} · {{ p.duration_days }} days · {{ p.doctor }}, {{ p.date | date: 'd MMM' }}</p>
+                </div>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    </div>
+
+  </div>
+</div>
+}

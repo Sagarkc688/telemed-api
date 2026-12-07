@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { Doctor } from './doctor';
+import { testProviders } from '../../testing/test-providers';
 
 describe('Doctor', () => {
   let component: Doctor;
@@ -8,9 +8,9 @@ describe('Doctor', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Doctor]
-    })
-    .compileComponents();
+      imports: [Doctor],
+      providers: testProviders
+    }).compileComponents();
 
     fixture = TestBed.createComponent(Doctor);
     component = fixture.componentInstance;
@@ -20,4 +20,5 @@ describe('Doctor', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
 });

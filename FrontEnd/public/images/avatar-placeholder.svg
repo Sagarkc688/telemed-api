@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <!-- plain placeholder when a doctor has no photo: soft teal circle + simple person outline -->
+  <rect width="96" height="96" fill="#eef5f3"/>
+  <circle cx="48" cy="38" r="16" fill="#2d5e5a"/>
+  <path d="M16 92c4-18 17-28 32-28s28 10 32 28z" fill="#2d5e5a"/>
+</svg>

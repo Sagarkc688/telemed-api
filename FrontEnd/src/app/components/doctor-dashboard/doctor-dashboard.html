@@ -1,0 +1,135 @@
+<div class="container dash-page">
+
+  <!-- GREETING -->
+  <header class="page-header">
+    <div>
+      <p class="today-date mb-1">{{ now | date: 'EEEE d MMMM' }}</p>
+      <h1>{{ greeting() }}, {{ doctorName() }}</h1>
+    </div>
+    <a routerLink="/my-availability" class="btn btn-outline-tm">
+      <i class="bi bi-calendar-week" aria-hidden="true"></i> Edit working days
+    </a>
+  </header>
+
+  @if (loading) {
+    <p role="status"><span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span> Loading your day…</p>
+  } @else if (errorMessage) {
+    <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+  } @else {
+
+    <!-- 4 STATS -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-lg-3">
+        <div class="stat lift"><span class="stat-label">Appointments today</span><span class="stat-number" [appCountUp]="todays.length"></span></div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat lift"><span class="stat-label">Completed today</span><span class="stat-number" [appCountUp]="completedToday()"></span></div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat lift"><span class="stat-label">This week</span><span class="stat-number" [appCountUp]="weekCount"></span></div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <a class="stat stat-link lift" routerLink="/appointments" [queryParams]="{ status: 'booked', date_to: yesterday }">
+          <span class="stat-label">Notes to write</span>
+          <span class="stat-number" [appCountUp]="toReview.length"></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- LEFT: today's list (or what's coming up if today is empty) -->
+      <div class="col-lg-8">
+        <section class="tm-card p-0" aria-labelledby="list-title">
+          <div class="list-head">
+            <h2 id="list-title" class="h6 m-0">
+              {{ todays.length ? "Today's appointments" : 'Coming up' }}
+            </h2>
+            <a routerLink="/appointments">View all</a>
+          </div>
+
+          @if (todays.length == 0 && upcoming.length == 0) {
+            <p class="empty">
+              <i class="bi bi-calendar2-x" aria-hidden="true"></i>
+              No booked appointments. Patients can book you on your working days.
+            </p>
+          }
+
+          <ul class="appt-list">
+            @for (a of (todays.length ? todays : upcoming.slice(0, 6)); track a._id; let i = $index) {
+              <!-- rows fade in one after another (80ms apart) -->
+              <li class="stagger-in" [style.--i]="i">
+                <a class="appt-row" routerLink="/appointments"
+                   [queryParams]="{ date_from: a.appointment.date, date_to: a.appointment.date }">
+                  <span class="appt-time">
+                    {{ a.appointment.time_slot }}
+                    @if (!todays.length) {
+                      <span class="appt-day">{{ a.appointment.date | date: 'EEE d MMM' }}</span>
+                    }
+                  </span>
+                  <span class="avatar avatar-sm" aria-hidden="true">{{ initials(a.patient.name) }}</span>
+                  <span class="appt-main">
+                    <span class="appt-patient">{{ a.patient.name }}</span>
+                    <span class="appt-note">{{ symptomPreview(a) }}</span>
+                  </span>
+                  <span class="appt-type">
+                    <i class="bi" [class.bi-camera-video]="a.appointment.type == 'video'"
+                       [class.bi-telephone]="a.appointment.type != 'video'" aria-hidden="true"></i>
+                    {{ a.appointment.type == 'video' ? 'Video' : 'Phone' }}
+                  </span>
+                  <span class="chip chip-{{ statusLabel(a).toLowerCase() }}">{{ statusLabel(a) }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </section>
+      </div>
+
+      <!-- RIGHT: next appointment + working days -->
+      <div class="col-lg-4 d-grid gap-4 align-content-start">
+
+        @if (nextAppointment(); as next) {
+          <section class="next-card stagger-in" style="--i: 2" aria-labelledby="next-title">
+            <h2 id="next-title" class="next-eyebrow">Next appointment</h2>
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="avatar next-avatar" aria-hidden="true">{{ initials(next.patient.name) }}</span>
+              <div>
+                <p class="next-name">{{ next.patient.name }}</p>
+                <p class="next-meta">
+                  {{ next.appointment.date | date: 'EEE d MMM' }} · {{ next.appointment.time_slot }} ·
+                  {{ next.appointment.type == 'video' ? 'Video' : 'Phone' }}
+                </p>
+              </div>
+            </div>
+            <p class="next-symptoms">
+              <span class="visually-hidden">Symptoms: </span>{{ symptomPreview(next) }}
+            </p>
+            <a class="btn btn-light w-100" routerLink="/appointments"
+               [queryParams]="{ date_from: next.appointment.date, date_to: next.appointment.date }">
+              <i class="bi bi-folder2-open" aria-hidden="true"></i> Open appointment
+            </a>
+          </section>
+        }
+
+        <section class="tm-card" aria-labelledby="days-title">
+          <h2 id="days-title" class="h6">My working days</h2>
+          <ul class="day-row" aria-label="Days you work">
+            @for (d of weekDays; track d) {
+              <li class="day" [class.on]="worksOn(d)">
+                <span aria-hidden="true">{{ d.charAt(0) }}</span>
+                <span class="visually-hidden">{{ d }}: {{ worksOn(d) ? 'working' : 'not working' }}</span>
+              </li>
+            }
+          </ul>
+          @if (doctor) {
+            <p class="small text-muted mb-0">
+              09:00 – 17:00 · {{ doctor.clinic.name }} ·
+              {{ doctor.accepting_patients ? 'Taking new patients' : 'Not taking new patients' }}
+            </p>
+          }
+        </section>
+
+      </div>
+    </div>
+  }
+</div>

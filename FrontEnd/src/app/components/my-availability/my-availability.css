@@ -1,10 +1,30 @@
-.panel {
-  max-width: 640px;
-  padding: 24px;
-  background: white;
-  border: 1px solid #e2ece9;
-  border-radius: 14px;
+/* the card itself comes from .panel in styles.css - here only the width */
+.availability-card {
+  max-width: 680px;
 }
+
+/* photo + name row */
+.who {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e2ece9;
+}
+.who-photo {
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid white;
+  box-shadow: 0 4px 12px rgba(19, 78, 74, 0.2);
+}
+
+/* legend looks like a heading */
+legend.panel-title {
+  float: none;
+  width: auto;
+}
+
 .day-btn {
-  min-width: 64px;
+  min-width: 72px;
 }

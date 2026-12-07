@@ -1,0 +1,80 @@
+<div class="container py-4">
+
+  <header class="page-header">
+    <div>
+      <h1>About this service</h1>
+      <p>Privacy, terms, accessibility and how to contact us.</p>
+    </div>
+  </header>
+
+  <div class="row g-4">
+
+    <!-- side menu: jump to a section -->
+    <nav class="col-lg-3" aria-label="On this page">
+      <ul class="info-menu">
+        @for (s of sections; track s.id) {
+          <li>
+            <a routerLink="/info" [fragment]="s.id">
+              <i class="bi {{ s.icon }}" aria-hidden="true"></i> {{ s.title }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="col-lg-9 d-grid gap-4">
+
+      <section id="privacy" class="panel">
+        <h2 class="h4">Privacy policy</h2>
+        <p>We only keep what we need to run your appointments: your name, email, the symptoms you add,
+           and your doctor's notes and prescriptions.</p>
+        <ul>
+          <li>Only <strong>you</strong>, the <strong>doctor you booked</strong> and the
+              <strong>site administrator</strong> can see an appointment.</li>
+          <li>Your login is kept in this browser tab only (session storage) and is forgotten when you
+              log out or close the tab.</li>
+          <li>We never sell or share your information.</li>
+        </ul>
+      </section>
+
+      <section id="terms" class="panel">
+        <h2 class="h4">Terms of use</h2>
+        <ul>
+          <li>This service is for <strong>non-urgent</strong> health problems. In an emergency call
+              <a href="tel:999">999</a>.</li>
+          <li>Please cancel an appointment you can no longer attend, so another patient can have it.</li>
+          <li>This website is a <strong>university coursework demo</strong> (COM661, Ulster University).
+              The doctors, patients and photos are not real, and no real medical advice is given.</li>
+        </ul>
+      </section>
+
+      <section id="accessibility" class="panel">
+        <h2 class="h4">Accessibility statement</h2>
+        <p>We want everyone to be able to use this website. It aims to meet <strong>WCAG 2.2 level AA</strong>:</p>
+        <ul>
+          <li>All text has a contrast of at least 4.5:1 with its background.</li>
+          <li>Colour is never the only way information is shown – statuses also have an icon and words.</li>
+          <li>Everything works with a keyboard, with a clearly visible focus ring and a
+              “Skip to main content” link.</li>
+          <li>Forms have labels, and errors are announced to screen readers.</li>
+          <li>Animations are switched off if your device is set to “reduce motion”.</li>
+          <li>Pages work on phones, tablets and desktops, and when zoomed to 200%.</li>
+        </ul>
+      </section>
+
+      <section id="contact" class="panel">
+        <h2 class="h4">Contact</h2>
+        <p>This is a demo, so there is no real support team. In real life you could contact:</p>
+        <ul class="list-unstyled d-grid gap-2 mb-0">
+          <li><i class="bi bi-telephone text-danger" aria-hidden="true"></i>
+              Emergency: <a href="tel:999"><strong>999</strong></a></li>
+          <li><i class="bi bi-telephone" aria-hidden="true"></i>
+              Urgent advice: <a href="tel:111"><strong>NHS 111</strong></a></li>
+          <li><i class="bi bi-calendar2-check" aria-hidden="true"></i>
+              Your appointments: <a routerLink="/appointments">My appointments</a></li>
+        </ul>
+      </section>
+
+    </div>
+  </div>
+</div>

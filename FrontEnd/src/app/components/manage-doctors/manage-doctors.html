@@ -1,37 +1,86 @@
 <section class="container py-4">
 
-  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <!-- HEADER -->
+  <header class="page-header">
     <div>
-      <h1 class="mb-1">Manage doctors</h1>
-      <p class="text-muted mb-0">
-        Click a column heading to sort, type in the boxes under the headings to filter,
-        and click a row (or press Enter on it) to edit or delete that doctor.
-      </p>
+      <span class="role-chip"><i class="bi bi-shield-lock" aria-hidden="true"></i> Admin</span>
+      <h1>Manage doctors</h1>
+      <p>Add new doctors, update their details and working days, or remove them.</p>
     </div>
-    <button type="button" class="btn btn-tm" (click)="startAdd()">
-      <i class="bi bi-person-plus" aria-hidden="true"></i> Add doctor
-    </button>
-  </div>
+    <div class="d-flex flex-wrap gap-2">
+      <a routerLink="/admin" class="btn btn-outline-tm">
+        <i class="bi bi-speedometer2" aria-hidden="true"></i> Back to dashboard
+      </a>
+      <button type="button" class="btn btn-tm" (click)="startAdd()">
+        <i class="bi bi-person-plus" aria-hidden="true"></i> Add doctor
+      </button>
+    </div>
+  </header>
 
   @if (message) {
-    <div class="alert alert-success" role="status">{{ message }}</div>
+    <div class="alert alert-success" role="status">
+      <i class="bi bi-check-circle-fill" aria-hidden="true"></i> {{ message }}
+    </div>
   }
   @if (errorMessage) {
     <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
   }
 
-  <!-- FE18: the data grid -->
-  <ag-grid-angular
-      class="ag-theme-quartz doctor-grid"
-      [rowData]="doctors"
-      [columnDefs]="headings"
-      [defaultColDef]="defaultColDef"
-      [pagination]="pagination"
-      [paginationPageSize]="paginationPageSize"
-      [paginationPageSizeSelector]="paginationPageSizeSelector"
-      [loading]="loading"
-      (rowClicked)="onRowClicked($event)"
-      (cellKeyDown)="onCellKeyDown($event)" />
+  <!-- SUMMARY TILES - worked out from the same GET /doctors data as the grid -->
+  <div class="row g-4 mb-4">
+    <div class="col-6 col-xl-3">
+      <div class="mini-tile lift">
+        <span class="mini-icon"><i class="bi bi-people" aria-hidden="true"></i></span>
+        <div><span class="mini-number">{{ doctors.length }}</span><span class="mini-label">Doctors</span></div>
+      </div>
+    </div>
+    <div class="col-6 col-xl-3">
+      <div class="mini-tile lift">
+        <span class="mini-icon mini-green"><i class="bi bi-person-check" aria-hidden="true"></i></span>
+        <div><span class="mini-number">{{ acceptingCount() }}</span><span class="mini-label">Taking new patients</span></div>
+      </div>
+    </div>
+    <div class="col-6 col-xl-3">
+      <div class="mini-tile lift">
+        <span class="mini-icon mini-amber"><i class="bi bi-geo-alt" aria-hidden="true"></i></span>
+        <div><span class="mini-number">{{ townCount() }}</span><span class="mini-label">Towns covered</span></div>
+      </div>
+    </div>
+    <div class="col-6 col-xl-3">
+      <div class="mini-tile lift">
+        <span class="mini-icon mini-purple"><i class="bi bi-award" aria-hidden="true"></i></span>
+        <div><span class="mini-number">{{ averageYears() }}</span><span class="mini-label">Average years' experience</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FE18: the data grid, inside a card. autoHeight = the grid grows to fit its rows (no inner scrollbar) -->
+  <div class="panel grid-panel">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <h2 class="panel-title m-0">
+        <i class="bi bi-people" aria-hidden="true"></i> All doctors
+        <span class="count-badge">{{ doctors.length }}</span>
+      </h2>
+      <p class="grid-help mb-0">
+        <i class="bi bi-info-circle" aria-hidden="true"></i>
+        Click a heading to sort, type under it to filter, click a row (or press Enter) to edit.
+      </p>
+    </div>
+
+    <ag-grid-angular
+        class="ag-theme-quartz doctor-grid"
+        [rowData]="doctors"
+        [columnDefs]="headings"
+        [defaultColDef]="defaultColDef"
+        [domLayout]="'autoHeight'"
+        [rowHeight]="56"
+        [pagination]="pagination"
+        [paginationPageSize]="paginationPageSize"
+        [paginationPageSizeSelector]="paginationPageSizeSelector"
+        [loading]="loading"
+        (rowClicked)="onRowClicked($event)"
+        (cellKeyDown)="onCellKeyDown($event)" />
+  </div>
 
   <!-- SELECTED DOCTOR -->
   @if (selected && mode != 'add') {

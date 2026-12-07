@@ -1,4 +1,5 @@
 from flask import Blueprint, make_response, jsonify, request, g
+import re
 from bson import ObjectId
 import globals
 from decorators import jwt_required, role_required, valid_id_required
@@ -26,9 +27,24 @@ def show_all_doctors():
         if accepting not in ("true", "false"):
             return make_response(jsonify({"error": "accepting must be true or false"}), 400)
         query['accepting_patients'] = (accepting == "true")    # turn text into a boolean
+    # search by name: "wil" finds "Dr Aoife Wilson" (any part, any case)
+    # re.escape stops symbols like "(" or "*" from breaking the search
+    if request.args.get('name'):
+        query['name'] = {"$regex": re.escape(request.args.get('name').strip()), "$options": "i"}
+
+    # optional sort: experience (most first) or name (A-Z)
+    sort_by = request.args.get('sort', '').strip()
+    if sort_by not in ("", "experience", "name"):
+        return make_response(jsonify({"error": "sort must be experience or name"}), 400)
+
+    cursor = doctors.find(query)
+    if sort_by == "experience":
+        cursor = cursor.sort("years_experience", -1)
+    elif sort_by == "name":
+        cursor = cursor.sort("name", 1)
 
     data_to_return = []
-    for doctor in doctors.find(query):
+    for doctor in cursor:
         doctor['_id'] = str(doctor['_id'])
         data_to_return.append(doctor)
 
@@ -70,6 +86,11 @@ def show_nearby_doctors():
     query = {}
     if request.args.get('specialty'):
         query['specialty'] = request.args.get('specialty').strip()
+    # the same name search and accepting filter as GET /doctors
+    if request.args.get('name'):
+        query['name'] = {"$regex": re.escape(request.args.get('name').strip()), "$options": "i"}
+    if request.args.get('accepting') == "true":
+        query['accepting_patients'] = True
 
     # $geoNear sorts by distance and adds how far away each doctor is
     pipeline = [

@@ -1,0 +1,141 @@
+<section class="auth-page">
+  <div class="auth-card">
+
+    <!-- LEFT: photo panel with a teal shade so the white text is always readable -->
+    <div class="auth-panel">
+      <img src="images/login-bg.jpg" class="auth-photo" alt="" (error)="$any($event.target).style.display = 'none'">
+      <div class="auth-shade" aria-hidden="true"></div>
+
+      <a routerLink="/" class="auth-brand">
+        <span class="auth-logo" aria-hidden="true"><i class="bi bi-activity"></i></span>
+        Telemedicine
+      </a>
+
+      <div class="auth-message">
+        <h2 class="auth-headline">Your doctor,<br>a click away.</h2>
+        <p class="auth-tagline">Create a free patient account to book appointments and keep your health record in one place.</p>
+        <ul class="auth-points">
+          <li><i class="bi bi-camera-video" aria-hidden="true"></i> Video or phone appointments</li>
+          <li><i class="bi bi-patch-check" aria-hidden="true"></i> GMC-registered GPs and specialists</li>
+          <li><i class="bi bi-calendar-check" aria-hidden="true"></i> Free to book, cancel any time</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- RIGHT: the sign-up form -->
+    <div class="auth-form">
+      <h1 class="auth-title">Create your account</h1>
+      <p class="auth-sub">Sign up as a patient. It takes less than a minute.</p>
+
+      @if (errorMessage) {
+        <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+      }
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" novalidate>
+
+        <div class="mb-3">
+          <label for="r-name" class="form-label">Full name</label>
+          <div class="icon-input">
+            <i class="bi bi-person-vcard" aria-hidden="true"></i>
+            <input id="r-name" type="text" class="form-control" formControlName="name"
+                   autocomplete="name" placeholder="e.g. Sarah Smith"
+                   [class.is-invalid]="isInvalid('name')" [attr.aria-invalid]="isInvalid('name')"
+                   aria-describedby="r-name-error">
+          </div>
+          @if (isInvalid('name')) {
+            <div id="r-name-error" class="field-error">Please enter your name.</div>
+          }
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-sm-6">
+            <label for="r-username" class="form-label">Username</label>
+            <div class="icon-input">
+              <i class="bi bi-person" aria-hidden="true"></i>
+              <input id="r-username" type="text" class="form-control" formControlName="username"
+                     autocomplete="username" placeholder="e.g. sarah_s"
+                     [class.is-invalid]="isInvalid('username')" [attr.aria-invalid]="isInvalid('username')"
+                     aria-describedby="r-username-help">
+            </div>
+            <div id="r-username-help" [class]="isInvalid('username') ? 'field-error' : 'form-text'">
+              3–20 lower-case letters, numbers or _
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <label for="r-email" class="form-label">Email</label>
+            <div class="icon-input">
+              <i class="bi bi-envelope" aria-hidden="true"></i>
+              <input id="r-email" type="email" class="form-control" formControlName="email"
+                     autocomplete="email" placeholder="you@example.com"
+                     [class.is-invalid]="isInvalid('email')" [attr.aria-invalid]="isInvalid('email')"
+                     aria-describedby="r-email-error">
+            </div>
+            @if (isInvalid('email')) {
+              <div id="r-email-error" class="field-error">Please enter a valid email.</div>
+            }
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-sm-6">
+            <label for="r-password" class="form-label">Password</label>
+            <div class="icon-input">
+              <i class="bi bi-lock" aria-hidden="true"></i>
+              <input id="r-password" [type]="showPassword ? 'text' : 'password'" class="form-control"
+                     formControlName="password" autocomplete="new-password"
+                     [class.is-invalid]="isInvalid('password')" [attr.aria-invalid]="isInvalid('password')"
+                     aria-describedby="r-password-help">
+              <button type="button" class="show-btn" (click)="showPassword = !showPassword"
+                      [attr.aria-label]="showPassword ? 'Hide passwords' : 'Show passwords'"
+                      [attr.aria-pressed]="showPassword">
+                <i class="bi" [class.bi-eye]="!showPassword" [class.bi-eye-slash]="showPassword" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div id="r-password-help" [class]="isInvalid('password') ? 'field-error' : 'form-text'">
+              At least 8 characters
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <label for="r-confirm" class="form-label">Confirm password</label>
+            <div class="icon-input">
+              <i class="bi bi-lock" aria-hidden="true"></i>
+              <input id="r-confirm" [type]="showPassword ? 'text' : 'password'" class="form-control"
+                     formControlName="confirm" autocomplete="new-password"
+                     [class.is-invalid]="confirmInvalid()" [attr.aria-invalid]="confirmInvalid()"
+                     aria-describedby="r-confirm-error">
+            </div>
+            @if (confirmInvalid()) {
+              <div id="r-confirm-error" class="field-error">The passwords don't match.</div>
+            }
+          </div>
+        </div>
+
+        <div class="form-check mb-4">
+          <input id="r-terms" type="checkbox" class="form-check-input" formControlName="terms"
+                 [class.is-invalid]="isInvalid('terms')" [attr.aria-invalid]="isInvalid('terms')"
+                 aria-describedby="r-terms-error">
+          <label for="r-terms" class="form-check-label">
+            I agree to the <a routerLink="/info" fragment="terms">terms of use</a> and
+            <a routerLink="/info" fragment="privacy">privacy policy</a>
+          </label>
+          @if (isInvalid('terms')) {
+            <div id="r-terms-error" class="field-error">Please accept the terms to continue.</div>
+          }
+        </div>
+
+        <button type="submit" class="btn btn-tm btn-lg w-100 auth-submit" [disabled]="loading">
+          @if (loading) {
+            <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span> Creating account…
+          } @else {
+            Create account
+          }
+        </button>
+      </form>
+
+      <p class="auth-switch">
+        Already have an account? <a routerLink="/login">Log in</a>
+      </p>
+    </div>
+
+  </div>
+</section>

@@ -4,6 +4,7 @@ import { DatePipe, TitleCasePipe } from '@angular/common';
 import { switchMap, catchError, of } from 'rxjs';
 import { TelemedApi } from '../../services/telemed-api';
 import { Auth } from '../../services/auth';
+import { PatientSummary } from '../patient-summary/patient-summary';
 import { SymptomForm } from '../symptom-form/symptom-form';
 import { AppointmentActions } from '../appointment-actions/appointment-actions';
 import { NotesForm } from '../notes-form/notes-form';
@@ -13,7 +14,7 @@ import { FeedbackForm } from '../feedback-form/feedback-form';
 @Component({
   selector: 'app-appointments',
   imports: [RouterModule, DatePipe, TitleCasePipe, SymptomForm, AppointmentActions,
-            NotesForm, Prescriptions, FeedbackForm],
+            NotesForm, Prescriptions, FeedbackForm, PatientSummary],
   templateUrl: './appointments.html',
   styleUrl: './appointments.css'
 })
@@ -33,6 +34,7 @@ export class Appointments {
   loading: boolean = true;
   errorMessage: string = '';
   openId: string | null = null;     // which appointment is expanded
+  showFilters: boolean = false;     // the filter bar opens with the "Filters" button
 
   statuses = ['pending', 'booked', 'completed', 'cancelled'];
   urgencies = ['low', 'medium', 'high'];

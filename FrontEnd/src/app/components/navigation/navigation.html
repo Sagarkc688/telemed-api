@@ -1,14 +1,15 @@
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
-<nav class="navbar navbar-expand-md tm-gradient tm-navbar sticky-top"
-     data-bs-theme="dark" aria-label="Main navigation">
+<nav class="navbar navbar-expand-md tm-navbar sticky-top" data-bs-theme="dark" [class.scrolled]="scrolled" aria-label="Main navigation">
   <div class="container">
 
+    <!-- logo (the same one is used in the footer) -->
     <a class="navbar-brand tm-brand" routerLink="/" (click)="closeMenu()">
-      <span class="brand-icon" aria-hidden="true"><i class="bi bi-heart-pulse-fill"></i></span> Telemedicine
+      <span class="logo-mark" aria-hidden="true"><i class="bi bi-activity"></i></span>
+      Telemedicine
     </a>
 
-    <button class="navbar-toggler tm-toggler" type="button"
+    <button class="navbar-toggler" type="button"
             (click)="toggleMenu()"
             [attr.aria-expanded]="menuOpen"
             aria-controls="mainMenu"
@@ -17,70 +18,135 @@
     </button>
 
     <div class="collapse navbar-collapse" id="mainMenu" [class.show]="menuOpen">
-      <ul class="navbar-nav ms-auto">
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/"
-             routerLinkActive="active"
-             [routerLinkActiveOptions]="{ exact: true }"
-             ariaCurrentWhenActive="page"
-             (click)="closeMenu()">Home</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/doctors"
-             routerLinkActive="active"
-             ariaCurrentWhenActive="page"
-             (click)="closeMenu()">Find a Doctor</a>
-        </li>
 
-        @if (auth.user(); as user) {
-          <li class="nav-item">
-            <a class="nav-link" routerLink="/appointments"
-               routerLinkActive="active" ariaCurrentWhenActive="page"
-               (click)="closeMenu()">Appointments</a>
-          </li>
-                    @if (user.role == 'admin') {
+      <!-- LINKS - different for each role -->
+      <ul class="navbar-nav mx-auto align-items-md-center">
+        @switch (auth.user()?.role) {
+
+          @case ('doctor') {
+            <!-- doctors: no "Find a doctor" - they don't book appointments -->
             <li class="nav-item">
-              <a class="nav-link" routerLink="/admin"
-                 routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
-                 ariaCurrentWhenActive="page"
+              <a class="nav-link" routerLink="/" routerLinkActive="active"
+                 [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page"
                  (click)="closeMenu()">Dashboard</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" routerLink="/admin/doctors"
-                 routerLinkActive="active" ariaCurrentWhenActive="page"
-                 (click)="closeMenu()">Manage doctors</a>
+              <a class="nav-link" routerLink="/appointments" routerLinkActive="active"
+                 ariaCurrentWhenActive="page" (click)="closeMenu()">Appointments</a>
             </li>
-          }
-                    @if (user.role == 'doctor') {
             <li class="nav-item">
-              <a class="nav-link" routerLink="/my-availability"
-                 routerLinkActive="active" ariaCurrentWhenActive="page"
-                 (click)="closeMenu()">My working days</a>
+              <a class="nav-link" routerLink="/my-availability" routerLinkActive="active"
+                 ariaCurrentWhenActive="page" (click)="closeMenu()">My working days</a>
             </li>
           }
-          <!-- logged in: who you are + log out -->
-          <li class="nav-item ms-md-3 my-2 my-md-0">
-            <span class="user-chip">
-              <i class="bi bi-person-circle" aria-hidden="true"></i>
-              {{ user.user }}
-              <span class="role-badge">{{ user.role }}</span>
-            </span>
-          </li>
-          <li class="nav-item ms-md-2">
-            <button type="button" class="btn btn-light btn-sm auth-btn" (click)="logout()">
-              <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Log out
-            </button>
-          </li>
-        } @else {
-          <!-- logged out: log in (remembering this page) -->
-          <li class="nav-item ms-md-3">
-            <a class="btn btn-light btn-sm auth-btn" routerLink="/login"
-               [queryParams]="{ returnUrl: returnUrl() }" (click)="closeMenu()">
-              <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Log in
-            </a>
-          </li>
+
+          @case ('admin') {
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/admin" routerLinkActive="active"
+                 [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page"
+                 (click)="closeMenu()">Dashboard</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/appointments" routerLinkActive="active"
+                 ariaCurrentWhenActive="page" (click)="closeMenu()">Appointments</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/admin/doctors" routerLinkActive="active"
+                 ariaCurrentWhenActive="page" (click)="closeMenu()">Manage doctors</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/doctors" routerLinkActive="active"
+                 ariaCurrentWhenActive="page" (click)="closeMenu()">Find a doctor</a>
+            </li>
+          }
+
+          @default {
+            <!-- patients and guests -->
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/" routerLinkActive="active"
+                 [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page"
+                 (click)="closeMenu()">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/doctors" routerLinkActive="active"
+                 ariaCurrentWhenActive="page" (click)="closeMenu()">Find a doctor</a>
+            </li>
+            @if (auth.user()) {
+              <li class="nav-item">
+                <a class="nav-link" routerLink="/appointments" routerLinkActive="active"
+                   ariaCurrentWhenActive="page" (click)="closeMenu()">My appointments</a>
+              </li>
+            }
+            <!-- guests only: jump to sections of the home page (#how, #specialties, #faq) -->
+            @if (!auth.user()) {
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/" fragment="how" (click)="closeMenu()">How it works</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/" fragment="specialties" (click)="closeMenu()">Specialties</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/" fragment="faq" (click)="closeMenu()">FAQs</a>
+            </li>
+            }
+          }
         }
       </ul>
+
+      <!-- emergency number - always visible on a healthcare site -->
+      <a class="urgent-pill" href="tel:999">
+        <i class="bi bi-telephone-fill" aria-hidden="true"></i>
+        <span>Emergency? <strong>999</strong></span>
+      </a>
+
+      <!-- RIGHT SIDE: user dropdown, or Log in -->
+      @if (auth.user(); as user) {
+        <div class="user-menu">
+          <button type="button" class="user-button"
+                  (click)="toggleUserMenu()"
+                  [attr.aria-expanded]="userMenuOpen"
+                  aria-controls="userDropdown">
+            <span class="user-initials" aria-hidden="true">{{ initials() }}</span>
+            <span class="user-text">
+              <span class="user-name">{{ displayName() }}</span>
+              <span class="user-role">{{ user.role }}</span>
+            </span>
+            <i class="bi bi-chevron-down small" aria-hidden="true"></i>
+          </button>
+
+          @if (userMenuOpen) {
+            <div class="user-dropdown" id="userDropdown">
+              <p class="dropdown-who">
+                Signed in as <strong>{{ user.user }}</strong>
+                <span class="d-block text-capitalize">{{ user.role }} account</span>
+              </p>
+              <ul class="dropdown-links">
+                @if (user.role == 'doctor') {
+                  <li><a routerLink="/my-availability" (click)="closeMenu()">
+                    <i class="bi bi-calendar-week" aria-hidden="true"></i> My working days</a></li>
+                } @else if (user.role == 'admin') {
+                  <li><a routerLink="/admin" (click)="closeMenu()">
+                    <i class="bi bi-speedometer2" aria-hidden="true"></i> Admin dashboard</a></li>
+                }
+                <li><a routerLink="/appointments" (click)="closeMenu()">
+                  <i class="bi bi-calendar2-check" aria-hidden="true"></i>
+                  {{ user.role == 'patient' ? 'My appointments' : 'Appointments' }}</a></li>
+                <li>
+                  <button type="button" (click)="logout()">
+                    <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Log out
+                  </button>
+                </li>
+              </ul>
+            </div>
+          }
+        </div>
+      } @else {
+        <a class="signup-link" routerLink="/register" (click)="closeMenu()">Sign up</a>
+        <a class="btn login-btn" routerLink="/login"
+           [queryParams]="{ returnUrl: returnUrl() }" (click)="closeMenu()">
+          Log in
+        </a>
+      }
     </div>
 
   </div>

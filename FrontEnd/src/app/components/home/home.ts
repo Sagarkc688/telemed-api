@@ -1,63 +1,128 @@
-import { Component } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { DoctorData } from '../../services/doctor-data';
-import { Tilt } from '../../directives/tilt';
+import { Component, OnInit } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { Router, RouterModule } from '@angular/router';
+import { TelemedApi } from '../../services/telemed-api';
+import { Auth } from '../../services/auth';
+import { toIsoDate } from '../../shared/booking-options';
 import { Reveal } from '../../directives/reveal';
+import { CountUp } from '../../directives/count-up';
+import { DoctorDashboard } from '../doctor-dashboard/doctor-dashboard';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterModule, Tilt, Reveal],
-  providers: [DoctorData],
+  imports: [RouterModule, DatePipe, Reveal, CountUp, DoctorDashboard],
   templateUrl: './home.html',
   styleUrl: './home.css'
 })
-export class Home {
+export class Home implements OnInit {
+  // each specialty has a LINE icon (Bootstrap Icons) - no 3D pictures
   specialties = [
-    { name: 'General Practice', text: 'Everyday health problems' },
-    { name: 'Dermatology',      text: 'Skin, rashes and acne' },
-    { name: 'Cardiology',       text: 'Heart and blood pressure' },
-    { name: 'Paediatrics',      text: 'Care for children' },
-    { name: 'Mental Health',    text: 'Anxiety, mood and sleep' },
-    { name: 'Respiratory',      text: 'Breathing and chest problems' }
+    { name: 'General Practice', text: 'Everyday health problems',     icon: 'bi-heart-pulse',    tint: '#e3f0ff', colour: '#2563eb' },
+    { name: 'Dermatology',      text: 'Skin, rashes and acne',        icon: 'bi-droplet',        tint: '#fde8ef', colour: '#be185d' },
+    { name: 'Cardiology',       text: 'Heart and blood pressure',     icon: 'bi-heart',          tint: '#fdecec', colour: '#b91c1c' },
+    { name: 'Paediatrics',      text: 'Babies, children and teens',   icon: 'bi-person-arms-up', tint: '#fff4db', colour: '#b45309' },
+    { name: 'Mental Health',    text: 'Anxiety, low mood and stress', icon: 'bi-lightbulb',      tint: '#efe9fd', colour: '#6d28d9' },
+    { name: 'Respiratory',      text: 'Asthma, coughs and breathing', icon: 'bi-lungs',          tint: '#e3f5f1', colour: '#0f766e' }
   ];
 
-  // "Why choose us" accordion
-  whyItems = [
-    { title: 'Real doctors, by video or phone',
-      text: 'Every appointment is with a GMC-registered doctor. You choose a video call or a phone call when you book.' },
-    { title: 'Book in a couple of minutes',
-      text: 'Pick a doctor, choose one of the days they work and a time that suits you. No waiting on hold.' },
-    { title: 'Safety first',
-      text: 'When you add symptoms before your appointment, we check them. If something could be an emergency, we tell you to call 999 straight away.' },
-    { title: 'Your health record in one place',
-      text: "See your symptoms, your doctor's notes, follow-up dates and your feedback for every appointment." }
+  steps = [
+    { icon: 'bi-search', title: 'Choose a doctor',
+      text: 'Filter by specialty and town, or find doctors near you.' },
+    { icon: 'bi-calendar-check', title: 'Book a time',
+      text: 'Pick a day your doctor works and a time slot that suits you.' },
+    { icon: 'bi-camera-video', title: 'Talk by video or phone',
+      text: 'Add your symptoms first, then your doctor calls you at the booked time.' }
   ];
-  openWhy: number | null = 0;    // the first one starts open
 
-  // FAQs accordion
-  faqs = [
-    { question: 'How do I book an appointment?',
-      answer: 'Go to Find a Doctor, choose a doctor who is accepting patients and press Book. You will need to log in as a patient first.' },
-    { question: 'What if it is an emergency?',
-      answer: 'Do not use this service. Call 999 or go to your nearest Emergency Department straight away.' },
-    { question: 'Can I change or cancel my appointment?',
-      answer: 'Yes. Open My appointments, show the details of a booked appointment and choose Reschedule or Cancel.' },
-    { question: 'Video or phone - which should I choose?',
-      answer: 'Video is best when the doctor may need to see something, like a rash. Phone is fine for most other problems.' },
-    { question: 'Who can see my information?',
-      answer: 'Only you, the doctor you booked with and the site administrator.' }
-  ];
-  openFaq: number | null = null;  // all start closed
+  openFaq: number | null = 0;     // the first question starts open
 
-  constructor(protected doctorData: DoctorData) {}
+  // from the API
+  doctors: any[] = [];
+  loaded: boolean = false;
+  nextAppointment: any = null;    // logged-in patients only
 
-  // click an open item = close it, click a closed one = open it (and close the others)
-  toggleWhy(index: number) {
-    this.openWhy = this.openWhy == index ? null : index;
+  // the quick search in the hero
+  searchSpecialty: string = '';
+  searchCity: string = '';
+
+  constructor(private telemedApi: TelemedApi, protected auth: Auth, private router: Router) {}
+
+  ngOnInit() {
+    // ONE request for all doctors - the counts and the town list come from it
+    this.telemedApi.getDoctors().subscribe({
+      next: (data) => {
+        this.doctors = data;
+        this.loaded = true;
+      },
+      error: () => this.loaded = false     // API off: the page still works, counts show "…"
+    });
+
+    // a logged-in patient sees their real next appointment in the hero
+    if (this.auth.user()?.role == 'patient') {
+      this.telemedApi.getConsultations(1, 20, { status: 'booked', date_from: toIsoDate(new Date()) })
+        .subscribe({
+          next: (data) => {
+            // soonest first: "2026-12-05 09:30" strings sort in time order
+            const sorted = [...data].sort((a, b) =>
+              (a.appointment.date + a.appointment.time_slot)
+                .localeCompare(b.appointment.date + b.appointment.time_slot));
+            this.nextAppointment = sorted[0] || null;
+          },
+          error: () => this.nextAppointment = null
+        });
+    }
+  }
+
+  // how many doctors: all, or one specialty ("…" until the API answers)
+  count(specialty: string = '') {
+    if (!this.loaded) {
+      return '…';
+    }
+    if (specialty) {
+      return this.doctors.filter(doctor => doctor.specialty == specialty).length;
+    }
+    return this.doctors.length;
+  }
+
+  // the towns that have at least one clinic, A-Z (used by the quick search + stats)
+  towns() {
+    const all = this.doctors.map(doctor => doctor.clinic.city);
+    return [...new Set(all)].sort();       // Set removes duplicates
+  }
+
+  // quick search -> Find a doctor page with the choices in the URL
+  search() {
+    this.router.navigate(['/doctors'], {
+      queryParams: {
+        specialty: this.searchSpecialty || null,      // null = leave it out of the URL
+        city: this.searchCity || null
+      }
+    });
   }
 
   toggleFaq(index: number) {
     this.openFaq = this.openFaq == index ? null : index;
   }
-}
 
+  // the FAQ list - the first answer changes when you are logged in
+  faqs() {
+    return [
+      { q: 'How do I book an appointment?', a: this.bookingAnswer() },
+      { q: 'What if it is an emergency?',
+        a: 'Do not use this service. Call 999 or go to your nearest Emergency Department straight away. For urgent advice, call NHS 111.' },
+      { q: 'Can I change or cancel my appointment?',
+        a: 'Yes. Open My appointments, show the details of a booked appointment and choose Reschedule or Cancel.' },
+      { q: 'Video or phone – which should I choose?',
+        a: 'Video is best when the doctor may need to see something, like a rash. Phone is fine for most other problems.' },
+      { q: 'Who can see my information?',
+        a: 'Only you, the doctor you booked with and the site administrator.' }
+    ];
+  }
+
+  // the booking answer depends on whether you are already logged in
+  bookingAnswer() {
+    const start = 'Go to Find a doctor, choose a doctor who is taking new patients and press Book. ' +
+                  'Pick a day and time, then add a short note about your symptoms.';
+    return this.auth.user() ? start : start + ' You will be asked to log in first.';
+  }
+}

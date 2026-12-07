@@ -26,16 +26,22 @@ export class ManageDoctors {
   // ===== FE18: the grid =====
   // valueGetter reads data that is NOT a top-level field (e.g. clinic.city inside clinic)
   headings: ColDef[] = [
-    { field: 'doctor_id', headerName: 'ID', width: 90 },
-    { field: 'name', filter: true, floatingFilter: true },
-    { field: 'specialty', filter: true, floatingFilter: true },
+    { field: 'doctor_id', headerName: 'ID', width: 90, maxWidth: 100 },
+    // cellRenderer = build what the cell SHOWS (photo + name). textContent is used,
+    // never innerHTML, so a name can't inject HTML into the page
+    { field: 'name', filter: true, floatingFilter: true, minWidth: 220,
+      cellRenderer: (p: any) => this.nameCell(p.data) },
+    { field: 'specialty', filter: true, floatingFilter: true, minWidth: 170,
+      cellRenderer: (p: any) => this.chipCell(p.value, 'grid-chip') },
     { headerName: 'Town', valueGetter: (p: any) => p.data.clinic.city,
       filter: true, floatingFilter: true },
-    { field: 'years_experience', headerName: 'Years', width: 100 },
+    { field: 'years_experience', headerName: 'Years', width: 100, maxWidth: 110 },
     { headerName: 'Accepting', valueGetter: (p: any) => p.data.accepting_patients ? 'Yes' : 'No',
-      filter: true, floatingFilter: true, width: 130 },
+      filter: true, floatingFilter: true, width: 140, maxWidth: 160,
+      cellRenderer: (p: any) => this.chipCell(p.value == 'Yes' ? '✓ Yes' : '✕ No',
+                                              p.value == 'Yes' ? 'grid-yes' : 'grid-no') },
     { headerName: 'Days', valueGetter: (p: any) => this.sortDays(p.data.available_days).join(', '),
-      sortable: false }
+      sortable: false, minWidth: 180 }
   ];
   // every column shares the spare width, and can be resized by dragging
   defaultColDef: ColDef = { flex: 1, minWidth: 90, resizable: true };
@@ -90,11 +96,54 @@ export class ManageDoctors {
     });
   }
 
+  // ===== cells made by hand (safe: textContent only) =====
+  nameCell(doctor: any) {
+    const cell = document.createElement('span');
+    cell.className = 'grid-name';
+    const photo = document.createElement('img');
+    photo.src = 'images/doctors/' + doctor.doctor_id + '.jpg';
+    photo.alt = '';
+    photo.onerror = () => photo.src = 'images/avatar-placeholder.svg';
+    const text = document.createElement('span');
+    text.textContent = doctor.name;
+    cell.append(photo, text);
+    return cell;
+  }
+
+  chipCell(text: string, className: string) {
+    const chip = document.createElement('span');
+    chip.className = className;
+    chip.textContent = text;
+    return chip;
+  }
+
+  // ===== numbers for the summary tiles =====
+  acceptingCount() {
+    return this.doctors.filter(d => d.accepting_patients).length;
+  }
+
+  townCount() {
+    return new Set(this.doctors.map(d => d.clinic.city)).size;    // Set removes duplicates
+  }
+
+  averageYears() {
+    if (this.doctors.length == 0) {
+      return 0;
+    }
+    return Math.round(this.doctors.reduce((sum, d) => sum + d.years_experience, 0) / this.doctors.length);
+  }
+
+  // bring the card or form into view after a click (it opens below the grid)
+  private scrollTo(id: string) {
+    setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+  }
+
   // ===== picking a doctor in the grid =====
   selectDoctor(doctor: any) {
     this.selected = doctor;
     this.mode = '';
     this.clearMessages();
+    this.scrollTo('selected-card');
   }
 
   // mouse users click a row...
@@ -116,6 +165,7 @@ export class ManageDoctors {
     this.clearMessages();
     this.doctorForm.reset({ name: '', specialty: '', city: '', years_experience: 0,
                             gmc_number: '', accepting_patients: 'true' });
+    this.scrollTo('doctor-form');
   }
 
   startEdit() {
@@ -130,6 +180,7 @@ export class ManageDoctors {
       accepting_patients: String(this.selected.accepting_patients)
     });
     this.selectedDays = [...this.selected.available_days];
+    this.scrollTo('doctor-form');
   }
 
   toggleDay(day: string) {
