@@ -73,10 +73,7 @@ export class Navigation {
       .toUpperCase();
   }
 
-  // the page to come back to after logging in - never the login page itself
-  returnUrl() {
-    return this.router.url.startsWith('/login') ? '/' : this.router.url;
-  }
+
 
   logout() {
     this.closeMenu();

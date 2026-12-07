@@ -144,8 +144,7 @@
         </div>
       } @else {
         <a class="signup-link" routerLink="/register" (click)="closeMenu()">Sign up</a>
-        <a class="btn login-btn" routerLink="/login"
-           [queryParams]="{ returnUrl: returnUrl() }" (click)="closeMenu()">
+        <a class="btn login-btn" routerLink="/login" (click)="closeMenu()">
           Log in
         </a>
       }
