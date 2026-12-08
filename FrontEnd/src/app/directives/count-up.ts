@@ -53,7 +53,9 @@ export class CountUp implements OnInit, OnChanges, OnDestroy {
       return;
     }
 
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // the device setting OR the site's own "Stop animations" switch
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+                         document.documentElement.classList.contains('a11y-reduce-motion');
     if (reduceMotion) {
       element.textContent = String(target);
       return;

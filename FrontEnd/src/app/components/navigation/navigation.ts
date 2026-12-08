@@ -1,10 +1,11 @@
 import { Component, ElementRef, HostListener } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { Auth } from '../../services/auth';
+import { AccessibilityMenu } from '../accessibility-menu/accessibility-menu';
 
 @Component({
   selector: 'app-navigation',
-  imports: [RouterModule],
+  imports: [RouterModule, AccessibilityMenu],
   templateUrl: './navigation.html',
   styleUrl: './navigation.css'
 })
@@ -72,7 +73,6 @@ export class Navigation {
       .substring(0, 2)
       .toUpperCase();
   }
-
 
 
   logout() {

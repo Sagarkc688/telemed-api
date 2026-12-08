@@ -1,0 +1,55 @@
+<div class="a11y-menu">
+  <button type="button" class="a11y-button" (click)="toggle()"
+          [attr.aria-expanded]="open" aria-controls="a11y-panel">
+    <i class="bi bi-universal-access-circle" aria-hidden="true"></i>
+    <span class="a11y-word">Accessibility</span>
+  </button>
+
+  @if (open) {
+    <div class="a11y-panel" id="a11y-panel" role="group" aria-labelledby="a11y-title">
+      <h2 id="a11y-title" class="a11y-title">Accessibility settings</h2>
+
+      <!-- TEXT SIZE: 3 radio-style buttons -->
+      <p class="a11y-label" id="size-label">Text size</p>
+      <div class="size-row" role="radiogroup" aria-labelledby="size-label">
+        @for (s of sizes; track s.value) {
+          <button type="button" class="size-btn size-{{ s.value }}" role="radio"
+                  [attr.aria-checked]="a11y.textSize() == s.value" [attr.aria-label]="s.label"
+                  [class.active]="a11y.textSize() == s.value" (click)="a11y.setTextSize(s.value)">
+            {{ s.sample }}
+          </button>
+        }
+      </div>
+
+      <!-- ON / OFF SWITCHES -->
+      <div class="form-check form-switch a11y-switch">
+        <input class="form-check-input" type="checkbox" role="switch" id="a11y-contrast"
+               [checked]="a11y.highContrast()" (change)="a11y.toggleContrast()">
+        <label class="form-check-label" for="a11y-contrast">
+          <strong>High contrast</strong><span>Darker text, stronger borders</span>
+        </label>
+      </div>
+      <div class="form-check form-switch a11y-switch">
+        <input class="form-check-input" type="checkbox" role="switch" id="a11y-motion"
+               [checked]="a11y.reduceMotion()" (change)="a11y.toggleMotion()">
+        <label class="form-check-label" for="a11y-motion">
+          <strong>Stop animations</strong><span>No fading, sliding or counting</span>
+        </label>
+      </div>
+      <div class="form-check form-switch a11y-switch">
+        <input class="form-check-input" type="checkbox" role="switch" id="a11y-underline"
+               [checked]="a11y.underlineLinks()" (change)="a11y.toggleUnderline()">
+        <label class="form-check-label" for="a11y-underline">
+          <strong>Underline links</strong><span>Easier to spot what you can click</span>
+        </label>
+      </div>
+
+      <div class="a11y-foot">
+        <button type="button" class="btn btn-link btn-sm p-0" (click)="a11y.reset()">Reset</button>
+        <a routerLink="/info" fragment="accessibility" class="small fw-semibold" (click)="open = false">
+          Accessibility statement
+        </a>
+      </div>
+    </div>
+  }
+</div>

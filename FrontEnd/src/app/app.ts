@@ -1,6 +1,22 @@
-import { Component } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Title } from '@angular/platform-browser';
+import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
+import { filter } from 'rxjs';
 import { Navigation } from './components/navigation/navigation';
+
+/** Page titles for the browser tab (and for screen readers, which read the title out) */
+const PAGE_TITLES: { [path: string]: string } = {
+  '/': 'Home',
+  '/doctors': 'Find a doctor',
+  '/login': 'Log in',
+  '/register': 'Sign up',
+  '/appointments': 'Appointments',
+  '/my-availability': 'My working days',
+  '/admin': 'Admin dashboard',
+  '/admin/doctors': 'Manage doctors',
+  '/info': 'About this service',
+  '/test': 'Web service tests'
+};
 
 @Component({
   selector: 'app-root',
@@ -9,6 +25,46 @@ import { Navigation } from './components/navigation/navigation';
   styleUrl: './app.css'
 })
 export class App {
-  protected title = 'Telemedicine';
   protected year = new Date().getFullYear();
+
+  private router = inject(Router);
+  private titleService = inject(Title);
+  private lastPath = '';
+
+  constructor() {
+    // every time a NEW PAGE opens (not just a filter in the URL changing)...
+    this.router.events.pipe(filter(event => event instanceof NavigationEnd))
+      .subscribe((event: NavigationEnd) => {
+        const url = new URL(event.urlAfterRedirects, window.location.origin);
+        const path = url.pathname;
+        if (path == this.lastPath) {
+          return;                      // same page, only ?filters changed - leave focus alone
+        }
+        const firstPage = this.lastPath == '';
+        this.lastPath = path;
+
+        // 1. a clear tab title, e.g. "Find a doctor – Telemedicine"
+        this.titleService.setTitle(this.pageTitle(path) + ' – Telemedicine');
+
+        // 2. move keyboard + screen reader focus to the new page's main heading
+        //    (a single-page app doesn't reload, so without this focus stays on the old link)
+        if (!firstPage && !url.hash) {
+          setTimeout(() => this.focusHeading(), 100);
+        }
+      });
+  }
+
+  pageTitle(path: string) {
+    if (path.endsWith('/book')) return 'Book an appointment';
+    if (path.startsWith('/doctors/')) return 'Doctor profile';
+    return PAGE_TITLES[path] || 'Telemedicine';
+  }
+
+  private focusHeading() {
+    const heading = document.querySelector('main h1') as HTMLElement | null;
+    if (heading) {
+      heading.setAttribute('tabindex', '-1');       // -1 = can be focused by code, not by Tab
+      heading.focus({ preventScroll: true });
+    }
+  }
 }

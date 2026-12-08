@@ -92,20 +92,20 @@
       </form>
 
       <!-- STATS: three cards under the text and photo - count up from 0, all from the API -->
-      <dl class="hero-stats stagger-in" style="--i: 4">
-        <div class="stat-card">
-          <span class="icon-circle icon-lg"><i class="bi bi-person-badge" aria-hidden="true"></i></span>
-          <div><dt><span [appCountUp]="count()"></span></dt><dd>GPs and specialists</dd></div>
-        </div>
-        <div class="stat-card">
-          <span class="icon-circle icon-lg"><i class="bi bi-plus-square" aria-hidden="true"></i></span>
-          <div><dt><span [appCountUp]="specialties.length"></span></dt><dd>Specialties</dd></div>
-        </div>
-        <div class="stat-card">
-          <span class="icon-circle icon-lg"><i class="bi bi-geo-alt" aria-hidden="true"></i></span>
-          <div><dt><span [appCountUp]="loaded ? towns().length : '…'"></span> towns</dt><dd>Health centres covered</dd></div>
-        </div>
-      </dl>
+      <ul class="hero-stats stagger-in" style="--i: 4" aria-label="Our service in numbers">
+        <li class="stat-card">
+          <span class="icon-circle icon-lg" aria-hidden="true"><i class="bi bi-person-badge"></i></span>
+          <span><span class="stat-num" [appCountUp]="count()"></span><span class="stat-text">GPs and specialists</span></span>
+        </li>
+        <li class="stat-card">
+          <span class="icon-circle icon-lg" aria-hidden="true"><i class="bi bi-plus-square"></i></span>
+          <span><span class="stat-num" [appCountUp]="specialties.length"></span><span class="stat-text">Specialties</span></span>
+        </li>
+        <li class="stat-card">
+          <span class="icon-circle icon-lg" aria-hidden="true"><i class="bi bi-geo-alt"></i></span>
+          <span><span class="stat-num"><span [appCountUp]="loaded ? towns().length : '…'"></span> towns</span><span class="stat-text">Health centres covered</span></span>
+        </li>
+      </ul>
 
     </div>
   </div>

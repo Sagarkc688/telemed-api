@@ -82,33 +82,47 @@
         (cellKeyDown)="onCellKeyDown($event)" />
   </div>
 
-  <!-- SELECTED DOCTOR -->
+  <!-- SELECTED DOCTOR (tabindex -1 so focus can be moved here after a row is clicked) -->
   @if (selected && mode != 'add') {
-    <div class="panel mt-4">
-      <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
-        <div>
-          <h2 class="h5 mb-1">{{ selected.name }} <span class="text-muted">({{ selected.doctor_id }})</span></h2>
-          <p class="text-muted mb-0">
-            {{ selected.specialty }} · {{ selected.clinic.name }} · {{ selected.years_experience }} years ·
-            {{ selected.accepting_patients ? 'Accepting patients' : 'Not accepting patients' }}
-          </p>
+    <div class="panel selected-card mt-4" id="selected-card" tabindex="-1">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <img [src]="'images/doctors/' + selected.doctor_id + '.jpg'" class="selected-photo" alt=""
+               width="72" height="72"
+               (error)="$any($event.target).src = 'images/avatar-placeholder.svg'">
+          <div>
+            <h2 class="h5 mb-1">{{ selected.name }} <span class="text-muted">({{ selected.doctor_id }})</span></h2>
+            <p class="text-muted mb-1">
+              {{ selected.specialty }} · {{ selected.clinic.name }} · {{ selected.years_experience }} years
+            </p>
+            @if (selected.accepting_patients) {
+              <span class="badge status-yes"><i class="bi bi-check-circle" aria-hidden="true"></i> Accepting patients</span>
+            } @else {
+              <span class="badge status-no"><i class="bi bi-x-circle" aria-hidden="true"></i> Not accepting patients</span>
+            }
+          </div>
         </div>
         @if (mode == '') {
-          <div class="d-flex gap-2">
+          <div class="d-flex flex-wrap gap-2">
             <button type="button" class="btn btn-outline-tm btn-sm" (click)="startEdit()">
               <i class="bi bi-pencil" aria-hidden="true"></i> Edit
             </button>
             <button type="button" class="btn btn-outline-danger btn-sm" (click)="mode = 'delete'">
               <i class="bi bi-trash3" aria-hidden="true"></i> Delete
             </button>
-            <a class="btn btn-outline-secondary btn-sm" [routerLink]="['/doctors', selected._id]">View profile</a>
+            <a class="btn btn-outline-secondary btn-sm" [routerLink]="['/doctors', selected._id]">
+              <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> View profile
+            </a>
           </div>
         }
       </div>
 
       @if (mode == 'delete') {
         <div class="confirm mt-3" role="group" aria-label="Confirm deleting this doctor">
-          <p class="mb-2"><strong>Delete {{ selected.name }}?</strong> This can't be undone.</p>
+          <p class="mb-2">
+            <i class="bi bi-exclamation-triangle-fill text-danger" aria-hidden="true"></i>
+            <strong>Delete {{ selected.name }}?</strong> This can't be undone.
+          </p>
           <div class="d-flex gap-2">
             <button type="button" class="btn btn-danger btn-sm" (click)="confirmDelete()" [disabled]="saving">Yes, delete</button>
             <button type="button" class="btn btn-outline-secondary btn-sm" (click)="mode = ''">Keep</button>
@@ -120,8 +134,15 @@
 
   <!-- ADD / EDIT FORM (FE15) -->
   @if (mode == 'add' || mode == 'edit') {
-    <form [formGroup]="doctorForm" (ngSubmit)="save()" novalidate class="panel mt-4">
-      <h2 class="h5 mb-3">{{ mode == 'add' ? 'Add a new doctor' : 'Edit ' + selected.name }}</h2>
+    <form [formGroup]="doctorForm" (ngSubmit)="save()" novalidate class="panel form-card mt-4"
+          id="doctor-form" tabindex="-1">
+      <h2 class="panel-title">
+        @if (mode == 'add') {
+          <i class="bi bi-person-plus" aria-hidden="true"></i> Add a new doctor
+        } @else {
+          <i class="bi bi-pencil-square" aria-hidden="true"></i> Edit {{ selected.name }}
+        }
+      </h2>
 
       <div class="row g-3">
         <div class="col-md-6">
@@ -181,7 +202,10 @@
               @for (d of weekDays; track d) {
                 <input type="checkbox" class="btn-check" [id]="'day-' + d"
                        [checked]="selectedDays.includes(d)" (change)="toggleDay(d)">
-                <label class="btn btn-outline-tm btn-sm" [for]="'day-' + d">{{ d }}</label>
+                <label class="btn btn-outline-tm btn-sm day-btn" [for]="'day-' + d">
+                  @if (selectedDays.includes(d)) { <i class="bi bi-check-lg" aria-hidden="true"></i> }
+                  {{ d }}
+                </label>
               }
             </div>
           </fieldset>
@@ -189,14 +213,19 @@
       </div>
 
       @if (mode == 'add') {
-        <p class="small text-muted mt-3 mb-0">
+        <p class="form-note mt-3 mb-0">
+          <i class="bi bi-lightbulb" aria-hidden="true"></i>
           New doctors start with no working days and accepting patients. Edit them afterwards to set their days.
         </p>
       }
 
-      <div class="d-flex gap-2 mt-3">
+      <div class="d-flex gap-2 mt-4">
         <button type="submit" class="btn btn-tm" [disabled]="saving">
-          {{ mode == 'add' ? 'Add doctor' : 'Save changes' }}
+          @if (saving) {
+            <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span> Saving…
+          } @else {
+            <i class="bi bi-save" aria-hidden="true"></i> {{ mode == 'add' ? 'Add doctor' : 'Save changes' }}
+          }
         </button>
         <button type="button" class="btn btn-outline-secondary" (click)="mode = ''">Cancel</button>
       </div>

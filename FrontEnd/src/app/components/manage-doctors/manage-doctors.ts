@@ -135,7 +135,11 @@ export class ManageDoctors {
 
   // bring the card or form into view after a click (it opens below the grid)
   private scrollTo(id: string) {
-    setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+    setTimeout(() => {
+      const element = document.getElementById(id);
+      element?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      element?.focus({ preventScroll: true });     // keyboard + screen reader users go there too
+    });
   }
 
   // ===== picking a doctor in the grid =====

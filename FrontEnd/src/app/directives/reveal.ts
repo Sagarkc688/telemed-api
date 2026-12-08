@@ -15,7 +15,9 @@ export class Reveal implements OnInit, OnDestroy {
     const element = this.el.nativeElement;
 
     // no animation for people who turned animations off (or very old browsers)
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // the device setting OR the site's own "Stop animations" switch
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+                         document.documentElement.classList.contains('a11y-reduce-motion');
     if (reduceMotion || !('IntersectionObserver' in window)) {
       return;
     }

@@ -453,3 +453,65 @@ main:has(app-home) {
     animation: shimmer 1.6s ease-in-out infinite;
   }
 }
+
+/* =====================================================================
+   ACCESSIBILITY SETTINGS (the "Accessibility" menu in the navbar)
+   The Accessibility service puts these classes on <html>.
+   ===================================================================== */
+
+/* bigger text - everything sized in rem grows with it */
+html.a11y-text-large  { font-size: 112.5%; }
+html.a11y-text-larger { font-size: 125%; }
+
+/* high contrast: darker grey text, stronger borders, white page */
+html.a11y-contrast {
+  --tm-muted: #1b2624;
+  --tm-border: #4b5563;
+  --tm-light: #ffffff;
+  --tm-mint: #ffffff;
+  --tm-tint: #ffffff;
+  --tm-brand-text: #ffffff;
+  --tm-brand-muted: #ffffff;
+  --bs-secondary-color: #1b2624;
+}
+html.a11y-contrast body {
+  background: white;
+}
+html.a11y-contrast .text-muted {
+  color: #1b2624 !important;
+}
+html.a11y-contrast .form-control,
+html.a11y-contrast .form-select,
+html.a11y-contrast .btn-outline-tm {
+  border-width: 2px;
+  border-color: #1b2624;
+}
+
+/* underline every link */
+html.a11y-underline a:not(.btn) {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+/* stop ALL animations and transitions, and show anything that was waiting to fade in */
+html.a11y-reduce-motion *,
+html.a11y-reduce-motion *::before,
+html.a11y-reduce-motion *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+html.a11y-reduce-motion .reveal {
+  opacity: 1 !important;
+}
+
+/* a heading focused after changing page shouldn't show a big ring (it isn't clickable) */
+h1[tabindex="-1"]:focus {
+  outline: none;
+}
+/* links inside normal text are underlined, so they look different from plain text */
+main p a:not(.btn),
+main li a:not(.btn):not(.nav-link) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

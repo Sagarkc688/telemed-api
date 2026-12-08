@@ -93,6 +93,9 @@
         }
       </ul>
 
+      <!-- accessibility settings: text size, high contrast, stop animations, underline links -->
+      <app-accessibility-menu />
+
       <!-- emergency number for visitors (logged-in users still have it in the footer of every page) -->
       @if (!auth.user()) {
         <a class="urgent-pill" href="tel:999">
