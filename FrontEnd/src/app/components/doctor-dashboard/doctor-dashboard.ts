@@ -7,8 +7,10 @@ import { Auth } from '../../services/auth';
 import { toIsoDate } from '../../shared/booking-options';
 import { CountUp } from '../../directives/count-up';
 
-// What a DOCTOR sees on the home page (instead of the patient marketing page).
-// Everything comes from the API - the token makes the API return ONLY this doctor's appointments.
+/**
+ * What a DOCTOR sees on the home page (instead of the patient marketing page).
+ * Everything comes from the API - the token makes the API return ONLY this doctor's appointments.
+ */
 @Component({
   selector: 'app-doctor-dashboard',
   imports: [RouterModule, DatePipe, CountUp],
@@ -16,23 +18,36 @@ import { CountUp } from '../../directives/count-up';
   styleUrl: './doctor-dashboard.css'
 })
 export class DoctorDashboard implements OnInit {
+  /** Week days. */
   weekDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
+  /** Today. */
   today = toIsoDate(new Date());
+  /** Yesterday. */
   yesterday = toIsoDate(new Date(Date.now() - 24 * 60 * 60 * 1000));
+  /** Now. */
   now = new Date();
 
+  /** Todays. */
   todays: any[] = [];       // today's appointments (all statuses except cancelled)
+  /** Upcoming. */
   upcoming: any[] = [];     // booked from today onwards
+  /** Week count. */
   weekCount: number = 0;    // appointments this week (Mon-Sun)
+  /** To review. */
   toReview: any[] = [];     // past appointments still "booked" = notes not written yet
+  /** Doctor. */
   doctor: any = null;       // my own record (working days, clinic)
 
+  /** Loading. */
   loading: boolean = true;
+  /** Error message. */
   errorMessage: string = '';
 
+  /** Angular injects the services this class uses. */
   constructor(private telemedApi: TelemedApi, protected auth: Auth) {}
 
+  /** Angular lifecycle hook (ngOnInit). */
   ngOnInit() {
     const monday = this.startOfWeek();
     const sunday = new Date(monday);
@@ -70,12 +85,15 @@ export class DoctorDashboard implements OnInit {
     });
   }
 
-  // "2026-12-04" + "09:30" sorts in time order
+  /**
+   * "2026-12-04" + "09:30" sorts in time order
+   */
   sortByTime(list: any[]) {
     return [...list].sort((a, b) =>
       (a.appointment.date + a.appointment.time_slot).localeCompare(b.appointment.date + b.appointment.time_slot));
   }
 
+  /** Start of week. */
   startOfWeek() {
     const date = new Date();
     const day = (date.getDay() + 6) % 7;      // Monday = 0 ... Sunday = 6
@@ -83,6 +101,7 @@ export class DoctorDashboard implements OnInit {
     return date;
   }
 
+  /** Greeting. */
   greeting() {
     const hour = this.now.getHours();
     if (hour < 12) return 'Good morning';
@@ -90,7 +109,9 @@ export class DoctorDashboard implements OnInit {
     return 'Good evening';
   }
 
-  // "drwilson" -> "Dr Wilson" (the real name from the API is used when we have it)
+  /**
+   * "drwilson" -> "Dr Wilson" (the real name from the API is used when we have it)
+   */
   doctorName() {
     if (this.doctor) {
       return this.doctor.name;
@@ -100,23 +121,30 @@ export class DoctorDashboard implements OnInit {
     return 'Dr ' + rest.charAt(0).toUpperCase() + rest.slice(1);
   }
 
+  /** Completed today. */
   completedToday() {
     return this.todays.filter(a => a.appointment.status == 'completed').length;
   }
 
-  // the next booked appointment from now on
+  /**
+   * the next booked appointment from now on
+   */
   nextAppointment() {
     const nowTime = this.now.toTimeString().substring(0, 5);     // "14:05"
     return this.upcoming.find(a =>
       a.appointment.date > this.today || a.appointment.time_slot >= nowTime) || null;
   }
 
-  // "Mark O'Neill" -> "MO"
+  /**
+   * "Mark O'Neill" -> "MO"
+   */
   initials(name: string) {
     return (name || '?').split(' ').map(word => word.charAt(0)).join('').substring(0, 2).toUpperCase();
   }
 
-  // a short preview of what the patient wrote
+  /**
+   * a short preview of what the patient wrote
+   */
   symptomPreview(appointment: any) {
     const symptoms = appointment.symptoms || [];
     if (symptoms.length == 0) {
@@ -125,19 +153,27 @@ export class DoctorDashboard implements OnInit {
     return symptoms.map((s: any) => s.name).join(', ');
   }
 
-  // the word shown in each row's status chip
+  /**
+   * the word shown in each row's status chip
+   */
   statusLabel(appointment: any) {
     if (appointment.appointment.status == 'completed') return 'Completed';
     if (appointment == this.nextAppointment()) return 'Next';
     return 'Upcoming';
   }
 
-  // ===== MY PATIENTS (history) =====
+  /**
+   * ===== MY PATIENTS (history) =====
+   */
   patients: any[] = [];
+  /** Patient search. */
   patientSearch: string = '';
+  /** Open patient. */
   openPatient: string | null = null;      // whose history is open
 
-  // one entry per patient (by email): their visits newest first + quick facts
+  /**
+   * one entry per patient (by email): their visits newest first + quick facts
+   */
   groupByPatient(consultations: any[]) {
     const groups: any = {};
     for (const c of consultations) {
@@ -158,27 +194,35 @@ export class DoctorDashboard implements OnInit {
     }).sort((a: any, b: any) => a.name.localeCompare(b.name));
   }
 
+  /** Filtered patients. */
   filteredPatients() {
     const search = this.patientSearch.trim().toLowerCase();
     return this.patients.filter(p => !search || p.name.toLowerCase().includes(search));
   }
 
+  /** Toggle patient. */
   togglePatient(key: string) {
     this.openPatient = this.openPatient == key ? null : key;
   }
 
-  // booked appointments AFTER today (for the "Coming up" list)
+  /**
+   * booked appointments AFTER today (for the "Coming up" list)
+   */
   comingUp() {
     return this.upcoming.filter(a => a.appointment.date > this.today).slice(0, 5);
   }
 
-  // appointments per weekday this week, for the small bar chart (Mon..Sun)
+  /**
+   * appointments per weekday this week, for the small bar chart (Mon..Sun)
+   */
   weekBars: number[] = [0, 0, 0, 0, 0, 0, 0];
 
+  /** Max week bar. */
   maxWeekBar() {
     return Math.max(...this.weekBars, 1);
   }
 
+  /** Works on. */
   worksOn(day: string) {
     return !!this.doctor && this.doctor.available_days.includes(day);
   }

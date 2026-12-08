@@ -11,6 +11,9 @@ import { NotesForm } from '../notes-form/notes-form';
 import { Prescriptions } from '../prescriptions/prescriptions';
 import { FeedbackForm } from '../feedback-form/feedback-form';
 
+/**
+ * Appointments page: filtered, paged list of consultations for the logged-in user (patient, doctor or admin).
+ */
 @Component({
   selector: 'app-appointments',
   imports: [RouterModule, DatePipe, TitleCasePipe, SymptomForm, AppointmentActions,
@@ -19,36 +22,57 @@ import { FeedbackForm } from '../feedback-form/feedback-form';
   styleUrl: './appointments.css'
 })
 export class Appointments {
+  /** Appointments. */
   appointments: any[] = [];
+  /** Page. */
   page: number = 1;
+  /** Page size. */
   pageSize: number = 5;
 
-  // filters - all read from (and written to) the URL
+  /**
+   * filters - all read from (and written to) the URL
+   */
   status: string = '';
+  /** Urgency. */
   urgency: string = '';
+  /** Specialty. */
   specialty: string = '';
+  /** Symptom. */
   symptom: string = '';
+  /** Date from. */
   dateFrom: string = '';
+  /** Date to. */
   dateTo: string = '';
 
+  /** Loading. */
   loading: boolean = true;
+  /** Error message. */
   errorMessage: string = '';
+  /** Open id. */
   openId: string | null = null;     // which appointment is expanded
+  /** Show filters. */
   showFilters: boolean = false;     // the filter bar opens with the "Filters" button
 
+  /** Statuses. */
   statuses = ['pending', 'booked', 'completed', 'cancelled'];
+  /** Urgencies. */
   urgencies = ['low', 'medium', 'high'];
+  /** Specialties. */
   specialties = ['General Practice', 'Dermatology', 'Cardiology',
                  'Paediatrics', 'Mental Health', 'Respiratory'];
-  // suggestions for the symptom box (the API matches the name exactly)
+  /**
+   * suggestions for the symptom box (the API matches the name exactly)
+   */
   commonSymptoms = ['Headache', 'Fever', 'Cough', 'Sore throat', 'Rash', 'Chest pain',
                     'Shortness of breath', 'Anxiety', 'Low mood', 'Dry skin', 'Acne'];
 
+  /** Angular injects the services this class uses. */
   constructor(private telemedApi: TelemedApi,
               private route: ActivatedRoute,
               private router: Router,
               protected auth: Auth) {}
 
+  /** Angular lifecycle hook (ngOnInit). */
   ngOnInit() {
     // /appointments?page=2&status=completed&specialty=Cardiology&date_from=2026-01-01 ...
     this.route.queryParamMap.pipe(
@@ -86,7 +110,9 @@ export class Appointments {
     });
   }
 
-  // heading depends on who is logged in
+  /**
+   * heading depends on who is logged in
+   */
   heading() {
     const role = this.auth.user()?.role;
     if (role == 'doctor') return "My patients' appointments";
@@ -94,7 +120,9 @@ export class Appointments {
     return 'My appointments';
   }
 
-  // change the page/filters by changing the URL - so Back button and bookmarks work
+  /**
+   * change the page/filters by changing the URL - so Back button and bookmarks work
+   */
   updateUrl(changes: any) {
     this.router.navigate([], {
       relativeTo: this.route,
@@ -103,54 +131,69 @@ export class Appointments {
     });
   }
 
-  // one method for every filter: setFilter('status', 'completed') - always back to page 1
+  /**
+   * one method for every filter: setFilter('status', 'completed') - always back to page 1
+   */
   setFilter(name: string, value: string) {
     this.updateUrl({ [name]: value.trim() || null, page: 1 });   // null removes it from the URL
   }
 
+  /** Has filters. */
   hasFilters() {
     return !!(this.status || this.urgency || this.specialty ||
               this.symptom || this.dateFrom || this.dateTo);
   }
 
+  /** Clear filters. */
   clearFilters() {
     this.updateUrl({ status: null, urgency: null, specialty: null, symptom: null,
                      date_from: null, date_to: null, page: 1 });
   }
 
+  /** Previous page. */
   previousPage() {
     if (this.page > 1) {
       this.updateUrl({ page: this.page - 1 });
     }
   }
 
+  /** Next page. */
   nextPage() {
     if (this.hasNextPage()) {
       this.updateUrl({ page: this.page + 1 });
     }
   }
 
-  // the API doesn't send a total, so: a FULL page means there might be more
+  /**
+   * the API doesn't send a total, so: a FULL page means there might be more
+   */
   hasNextPage() {
     return this.appointments.length == this.pageSize;
   }
 
+  /** Toggle. */
   toggle(id: string) {
     this.openId = this.openId == id ? null : id;
   }
 
-  // the child form told us a symptom was added - show it straight away
+  /**
+   * the child form told us a symptom was added - show it straight away
+   */
   onSymptomAdded(appointment: any, response: any) {
     appointment.symptoms = [...(appointment.symptoms || []), response.symptom];
     appointment.urgency_level = response.urgency_level;
   }
 
-  // admin deleted one - take it off the list
+  /**
+   * admin deleted one - take it off the list
+   */
   onDeleted(id: string) {
     this.appointments = this.appointments.filter(a => a._id != id);
   }
 
-  // 4 -> "★★★★☆"
+  /**
+   * 4 -> "★★★★☆"
+   */
   stars(rating: number) {
     return '★'.repeat(rating) + '☆'.repeat(5 - rating);
   }

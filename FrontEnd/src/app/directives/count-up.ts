@@ -1,21 +1,30 @@
 import { Directive, ElementRef, Input, OnChanges, OnDestroy, OnInit } from '@angular/core';
 
-// <span [appCountUp]="24"></span>
-// Shows the number, counting up from 0 the FIRST time it scrolls into view (about 1 second).
-// Text like "…" (still loading) is shown as it is. No counting if the user turned animations off.
+/**
+ * <span [appCountUp]="24"></span>
+ * Shows the number, counting up from 0 the FIRST time it scrolls into view (about 1 second).
+ * Text like "…" (still loading) is shown as it is. No counting if the user turned animations off.
+ */
 @Directive({
   selector: '[appCountUp]'
 })
 export class CountUp implements OnInit, OnChanges, OnDestroy {
+  /** The number to count up to (text such as "…" is shown as it is). */
   @Input('appCountUp') value: number | string | null = null;
-  @Input() countDuration: number = 1000;     // milliseconds
+  /** How long the counting takes, in milliseconds. */
+  @Input() countDuration: number = 1000;
 
+  /** Seen. */
   private seen = false;                      // has it been on screen yet?
+  /** Observer. */
   private observer?: IntersectionObserver;
+  /** Frame. */
   private frame = 0;
 
+  /** Angular injects the services this class uses. */
   constructor(private el: ElementRef<HTMLElement>) {}
 
+  /** Angular lifecycle hook (ngOnInit). */
   ngOnInit() {
     if (!('IntersectionObserver' in window)) {
       this.seen = true;
@@ -32,16 +41,20 @@ export class CountUp implements OnInit, OnChanges, OnDestroy {
     this.observer.observe(this.el.nativeElement);
   }
 
-  // the value changed (e.g. the API answered) - show the new value
+  /**
+   * the value changed (e.g. the API answered) - show the new value
+   */
   ngOnChanges() {
     this.show();
   }
 
+  /** Angular lifecycle hook (ngOnDestroy). */
   ngOnDestroy() {
     this.observer?.disconnect();
     cancelAnimationFrame(this.frame);
   }
 
+  /** Show. */
   private show() {
     const element = this.el.nativeElement;
     const target = Number(this.value);

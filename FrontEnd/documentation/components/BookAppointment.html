@@ -1,0 +1,1900 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>telemed-fe documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">telemed-fe documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  BookAppointment</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/components/book-appointment/book-appointment.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Booking page: choose video or phone, a working day and a time, then POST /consultations. Shows your history with the doctor.</p>
+
+    </p>
+
+
+
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">providers</td>
+                <td class="col-md-9">
+                                <code><a href="../injectables/DoctorData.html" target="_self" >DoctorData</a></code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-book-appointment</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/router/RouterModule" target="_blank" >RouterModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/common/DatePipe" target="_blank" >DatePipe</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/common/TitleCasePipe" target="_blank" >TitleCasePipe</a></code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./book-appointment.css</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./book-appointment.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./book-appointment.css</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterModule" target="_blank" >RouterModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/DatePipe" target="_blank" >DatePipe</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/TitleCasePipe" target="_blank" >TitleCasePipe</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../injectables/DoctorData.html" target="_self" >DoctorData</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#booked" >booked</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#bookingForm" >bookingForm</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#dates" >dates</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#doctor" >doctor</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#errorMessage" >errorMessage</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#history" >history</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#historyLoaded" >historyLoaded</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#loading" >loading</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#notFound" >notFound</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#saving" >saving</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#timeSlots" >timeSlots</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#today" >today</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#isInvalid" >isInvalid</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#loadHistory" >loadHistory</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#onSubmit" >onSubmit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#pastVisits" >pastVisits</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#upcoming" >upcoming</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(formBuilder: <a href="https://angular.dev/api/forms/FormBuilder" target="_blank">FormBuilder</a>, telemedApi: <a href="../injectables/TelemedApi.html" target="_self">TelemedApi</a>, doctorData: <a href="../injectables/DoctorData.html" target="_self">DoctorData</a>, auth: <a href="../injectables/Auth.html" target="_self">Auth</a>, route: <a href="https://angular.dev/api/router/ActivatedRoute" target="_blank">ActivatedRoute</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="46" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:46</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Angular injects the services this class uses.</p>
+</div>
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>formBuilder</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/forms/FormBuilder" target="_blank" >FormBuilder</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>telemedApi</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/TelemedApi.html" target="_self" >TelemedApi</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>doctorData</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/DoctorData.html" target="_self" >DoctorData</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>auth</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/Auth.html" target="_self" >Auth</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>route</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/router/ActivatedRoute" target="_blank" >ActivatedRoute</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isInvalid"></a>
+                    <span class="name">
+                        <span ><b>isInvalid</b></span>
+                        <a href="#isInvalid"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>isInvalid(control: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="128"
+                                    class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:128</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Is invalid.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>control</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadHistory"></a>
+                    <span class="name">
+                        <span ><b>loadHistory</b></span>
+                        <a href="#loadHistory"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadHistory()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="90"
+                                    class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:90</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>a logged-in PATIENT: find my past + upcoming appointments with this doctor
+(the API only returns my own consultations, so we just keep this doctor&#39;s ones)</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="56"
+                                    class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:56</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Angular lifecycle hook (ngOnInit).</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onSubmit"></a>
+                    <span class="name">
+                        <span ><b>onSubmit</b></span>
+                        <a href="#onSubmit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onSubmit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="134"
+                                    class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:134</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>On submit.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="pastVisits"></a>
+                    <span class="name">
+                        <span ><b>pastVisits</b></span>
+                        <a href="#pastVisits"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>pastVisits()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="123"
+                                    class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:123</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>past visits (everything that isn&#39;t still to come)</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="upcoming"></a>
+                    <span class="name">
+                        <span ><b>upcoming</b></span>
+                        <a href="#upcoming"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>upcoming()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="114"
+                                    class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:114</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>REMINDER: booked appointments with this doctor that are still to come (soonest first)</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="booked"></a>
+                    <span class="name">
+                        <span ><b>booked</b></span>
+                        <a href="#booked"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:31</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Booked.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="bookingForm"></a>
+                    <span class="name">
+                        <span ><b>bookingForm</b></span>
+                        <a href="#bookingForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="46" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:46</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Booking form.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="dates"></a>
+                    <span class="name">
+                        <span ><b>dates</b></span>
+                        <a href="#dates"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>{ iso: string; date: Date }[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:36</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Dates.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="doctor"></a>
+                    <span class="name">
+                        <span ><b>doctor</b></span>
+                        <a href="#doctor"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:23</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Doctor.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="errorMessage"></a>
+                    <span class="name">
+                        <span ><b>errorMessage</b></span>
+                        <a href="#errorMessage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:33</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Error message.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="history"></a>
+                    <span class="name">
+                        <span ><b>history</b></span>
+                        <a href="#history"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:38</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>History.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="historyLoaded"></a>
+                    <span class="name">
+                        <span ><b>historyLoaded</b></span>
+                        <a href="#historyLoaded"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:40</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>History loaded.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loading"></a>
+                    <span class="name">
+                        <span ><b>loading</b></span>
+                        <a href="#loading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:25</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Loading.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="notFound"></a>
+                    <span class="name">
+                        <span ><b>notFound</b></span>
+                        <a href="#notFound"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:27</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Not found.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="saving"></a>
+                    <span class="name">
+                        <span ><b>saving</b></span>
+                        <a href="#saving"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:29</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Saving.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="timeSlots"></a>
+                    <span class="name">
+                        <span ><b>timeSlots</b></span>
+                        <a href="#timeSlots"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>TIME_SLOTS</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:44</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Time slots.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="today"></a>
+                    <span class="name">
+                        <span ><b>today</b></span>
+                        <a href="#today"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>toIsoDate(new Date())</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:42</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Today.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component } from &#x27;@angular/core&#x27;;
+import { ActivatedRoute, RouterModule } from &#x27;@angular/router&#x27;;
+import { DatePipe, TitleCasePipe } from &#x27;@angular/common&#x27;;
+import { FormBuilder, ReactiveFormsModule, Validators } from &#x27;@angular/forms&#x27;;
+import { switchMap, catchError, of } from &#x27;rxjs&#x27;;
+import { TelemedApi } from &#x27;../../services/telemed-api&#x27;;
+import { DoctorData } from &#x27;../../services/doctor-data&#x27;;
+import { Auth } from &#x27;../../services/auth&#x27;;
+import { TIME_SLOTS, nextWorkingDates, toIsoDate } from &#x27;../../shared/booking-options&#x27;;
+
+/**
+ * Booking page: choose video or phone, a working day and a time, then POST /consultations. Shows your history with the doctor.
+ */
+@Component({
+  selector: &#x27;app-book-appointment&#x27;,
+  imports: [RouterModule, ReactiveFormsModule, DatePipe, TitleCasePipe],
+  providers: [DoctorData],
+  templateUrl: &#x27;./book-appointment.html&#x27;,
+  styleUrl: &#x27;./book-appointment.css&#x27;
+})
+export class BookAppointment {
+  /** Doctor. */
+  doctor: any &#x3D; null;
+  /** Loading. */
+  loading: boolean &#x3D; true;
+  /** Not found. */
+  notFound: boolean &#x3D; false;
+  /** Saving. */
+  saving: boolean &#x3D; false;
+  /** Booked. */
+  booked: boolean &#x3D; false;
+  /** Error message. */
+  errorMessage: string &#x3D; &#x27;&#x27;;
+
+  /** Dates. */
+  dates: { iso: string, date: Date }[] &#x3D; [];
+  /** History. */
+  history: any[] &#x3D; [];          // MY consultations with THIS doctor, newest first
+  /** History loaded. */
+  historyLoaded: boolean &#x3D; false;
+  /** Today. */
+  today &#x3D; toIsoDate(new Date());
+  /** Time slots. */
+  timeSlots &#x3D; TIME_SLOTS;
+  /** Booking form. */
+  bookingForm: any;
+
+  /** Angular injects the services this class uses. */
+  constructor(private formBuilder: FormBuilder,
+              private telemedApi: TelemedApi,
+              protected doctorData: DoctorData,
+              protected auth: Auth,
+              private route: ActivatedRoute) {}
+
+  /** Angular lifecycle hook (ngOnInit). */
+  ngOnInit() {
+    this.bookingForm &#x3D; this.formBuilder.group({
+      type: [&#x27;video&#x27;, Validators.required],
+      date: [&#x27;&#x27;, Validators.required],
+      time_slot: [&#x27;&#x27;, Validators.required],
+      patient_name: [&#x27;&#x27;, [Validators.required, Validators.minLength(2), Validators.maxLength(80)]]
+    });
+
+    // load the doctor from the API (by MongoDB _id in the URL)
+    this.route.paramMap.pipe(
+      switchMap(params &#x3D;&gt;
+        this.telemedApi.getDoctor(params.get(&#x27;id&#x27;) || &#x27;&#x27;).pipe(
+          catchError(() &#x3D;&gt; {
+            this.notFound &#x3D; true;
+            return of(null);
+          })
+        )
+      )
+    ).subscribe(doctor &#x3D;&gt; {
+      this.doctor &#x3D; doctor;
+      this.loading &#x3D; false;
+      if (doctor) {
+        // only the days this doctor works
+        this.dates &#x3D; nextWorkingDates(doctor.available_days)
+                       .map(date &#x3D;&gt; ({ iso: toIsoDate(date), date: date }));
+        this.loadHistory();
+      }
+    });
+  }
+
+  /**
+   * a logged-in PATIENT: find my past + upcoming appointments with this doctor
+   * (the API only returns my own consultations, so we just keep this doctor&#x27;s ones)
+   */
+  loadHistory() {
+    if (this.auth.user()?.role !&#x3D; &#x27;patient&#x27;) {
+      return;
+    }
+    this.telemedApi.getConsultations(1, 50).subscribe({
+      next: (data) &#x3D;&gt; {
+        this.history &#x3D; data
+          .filter(c &#x3D;&gt; c.doctor?.doctor_id &#x3D;&#x3D; this.doctor.doctor_id)
+          .sort((a, b) &#x3D;&gt; (b.appointment.date + b.appointment.time_slot)
+                            .localeCompare(a.appointment.date + a.appointment.time_slot));
+        // fill in my name from my last booking, so I don&#x27;t type it again
+        const lastName &#x3D; data[0]?.patient?.name;
+        if (lastName &amp;&amp; !this.bookingForm.value.patient_name) {
+          this.bookingForm.patchValue({ patient_name: lastName });
+        }
+        this.historyLoaded &#x3D; true;
+      },
+      error: () &#x3D;&gt; this.history &#x3D; []
+    });
+  }
+
+  /**
+   * REMINDER: booked appointments with this doctor that are still to come (soonest first)
+   */
+  upcoming() {
+    return this.history
+      .filter(c &#x3D;&gt; c.appointment.status &#x3D;&#x3D; &#x27;booked&#x27; &amp;&amp; c.appointment.date &gt;&#x3D; this.today)
+      .reverse();
+  }
+
+  /**
+   * past visits (everything that isn&#x27;t still to come)
+   */
+  pastVisits() {
+    return this.history.filter(c &#x3D;&gt; !(c.appointment.status &#x3D;&#x3D; &#x27;booked&#x27; &amp;&amp; c.appointment.date &gt;&#x3D; this.today));
+  }
+
+  /** Is invalid. */
+  isInvalid(control: string) {
+    return this.bookingForm.controls[control].invalid &amp;&amp;
+           this.bookingForm.controls[control].touched;
+  }
+
+  /** On submit. */
+  onSubmit() {
+    if (this.bookingForm.invalid) {
+      this.bookingForm.markAllAsTouched();
+      return;
+    }
+
+    this.saving &#x3D; true;
+    this.errorMessage &#x3D; &#x27;&#x27;;
+
+    // the form values + the doctor + the email from the login token
+    // (the email MUST match the token so the patient can see it in &quot;My appointments&quot;)
+    const booking &#x3D; {
+      ...this.bookingForm.value,
+      doctor_id: this.doctor.doctor_id,
+      patient_email: this.auth.user().email
+    };
+
+    this.telemedApi.bookConsultation(booking).subscribe({
+      next: () &#x3D;&gt; {
+        this.saving &#x3D; false;
+        this.booked &#x3D; true;
+      },
+      error: (error) &#x3D;&gt; {
+        this.saving &#x3D; false;
+        this.errorMessage &#x3D; error.error?.error || error.error?.message ||
+                            &quot;Sorry, we couldn&#x27;t book that. Please try again.&quot;;
+      }
+    });
+  }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;section class&#x3D;&quot;container py-4&quot;&gt;
+  &lt;a [routerLink]&#x3D;&quot;doctor ? [&#x27;/doctors&#x27;, doctor._id] : [&#x27;/doctors&#x27;]&quot; class&#x3D;&quot;back-link&quot;&gt;← Back&lt;/a&gt;
+
+  @if (loading) {
+    &lt;p class&#x3D;&quot;mt-4&quot; role&#x3D;&quot;status&quot;&gt;Loading…&lt;/p&gt;
+  } @else if (notFound || !doctor) {
+    &lt;div class&#x3D;&quot;alert alert-warning mt-4&quot;&gt;Sorry, we couldn&#x27;t find that doctor.&lt;/div&gt;
+  } @else if (booked) {
+
+    &lt;!-- SUCCESS --&gt;
+    &lt;div class&#x3D;&quot;success-card mt-4&quot; role&#x3D;&quot;status&quot;&gt;
+      &lt;span class&#x3D;&quot;icon-circle mb-3&quot;&gt;&lt;i class&#x3D;&quot;bi bi-check-lg&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;h1 class&#x3D;&quot;h3&quot;&gt;You&#x27;re booked in&lt;/h1&gt;
+      &lt;p class&#x3D;&quot;mb-1&quot;&gt;
+        &lt;strong&gt;{{ bookingForm.value.type | titlecase }}&lt;/strong&gt; appointment with
+        &lt;strong&gt;{{ doctor.name }}&lt;/strong&gt;
+      &lt;/p&gt;
+      &lt;p&gt;{{ bookingForm.value.date | date: &#x27;EEEE d MMMM y&#x27; }} at {{ bookingForm.value.time_slot }}&lt;/p&gt;
+      &lt;div class&#x3D;&quot;d-flex flex-wrap justify-content-center gap-2 mt-3&quot;&gt;
+        &lt;a routerLink&#x3D;&quot;/appointments&quot; class&#x3D;&quot;btn btn-tm&quot;&gt;View my appointments&lt;/a&gt;
+        &lt;a routerLink&#x3D;&quot;/doctors&quot; class&#x3D;&quot;btn btn-outline-secondary&quot;&gt;Find another doctor&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+  } @else {
+    &lt;div class&#x3D;&quot;row g-4 mt-1&quot;&gt;
+
+      &lt;!-- LEFT: who you&#x27;re booking with + your history with them --&gt;
+      &lt;div class&#x3D;&quot;col-lg-4 d-grid gap-4 align-content-start&quot;&gt;
+        &lt;div class&#x3D;&quot;doctor-summary&quot;&gt;
+          &lt;img class&#x3D;&quot;summary-photo&quot; [src]&#x3D;&quot;doctorData.doctorImage(doctor.doctor_id)&quot;
+               alt&#x3D;&quot;&quot; width&#x3D;&quot;104&quot; height&#x3D;&quot;104&quot; (error)&#x3D;&quot;doctorData.useFallbackImage($event)&quot;&gt;
+          &lt;h1 class&#x3D;&quot;h4 mt-3 mb-1&quot;&gt;{{ doctor.name }}&lt;/h1&gt;
+          &lt;span class&#x3D;&quot;badge {{ doctorData.specialtyClass(doctor.specialty) }}&quot;&gt;{{ doctor.specialty }}&lt;/span&gt;
+          &lt;p class&#x3D;&quot;text-muted mt-3 mb-0&quot;&gt;
+            &lt;i class&#x3D;&quot;bi bi-hospital&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt;
+            {{ doctor.clinic.name }}, {{ doctor.clinic.city }}
+          &lt;/p&gt;
+
+          &lt;!-- ABOUT - written from the doctor&#x27;s real data --&gt;
+          &lt;div class&#x3D;&quot;about&quot;&gt;
+            &lt;h2 class&#x3D;&quot;side-title&quot;&gt;About&lt;/h2&gt;
+            &lt;p&gt;{{ doctorData.doctorAbout(doctor) }}&lt;/p&gt;
+            &lt;ul class&#x3D;&quot;facts&quot;&gt;
+              &lt;li&gt;&lt;i class&#x3D;&quot;bi bi-award&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt; {{ doctor.years_experience }} years&#x27; experience&lt;/li&gt;
+              &lt;li&gt;&lt;i class&#x3D;&quot;bi bi-calendar-week&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt; Works {{ doctorData.sortDays(doctor.available_days) }}&lt;/li&gt;
+              &lt;li&gt;&lt;i class&#x3D;&quot;bi bi-camera-video&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt; Video and phone appointments&lt;/li&gt;
+              &lt;li&gt;
+                @if (doctor.accepting_patients) {
+                  &lt;i class&#x3D;&quot;bi bi-check-circle text-success&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt; Taking new patients
+                } @else {
+                  &lt;i class&#x3D;&quot;bi bi-x-circle&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt; Not taking new patients
+                }
+              &lt;/li&gt;
+            &lt;/ul&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- MY HISTORY with this doctor (patients only, real consultations) --&gt;
+        @if (pastVisits().length) {
+          &lt;section class&#x3D;&quot;history-card&quot; aria-labelledby&#x3D;&quot;history-title&quot;&gt;
+            &lt;h2 id&#x3D;&quot;history-title&quot; class&#x3D;&quot;side-title&quot;&gt;
+              &lt;i class&#x3D;&quot;bi bi-clock-history&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt; Your history with {{ doctor.name }}
+            &lt;/h2&gt;
+            &lt;ol class&#x3D;&quot;history&quot;&gt;
+              @for (c of pastVisits().slice(0, 4); track c._id) {
+                &lt;li&gt;
+                  &lt;div class&#x3D;&quot;d-flex justify-content-between gap-2&quot;&gt;
+                    &lt;strong&gt;{{ c.appointment.date | date: &#x27;d MMM y&#x27; }}&lt;/strong&gt;
+                    &lt;span class&#x3D;&quot;h-status h-{{ c.appointment.status }}&quot;&gt;{{ c.appointment.status | titlecase }}&lt;/span&gt;
+                  &lt;/div&gt;
+                  &lt;span class&#x3D;&quot;h-note&quot;&gt;
+                    {{ c.consultation_notes?.diagnosis || (c.appointment.type &#x3D;&#x3D; &#x27;video&#x27; ? &#x27;Video&#x27; : &#x27;Phone&#x27;) + &#x27; appointment&#x27; }}
+                  &lt;/span&gt;
+                &lt;/li&gt;
+              }
+            &lt;/ol&gt;
+            &lt;a routerLink&#x3D;&quot;/appointments&quot; class&#x3D;&quot;small fw-semibold&quot;&gt;See all my appointments&lt;/a&gt;
+          &lt;/section&gt;
+        } @else if (historyLoaded) {
+          &lt;!-- a patient who has never seen this doctor --&gt;
+          &lt;section class&#x3D;&quot;history-card history-empty&quot;&gt;
+            &lt;span class&#x3D;&quot;icon-circle&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;i class&#x3D;&quot;bi bi-person-plus&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+            &lt;div&gt;
+              &lt;h2 class&#x3D;&quot;side-title mb-1&quot;&gt;First appointment&lt;/h2&gt;
+              &lt;p class&#x3D;&quot;mb-0&quot;&gt;You haven&#x27;t had an appointment with {{ doctor.name }} before.&lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/section&gt;
+        }
+      &lt;/div&gt;
+
+      &lt;!-- RIGHT: the form --&gt;
+      &lt;div class&#x3D;&quot;col-lg-8&quot;&gt;
+        &lt;!-- REMINDER: you already have an appointment with this doctor --&gt;
+        @if (upcoming().length) {
+          &lt;div class&#x3D;&quot;reminder&quot; role&#x3D;&quot;status&quot;&gt;
+            &lt;span class&#x3D;&quot;reminder-icon&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;i class&#x3D;&quot;bi bi-bell&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+            &lt;div&gt;
+              &lt;strong&gt;Reminder:&lt;/strong&gt; you already have
+              {{ upcoming()[0].appointment.type &#x3D;&#x3D; &#x27;video&#x27; ? &#x27;a video&#x27; : &#x27;a phone&#x27; }} appointment with {{ doctor.name }}
+              on &lt;strong&gt;{{ upcoming()[0].appointment.date | date: &#x27;EEEE d MMMM&#x27; }} at {{ upcoming()[0].appointment.time_slot }}&lt;/strong&gt;.
+              &lt;a routerLink&#x3D;&quot;/appointments&quot; class&#x3D;&quot;d-block mt-1 fw-semibold&quot;&gt;View or reschedule it&lt;/a&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        }
+
+        @if (auth.user()?.role &#x3D;&#x3D; &#x27;doctor&#x27;) {
+          &lt;div class&#x3D;&quot;alert alert-info&quot;&gt;Doctors can&#x27;t book appointments. Please log in as a patient.&lt;/div&gt;
+        } @else if (!doctor.accepting_patients) {
+          &lt;div class&#x3D;&quot;alert alert-secondary&quot;&gt;{{ doctor.name }} isn&#x27;t taking new patients right now.&lt;/div&gt;
+        } @else {
+
+          &lt;form [formGroup]&#x3D;&quot;bookingForm&quot; (ngSubmit)&#x3D;&quot;onSubmit()&quot; novalidate class&#x3D;&quot;booking-form&quot;&gt;
+
+            &lt;fieldset&gt;
+              &lt;legend class&#x3D;&quot;step&quot;&gt;1. How would you like to talk?&lt;/legend&gt;
+              &lt;div class&#x3D;&quot;d-flex flex-wrap gap-2&quot;&gt;
+                &lt;input type&#x3D;&quot;radio&quot; class&#x3D;&quot;btn-check&quot; id&#x3D;&quot;type-video&quot; value&#x3D;&quot;video&quot; formControlName&#x3D;&quot;type&quot;&gt;
+                &lt;label class&#x3D;&quot;btn chip type-chip&quot; for&#x3D;&quot;type-video&quot;&gt;
+                  &lt;i class&#x3D;&quot;bi bi-camera-video&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt; Video call
+                &lt;/label&gt;
+                &lt;input type&#x3D;&quot;radio&quot; class&#x3D;&quot;btn-check&quot; id&#x3D;&quot;type-phone&quot; value&#x3D;&quot;phone&quot; formControlName&#x3D;&quot;type&quot;&gt;
+                &lt;label class&#x3D;&quot;btn chip type-chip&quot; for&#x3D;&quot;type-phone&quot;&gt;
+                  &lt;i class&#x3D;&quot;bi bi-telephone&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt; Phone call
+                &lt;/label&gt;
+              &lt;/div&gt;
+            &lt;/fieldset&gt;
+
+            &lt;fieldset&gt;
+              &lt;legend class&#x3D;&quot;step&quot;&gt;2. Pick a day&lt;/legend&gt;
+              &lt;p class&#x3D;&quot;small text-muted&quot;&gt;{{ doctor.name }} works on {{ doctor.available_days.join(&#x27;, &#x27;) }}.&lt;/p&gt;
+              &lt;div class&#x3D;&quot;chip-row&quot;&gt;
+                @for (d of dates; track d.iso) {
+                  &lt;input type&#x3D;&quot;radio&quot; class&#x3D;&quot;btn-check&quot; [id]&#x3D;&quot;&#x27;date-&#x27; + d.iso&quot; [value]&#x3D;&quot;d.iso&quot; formControlName&#x3D;&quot;date&quot;&gt;
+                  &lt;label class&#x3D;&quot;btn chip date-chip&quot; [for]&#x3D;&quot;&#x27;date-&#x27; + d.iso&quot;&gt;
+                    &lt;span class&#x3D;&quot;small&quot;&gt;{{ d.date | date: &#x27;EEE&#x27; }}&lt;/span&gt;
+                    &lt;strong&gt;{{ d.date | date: &#x27;d&#x27; }}&lt;/strong&gt;
+                    &lt;span class&#x3D;&quot;small&quot;&gt;{{ d.date | date: &#x27;MMM&#x27; }}&lt;/span&gt;
+                  &lt;/label&gt;
+                }
+              &lt;/div&gt;
+              @if (isInvalid(&#x27;date&#x27;)) {
+                &lt;p class&#x3D;&quot;text-danger small mt-2 mb-0&quot; role&#x3D;&quot;alert&quot;&gt;Please choose a day.&lt;/p&gt;
+              }
+            &lt;/fieldset&gt;
+
+            &lt;fieldset&gt;
+              &lt;legend class&#x3D;&quot;step&quot;&gt;3. Pick a time&lt;/legend&gt;
+              &lt;div class&#x3D;&quot;chip-row&quot;&gt;
+                @for (t of timeSlots; track t) {
+                  &lt;input type&#x3D;&quot;radio&quot; class&#x3D;&quot;btn-check&quot; [id]&#x3D;&quot;&#x27;time-&#x27; + t&quot; [value]&#x3D;&quot;t&quot; formControlName&#x3D;&quot;time_slot&quot;&gt;
+                  &lt;label class&#x3D;&quot;btn chip&quot; [for]&#x3D;&quot;&#x27;time-&#x27; + t&quot;&gt;{{ t }}&lt;/label&gt;
+                }
+              &lt;/div&gt;
+              @if (isInvalid(&#x27;time_slot&#x27;)) {
+                &lt;p class&#x3D;&quot;text-danger small mt-2 mb-0&quot; role&#x3D;&quot;alert&quot;&gt;Please choose a time.&lt;/p&gt;
+              }
+            &lt;/fieldset&gt;
+
+            &lt;fieldset&gt;
+              &lt;legend class&#x3D;&quot;step&quot;&gt;4. Your details&lt;/legend&gt;
+              &lt;label for&#x3D;&quot;patient-name&quot; class&#x3D;&quot;form-label&quot;&gt;Full name&lt;/label&gt;
+              &lt;input id&#x3D;&quot;patient-name&quot; type&#x3D;&quot;text&quot; class&#x3D;&quot;form-control&quot; formControlName&#x3D;&quot;patient_name&quot;
+                     autocomplete&#x3D;&quot;name&quot;
+                     [class.is-invalid]&#x3D;&quot;isInvalid(&#x27;patient_name&#x27;)&quot;
+                     [attr.aria-invalid]&#x3D;&quot;isInvalid(&#x27;patient_name&#x27;)&quot;
+                     aria-describedby&#x3D;&quot;name-help name-error&quot;&gt;
+              &lt;div id&#x3D;&quot;name-help&quot; class&#x3D;&quot;form-text&quot;&gt;Booking as {{ auth.user()?.email }}&lt;/div&gt;
+              @if (isInvalid(&#x27;patient_name&#x27;)) {
+                &lt;div id&#x3D;&quot;name-error&quot; class&#x3D;&quot;invalid-feedback&quot;&gt;Please enter your full name.&lt;/div&gt;
+              }
+            &lt;/fieldset&gt;
+
+            @if (errorMessage) {
+              &lt;div class&#x3D;&quot;alert alert-danger&quot; role&#x3D;&quot;alert&quot;&gt;{{ errorMessage }}&lt;/div&gt;
+            }
+
+            &lt;button type&#x3D;&quot;submit&quot; class&#x3D;&quot;btn btn-tm btn-lg w-100&quot; [disabled]&#x3D;&quot;saving&quot;&gt;
+              @if (saving) {
+                &lt;span class&#x3D;&quot;spinner-border spinner-border-sm me-2&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/span&gt; Booking…
+              } @else {
+                &lt;i class&#x3D;&quot;bi bi-calendar-check&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt; Confirm booking
+              }
+            &lt;/button&gt;
+          &lt;/form&gt;
+        }
+      &lt;/div&gt;
+    &lt;/div&gt;
+  }
+&lt;/section&gt;</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./book-appointment.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.doctor-summary,
+.booking-form,
+.success-card {
+  padding: 24px;
+  background: white;
+  border: 1px solid #e2ece9;
+  border-radius: 20px;
+  box-shadow:
+    0 2px 4px rgba(19, 78, 74, 0.06),
+    0 12px 24px rgba(19, 78, 74, 0.1);
+}
+
+.doctor-summary {
+  text-align: center;
+  border-top: 6px solid var(--tm-primary);
+}
+.doctor-summary img,
+.success-card img {
+  filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.18));
+}
+
+fieldset {
+  margin-bottom: 24px;
+}
+.step {
+  margin-bottom: 10px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--tm-dark);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* chips &#x3D; styled radio buttons */
+.chip {
+  min-width: 72px;
+  border: 1px solid #cfe7e2;
+  border-radius: 12px;
+  background: white;
+  color: var(--tm-text);
+  font-weight: 500;
+}
+.chip:hover {
+  border-color: var(--tm-primary);
+  background: var(--tm-mint);
+}
+.date-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.2;
+  padding: 8px 12px;
+}
+.date-chip strong {
+  font-size: 1.3rem;
+}
+.type-chip {
+  padding: 12px 20px;
+}
+
+/* the chosen one */
+.btn-check:checked + .chip {
+  background: var(--tm-primary);
+  border-color: var(--tm-primary);
+  color: white;
+}
+/* keyboard focus */
+.btn-check:focus-visible + .chip {
+  outline: 3px solid var(--tm-text);
+  outline-offset: 2px;
+}
+
+.success-card {
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: center;
+  border-top: 6px solid #166534;
+}
+
+/* doctor&#x27;s photo on the booking page */
+.summary-photo {
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--tm-mint);
+  box-shadow: 0 8px 16px rgba(19, 78, 74, 0.18);
+}
+/* &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; About the doctor &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; */
+.about {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--tm-border);
+  text-align: left;
+}
+.side-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.side-title i {
+  color: var(--tm-brand);
+}
+.about p {
+  color: var(--tm-muted);
+  font-size: 0.95rem;
+}
+.facts {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+}
+.facts i {
+  width: 20px;
+  color: var(--tm-brand);
+}
+
+/* &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; my history with this doctor &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; */
+.history-card {
+  padding: 22px;
+  background: white;
+  border: 1px solid var(--tm-border);
+  border-radius: 18px;
+  box-shadow: var(--tm-shadow);
+}
+.history {
+  display: grid;
+  gap: 0;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.history li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--tm-border);
+}
+.h-note {
+  color: var(--tm-muted);
+  font-size: 0.88rem;
+}
+.h-status {
+  padding: 1px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.h-completed { background: #dcfce7; color: #166534; }
+.h-cancelled { background: #f1f3f2; color: #4b5563; }
+.h-booked,
+.h-pending   { background: var(--tm-mint); color: var(--tm-brand); }
+
+/* &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; reminder &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; */
+.reminder {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding: 16px 20px;
+  border: 1px solid #f5d58a;
+  border-left: 5px solid var(--tm-amber);
+  border-radius: 14px;
+  background: #fff8e6;
+  color: #3f3a2c;
+}
+.reminder-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--tm-amber);
+  color: var(--tm-footer);
+  font-size: 1.15rem;
+}
+
+
+.history-empty {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--tm-muted);
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><section class="container py-4">  <a [routerLink]="doctor ? [\'/doctors\', doctor._id] : [\'/doctors\']" class="back-link">← Back</a>  @if (loading) {    <p class="mt-4" role="status">Loading…</p>  } @else if (notFound || !doctor) {    <div class="alert alert-warning mt-4">Sorry, we couldn\'t find that doctor.</div>  } @else if (booked) {    <!-- SUCCESS -->    <div class="success-card mt-4" role="status">      <span class="icon-circle mb-3"><i class="bi bi-check-lg" aria-hidden="true"></i></span>      <h1 class="h3">You\'re booked in</h1>      <p class="mb-1">        <strong>{{ bookingForm.value.type | titlecase }}</strong> appointment with        <strong>{{ doctor.name }}</strong>      </p>      <p>{{ bookingForm.value.date | date: \'EEEE d MMMM y\' }} at {{ bookingForm.value.time_slot }}</p>      <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">        <a routerLink="/appointments" class="btn btn-tm">View my appointments</a>        <a routerLink="/doctors" class="btn btn-outline-secondary">Find another doctor</a>      </div>    </div>  } @else {    <div class="row g-4 mt-1">      <!-- LEFT: who you\'re booking with + your history with them -->      <div class="col-lg-4 d-grid gap-4 align-content-start">        <div class="doctor-summary">          <img class="summary-photo" [src]="doctorData.doctorImage(doctor.doctor_id)"               alt="" width="104" height="104" (error)="doctorData.useFallbackImage($event)">          <h1 class="h4 mt-3 mb-1">{{ doctor.name }}</h1>          <span class="badge {{ doctorData.specialtyClass(doctor.specialty) }}">{{ doctor.specialty }}</span>          <p class="text-muted mt-3 mb-0">            <i class="bi bi-hospital" aria-hidden="true"></i>            {{ doctor.clinic.name }}, {{ doctor.clinic.city }}          </p>          <!-- ABOUT - written from the doctor\'s real data -->          <div class="about">            <h2 class="side-title">About</h2>            <p>{{ doctorData.doctorAbout(doctor) }}</p>            <ul class="facts">              <li><i class="bi bi-award" aria-hidden="true"></i> {{ doctor.years_experience }} years\' experience</li>              <li><i class="bi bi-calendar-week" aria-hidden="true"></i> Works {{ doctorData.sortDays(doctor.available_days) }}</li>              <li><i class="bi bi-camera-video" aria-hidden="true"></i> Video and phone appointments</li>              <li>                @if (doctor.accepting_patients) {                  <i class="bi bi-check-circle text-success" aria-hidden="true"></i> Taking new patients                } @else {                  <i class="bi bi-x-circle" aria-hidden="true"></i> Not taking new patients                }              </li>            </ul>          </div>        </div>        <!-- MY HISTORY with this doctor (patients only, real consultations) -->        @if (pastVisits().length) {          <section class="history-card" aria-labelledby="history-title">            <h2 id="history-title" class="side-title">              <i class="bi bi-clock-history" aria-hidden="true"></i> Your history with {{ doctor.name }}            </h2>            <ol class="history">              @for (c of pastVisits().slice(0, 4); track c._id) {                <li>                  <div class="d-flex justify-content-between gap-2">                    <strong>{{ c.appointment.date | date: \'d MMM y\' }}</strong>                    <span class="h-status h-{{ c.appointment.status }}">{{ c.appointment.status | titlecase }}</span>                  </div>                  <span class="h-note">                    {{ c.consultation_notes?.diagnosis || (c.appointment.type == \'video\' ? \'Video\' : \'Phone\') + \' appointment\' }}                  </span>                </li>              }            </ol>            <a routerLink="/appointments" class="small fw-semibold">See all my appointments</a>          </section>        } @else if (historyLoaded) {          <!-- a patient who has never seen this doctor -->          <section class="history-card history-empty">            <span class="icon-circle" aria-hidden="true"><i class="bi bi-person-plus"></i></span>            <div>              <h2 class="side-title mb-1">First appointment</h2>              <p class="mb-0">You haven\'t had an appointment with {{ doctor.name }} before.</p>            </div>          </section>        }      </div>      <!-- RIGHT: the form -->      <div class="col-lg-8">        <!-- REMINDER: you already have an appointment with this doctor -->        @if (upcoming().length) {          <div class="reminder" role="status">            <span class="reminder-icon" aria-hidden="true"><i class="bi bi-bell"></i></span>            <div>              <strong>Reminder:</strong> you already have              {{ upcoming()[0].appointment.type == \'video\' ? \'a video\' : \'a phone\' }} appointment with {{ doctor.name }}              on <strong>{{ upcoming()[0].appointment.date | date: \'EEEE d MMMM\' }} at {{ upcoming()[0].appointment.time_slot }}</strong>.              <a routerLink="/appointments" class="d-block mt-1 fw-semibold">View or reschedule it</a>            </div>          </div>        }        @if (auth.user()?.role == \'doctor\') {          <div class="alert alert-info">Doctors can\'t book appointments. Please log in as a patient.</div>        } @else if (!doctor.accepting_patients) {          <div class="alert alert-secondary">{{ doctor.name }} isn\'t taking new patients right now.</div>        } @else {          <form [formGroup]="bookingForm" (ngSubmit)="onSubmit()" novalidate class="booking-form">            <fieldset>              <legend class="step">1. How would you like to talk?</legend>              <div class="d-flex flex-wrap gap-2">                <input type="radio" class="btn-check" id="type-video" value="video" formControlName="type">                <label class="btn chip type-chip" for="type-video">                  <i class="bi bi-camera-video" aria-hidden="true"></i> Video call                </label>                <input type="radio" class="btn-check" id="type-phone" value="phone" formControlName="type">                <label class="btn chip type-chip" for="type-phone">                  <i class="bi bi-telephone" aria-hidden="true"></i> Phone call                </label>              </div>            </fieldset>            <fieldset>              <legend class="step">2. Pick a day</legend>              <p class="small text-muted">{{ doctor.name }} works on {{ doctor.available_days.join(\', \') }}.</p>              <div class="chip-row">                @for (d of dates; track d.iso) {                  <input type="radio" class="btn-check" [id]="\'date-\' + d.iso" [value]="d.iso" formControlName="date">                  <label class="btn chip date-chip" [for]="\'date-\' + d.iso">                    <span class="small">{{ d.date | date: \'EEE\' }}</span>                    <strong>{{ d.date | date: \'d\' }}</strong>                    <span class="small">{{ d.date | date: \'MMM\' }}</span>                  </label>                }              </div>              @if (isInvalid(\'date\')) {                <p class="text-danger small mt-2 mb-0" role="alert">Please choose a day.</p>              }            </fieldset>            <fieldset>              <legend class="step">3. Pick a time</legend>              <div class="chip-row">                @for (t of timeSlots; track t) {                  <input type="radio" class="btn-check" [id]="\'time-\' + t" [value]="t" formControlName="time_slot">                  <label class="btn chip" [for]="\'time-\' + t">{{ t }}</label>                }              </div>              @if (isInvalid(\'time_slot\')) {                <p class="text-danger small mt-2 mb-0" role="alert">Please choose a time.</p>              }            </fieldset>            <fieldset>              <legend class="step">4. Your details</legend>              <label for="patient-name" class="form-label">Full name</label>              <input id="patient-name" type="text" class="form-control" formControlName="patient_name"                     autocomplete="name"                     [class.is-invalid]="isInvalid(\'patient_name\')"                     [attr.aria-invalid]="isInvalid(\'patient_name\')"                     aria-describedby="name-help name-error">              <div id="name-help" class="form-text">Booking as {{ auth.user()?.email }}</div>              @if (isInvalid(\'patient_name\')) {                <div id="name-error" class="invalid-feedback">Please enter your full name.</div>              }            </fieldset>            @if (errorMessage) {              <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>            }            <button type="submit" class="btn btn-tm btn-lg w-100" [disabled]="saving">              @if (saving) {                <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span> Booking…              } @else {                <i class="bi bi-calendar-check" aria-hidden="true"></i> Confirm booking              }            </button>          </form>        }      </div>    </div>  }</section></div>'
+    var COMPONENTS = [{'name': 'AccessibilityMenu', 'selector': 'app-accessibility-menu'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'App', 'selector': 'app-root'},{'name': 'AppointmentActions', 'selector': 'app-appointment-actions'},{'name': 'Appointments', 'selector': 'app-appointments'},{'name': 'BookAppointment', 'selector': 'app-book-appointment'},{'name': 'Doctor', 'selector': 'app-doctor'},{'name': 'DoctorDashboard', 'selector': 'app-doctor-dashboard'},{'name': 'Doctors', 'selector': 'app-doctors'},{'name': 'FeedbackForm', 'selector': 'app-feedback-form'},{'name': 'Home', 'selector': 'app-home'},{'name': 'Info', 'selector': 'app-info'},{'name': 'Login', 'selector': 'app-login'},{'name': 'ManageDoctors', 'selector': 'app-manage-doctors'},{'name': 'MyAvailability', 'selector': 'app-my-availability'},{'name': 'Navigation', 'selector': 'app-navigation'},{'name': 'NotesForm', 'selector': 'app-notes-form'},{'name': 'PatientSummary', 'selector': 'app-patient-summary'},{'name': 'Prescriptions', 'selector': 'app-prescriptions'},{'name': 'Register', 'selector': 'app-register'},{'name': 'SymptomForm', 'selector': 'app-symptom-form'},{'name': 'TestWebService', 'selector': 'app-test-web-service'}];
+    var DIRECTIVES = [{'name': 'CountUp', 'selector': '[appCountUp]'},{'name': 'Reveal', 'selector': '[appReveal]'}];
+    var ACTUAL_COMPONENT = {'name': 'BookAppointment'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'BookAppointment.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

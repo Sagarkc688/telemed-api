@@ -7,6 +7,9 @@ import { TelemedApi } from '../../services/telemed-api';
 import { Auth } from '../../services/auth';
 import { nextWorkingDates } from '../../shared/booking-options';
 
+/**
+ * Find a doctor page: search by name, specialty, town or near me, sort, and doctor cards. All filters live in the URL.
+ */
 @Component({
   selector: 'app-doctors',
   imports: [RouterModule, DatePipe],
@@ -14,44 +17,70 @@ import { nextWorkingDates } from '../../shared/booking-options';
   styleUrl: './doctors.css'
 })
 export class Doctors implements OnInit, OnDestroy {
+  /** Doctor list. */
   doctor_list: any[] = [];
 
+  /** Specialties. */
   specialties = ['General Practice', 'Dermatology', 'Cardiology',
                  'Paediatrics', 'Mental Health', 'Respiratory'];
+  /** Cities. */
   cities = ['Armagh', 'Ballymena', 'Belfast', 'Coleraine',
             'Derry', 'Enniskillen', 'Lisburn', 'Newry'];
+  /** Distances. */
   distances = [10, 25, 50, 100];
 
-  // the current search - ALL read from the URL (so Back, refresh and bookmarks work)
+  /**
+   * the current search - ALL read from the URL (so Back, refresh and bookmarks work)
+   */
   name: string = '';
+  /** Specialty. */
   specialty: string = '';
+  /** City. */
   city: string = '';
+  /** Accepting. */
   accepting: boolean = false;
+  /** Sort. */
   sort: string = '';             // '' = soonest (or nearest when searching near you), 'experience', 'name'
+  /** Lat. */
   lat: number | null = null;
+  /** Lng. */
   lng: number | null = null;
+  /** Distance. */
   distance: number = 25;
 
-  // "Show more" instead of pages (the lecturer removed paging from GET /doctors)
+  /**
+   * "Show more" instead of pages (the lecturer removed paging from GET /doctors)
+   */
   pageSize = 12;
+  /** Visible count. */
   visibleCount = 12;
 
+  /** Loading. */
   loading: boolean = true;
+  /** Locating. */
   locating: boolean = false;
+  /** Error message. */
   errorMessage: string = '';
+  /** Skeletons. */
   skeletons = [1, 2, 3, 4, 5, 6];      // grey placeholder cards while loading
+  /** Broken photos. */
   brokenPhotos = new Set<string>();     // doctors whose photo failed -> show initials
 
-  // typing in the name box: wait until the user stops for 300ms, THEN search
+  /**
+   * typing in the name box: wait until the user stops for 300ms, THEN search
+   */
   private nameTyped = new Subject<string>();
+  /** Subscriptions. */
   private subscriptions = new Subscription();
 
+  /** Angular injects the services this class uses. */
   constructor(protected doctorData: DoctorData,
               protected auth: Auth,
               private telemedApi: TelemedApi,
               private route: ActivatedRoute,
               private router: Router) {}
 
+  /** Angular lifecycle hook (ngOnInit). */
   ngOnInit() {
     // every time the URL changes: read the filters, cancel the old request, send the new one
     this.subscriptions.add(this.route.queryParamMap.pipe(
@@ -94,12 +123,15 @@ export class Doctors implements OnInit, OnDestroy {
       .subscribe(value => this.updateUrl({ name: value.trim() || null }, true)));
   }
 
+  /** Angular lifecycle hook (ngOnDestroy). */
   ngOnDestroy() {
     this.subscriptions.unsubscribe();
   }
 
-  // the API already sorts by distance (nearby), experience or name.
-  // "Soonest available" is worked out here from each doctor's working days.
+  /**
+   * the API already sorts by distance (nearby), experience or name.
+   * "Soonest available" is worked out here from each doctor's working days.
+   */
   sortList(list: any[]) {
     if (this.sort == 'experience' && this.isNearby()) {
       return [...list].sort((a, b) => b.years_experience - a.years_experience);
@@ -115,53 +147,68 @@ export class Doctors implements OnInit, OnDestroy {
     return list;
   }
 
-  // the next day this doctor works (from tomorrow), or null if none
+  /**
+   * the next day this doctor works (from tomorrow), or null if none
+   */
   nextDate(doctor: any): Date | null {
     return nextWorkingDates(doctor.available_days || [], 1)[0] || null;
   }
 
+  /** Visible doctors. */
   visibleDoctors() {
     return this.doctor_list.slice(0, this.visibleCount);
   }
 
+  /** Show more. */
   showMore() {
     this.visibleCount += this.pageSize;
   }
 
-  // only patients and guests can book (doctors and admins don't)
+  /**
+   * only patients and guests can book (doctors and admins don't)
+   */
   canBook() {
     const role = this.auth.user()?.role;
     return !role || role == 'patient';
   }
 
+  /** Initials. */
   initials(name: string) {
     return name.replace('Dr ', '').split(' ').map(w => w.charAt(0)).join('').substring(0, 2);
   }
 
+  /** Is nearby. */
   isNearby() {
     return this.lat !== null && this.lng !== null;
   }
 
+  /** Has filters. */
   hasFilters() {
     return !!(this.name || this.specialty || this.city || this.accepting || this.sort || this.isNearby());
   }
 
-  // change the search by changing the URL
-  // replaceUrl = true for typing, so every letter isn't a separate Back step
+  /**
+   * change the search by changing the URL
+   * replaceUrl = true for typing, so every letter isn't a separate Back step
+   */
   updateUrl(changes: any, replaceUrl: boolean = false) {
     this.router.navigate([], { relativeTo: this.route, queryParams: changes,
                                queryParamsHandling: 'merge', replaceUrl: replaceUrl });
   }
 
+  /** On name input. */
   onNameInput(value: string) {
     this.nameTyped.next(value);
   }
 
+  /** Set specialty. */
   setSpecialty(value: string) {
     this.updateUrl({ specialty: value || null });     // null removes it from the URL
   }
 
-  // the Location control: a town, or "near" = use my location
+  /**
+   * the Location control: a town, or "near" = use my location
+   */
   setLocation(value: string) {
     if (value == 'near') {
       this.useMyLocation();
@@ -170,10 +217,12 @@ export class Doctors implements OnInit, OnDestroy {
     }
   }
 
+  /** Set accepting. */
   setAccepting(checked: boolean) {
     this.updateUrl({ accepting: checked ? 'true' : null });
   }
 
+  /** Set sort. */
   setSort(value: string) {
     if (value == 'nearest') {
       // "Nearest" needs to know where you are
@@ -187,11 +236,14 @@ export class Doctors implements OnInit, OnDestroy {
     this.updateUrl({ sort: value || null });
   }
 
+  /** Set distance. */
   setDistance(value: string) {
     this.updateUrl({ distance: value });
   }
 
-  // "Use my location" - the browser asks the user's permission first
+  /**
+   * "Use my location" - the browser asks the user's permission first
+   */
   useMyLocation() {
     if (!('geolocation' in navigator)) {
       this.errorMessage = "Your browser can't share your location. Please choose a town instead.";
@@ -217,6 +269,7 @@ export class Doctors implements OnInit, OnDestroy {
     );
   }
 
+  /** Clear all. */
   clearAll() {
     this.router.navigate([], { relativeTo: this.route, queryParams: {} });
   }

@@ -10,20 +10,26 @@ import { Accessibility, TextSize } from '../../services/accessibility';
   styleUrl: './accessibility-menu.css'
 })
 export class AccessibilityMenu {
+  /** Open. */
   open: boolean = false;
+  /** Sizes. */
   sizes: { value: TextSize, label: string, sample: string }[] = [
     { value: 'normal', label: 'Normal text size', sample: 'A' },
     { value: 'large',  label: 'Large text size',  sample: 'A+' },
     { value: 'larger', label: 'Largest text size', sample: 'A++' }
   ];
 
+  /** Angular injects the services this class uses. */
   constructor(protected a11y: Accessibility, private el: ElementRef) {}
 
+  /** Toggle. */
   toggle() {
     this.open = !this.open;
   }
 
-  // click outside the menu -> close it
+  /**
+   * click outside the menu -> close it
+   */
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: Event) {
     if (!this.el.nativeElement.contains(event.target)) {
@@ -31,7 +37,9 @@ export class AccessibilityMenu {
     }
   }
 
-  // Escape closes it
+  /**
+   * Escape closes it
+   */
   @HostListener('document:keydown.escape')
   onEscape() {
     this.open = false;

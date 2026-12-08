@@ -2,6 +2,9 @@ import { Component, Input } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TelemedApi } from '../../services/telemed-api';
 
+/**
+ * Star rating and comment for a completed appointment (POST /feedback).
+ */
 @Component({
   selector: 'app-feedback-form',
   imports: [ReactiveFormsModule],
@@ -9,18 +12,28 @@ import { TelemedApi } from '../../services/telemed-api';
   styleUrl: './feedback-form.css'
 })
 export class FeedbackForm {
-  // IN: the appointment - we set its feedback after saving, so the parent shows the stars
+  /**
+   * IN: the appointment - we set its feedback after saving, so the parent shows the stars
+   */
   @Input({ required: true }) appointment: any;
 
+  /** Feedback form. */
   feedbackForm: any;
+  /** Stars. */
   stars = [1, 2, 3, 4, 5];
+  /** Words. */
   words = ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'];
+  /** Hovered. */
   hovered: number = 0;          // the star the mouse is over (0 = none)
+  /** Saving. */
   saving: boolean = false;
+  /** Error message. */
   errorMessage: string = '';
 
+  /** Angular injects the services this class uses. */
   constructor(private formBuilder: FormBuilder, private telemedApi: TelemedApi) {}
 
+  /** Angular lifecycle hook (ngOnInit). */
   ngOnInit() {
     // FE15: FormBuilder - the same rules as the API
     this.feedbackForm = this.formBuilder.group({
@@ -29,16 +42,20 @@ export class FeedbackForm {
     });
   }
 
-  // the stars shown filled: the hovered one while hovering, otherwise the chosen one
+  /**
+   * the stars shown filled: the hovered one while hovering, otherwise the chosen one
+   */
   shownRating() {
     return this.hovered || this.feedbackForm.value.rating;
   }
 
+  /** Is invalid. */
   isInvalid(control: string) {
     return this.feedbackForm.controls[control].invalid &&
            this.feedbackForm.controls[control].touched;
   }
 
+  /** Send. */
   send() {
     if (this.feedbackForm.invalid) {
       this.feedbackForm.markAllAsTouched();

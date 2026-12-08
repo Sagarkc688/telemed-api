@@ -2,6 +2,9 @@ import { Component } from '@angular/core';
 import { TelemedApi } from '../../services/telemed-api';
 import { Auth } from '../../services/auth';
 
+/**
+ * Doctor's working days and whether they take new patients (PUT /doctors/availability).
+ */
 @Component({
   selector: 'app-my-availability',
   imports: [],
@@ -9,19 +12,29 @@ import { Auth } from '../../services/auth';
   styleUrl: './my-availability.css'
 })
 export class MyAvailability {
+  /** Week days. */
   weekDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
+  /** Doctor. */
   doctor: any = null;
+  /** Selected days. */
   selectedDays: string[] = [];
+  /** Accepting. */
   accepting: string = 'true';
 
+  /** Loading. */
   loading: boolean = true;
+  /** Saving. */
   saving: boolean = false;
+  /** Message. */
   message: string = '';
+  /** Error message. */
   errorMessage: string = '';
 
+  /** Angular injects the services this class uses. */
   constructor(private telemedApi: TelemedApi, protected auth: Auth) {}
 
+  /** Angular lifecycle hook (ngOnInit). */
   ngOnInit() {
     // find MY doctor record - the token tells us my doctor_id (e.g. D101)
     this.telemedApi.getDoctors().subscribe({
@@ -42,6 +55,7 @@ export class MyAvailability {
     });
   }
 
+  /** Toggle day. */
   toggleDay(day: string) {
     this.message = '';
     this.selectedDays = this.selectedDays.includes(day)
@@ -49,6 +63,7 @@ export class MyAvailability {
       : [...this.selectedDays, day];
   }
 
+  /** Save. */
   save() {
     this.message = '';
     this.errorMessage = '';

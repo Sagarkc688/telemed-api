@@ -1,0 +1,1140 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>telemed-fe documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">telemed-fe documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  NotesForm</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/components/notes-form/notes-form.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Doctor&#39;s notes form: diagnosis, notes and follow-up date; saving completes the appointment.</p>
+
+    </p>
+
+
+
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-notes-form</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./notes-form.css</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./notes-form.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./notes-form.css</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="../components/Appointments.html" target="_self" >Appointments</a></code>
+                                </li>
+                        </ul>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#errorMessage" >errorMessage</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#message" >message</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#notesForm" >notesForm</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#open" >open</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#saving" >saving</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#tomorrow" >tomorrow</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#isInvalid" >isInvalid</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#save" >save</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Inputs</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">I</span><a href="#appointment" >appointment</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(formBuilder: <a href="https://angular.dev/api/forms/FormBuilder" target="_blank">FormBuilder</a>, telemedApi: <a href="../injectables/TelemedApi.html" target="_self">TelemedApi</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/components/notes-form/notes-form.ts:32</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Angular injects the services this class uses.</p>
+</div>
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>formBuilder</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/forms/FormBuilder" target="_blank" >FormBuilder</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>telemedApi</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/TelemedApi.html" target="_self" >TelemedApi</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+    <section data-compodoc="block-inputs">
+    <h3 id="inputs">Inputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="appointment"></a>
+                        <b>appointment</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Required : </i>&nbsp;<b>true</b>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/components/notes-form/notes-form.ts:19</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>IN: the whole appointment (we update it on screen after saving)</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isInvalid"></a>
+                    <span class="name">
+                        <span ><b>isInvalid</b></span>
+                        <a href="#isInvalid"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>isInvalid(control: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="50"
+                                    class="link-to-prism">src/app/components/notes-form/notes-form.ts:50</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Is invalid.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>control</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="38"
+                                    class="link-to-prism">src/app/components/notes-form/notes-form.ts:38</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Angular lifecycle hook (ngOnInit).</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="save"></a>
+                    <span class="name">
+                        <span ><b>save</b></span>
+                        <a href="#save"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>save()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="56"
+                                    class="link-to-prism">src/app/components/notes-form/notes-form.ts:56</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Save.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="errorMessage"></a>
+                    <span class="name">
+                        <span ><b>errorMessage</b></span>
+                        <a href="#errorMessage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/components/notes-form/notes-form.ts:30</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Error message.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="message"></a>
+                    <span class="name">
+                        <span ><b>message</b></span>
+                        <a href="#message"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/components/notes-form/notes-form.ts:28</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Message.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="notesForm"></a>
+                    <span class="name">
+                        <span ><b>notesForm</b></span>
+                        <a href="#notesForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="24" class="link-to-prism">src/app/components/notes-form/notes-form.ts:24</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Notes form.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="open"></a>
+                    <span class="name">
+                        <span ><b>open</b></span>
+                        <a href="#open"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/components/notes-form/notes-form.ts:22</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Open.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="saving"></a>
+                    <span class="name">
+                        <span ><b>saving</b></span>
+                        <a href="#saving"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="26" class="link-to-prism">src/app/components/notes-form/notes-form.ts:26</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Saving.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="tomorrow"></a>
+                    <span class="name">
+                        <span ><b>tomorrow</b></span>
+                        <a href="#tomorrow"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>toIsoDate(new Date(Date.now() + 24 * 60 * 60 * 1000))</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/components/notes-form/notes-form.ts:32</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Tomorrow.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, Input } from &#x27;@angular/core&#x27;;
+import { FormBuilder, ReactiveFormsModule, Validators } from &#x27;@angular/forms&#x27;;
+import { TelemedApi } from &#x27;../../services/telemed-api&#x27;;
+import { futureDate, toIsoDate } from &#x27;../../shared/booking-options&#x27;;
+
+/**
+ * Doctor&#x27;s notes form: diagnosis, notes and follow-up date; saving completes the appointment.
+ */
+@Component({
+  selector: &#x27;app-notes-form&#x27;,
+  imports: [ReactiveFormsModule],
+  templateUrl: &#x27;./notes-form.html&#x27;,
+  styleUrl: &#x27;./notes-form.css&#x27;
+})
+export class NotesForm {
+  /**
+   * IN: the whole appointment (we update it on screen after saving)
+   */
+  @Input({ required: true }) appointment: any;
+
+  /** Open. */
+  open: boolean &#x3D; false;
+  /** Notes form. */
+  notesForm: any;
+  /** Saving. */
+  saving: boolean &#x3D; false;
+  /** Message. */
+  message: string &#x3D; &#x27;&#x27;;
+  /** Error message. */
+  errorMessage: string &#x3D; &#x27;&#x27;;
+  /** Tomorrow. */
+  tomorrow &#x3D; toIsoDate(new Date(Date.now() + 24 * 60 * 60 * 1000));
+
+  /** Angular injects the services this class uses. */
+  constructor(private formBuilder: FormBuilder, private telemedApi: TelemedApi) {}
+
+  /** Angular lifecycle hook (ngOnInit). */
+  ngOnInit() {
+    // start with the notes already saved (if the doctor is updating them)
+    const current &#x3D; this.appointment.consultation_notes;
+    this.notesForm &#x3D; this.formBuilder.group({
+      diagnosis: [current?.diagnosis || &#x27;&#x27;, [Validators.required, Validators.maxLength(200)]],
+      notes: [current?.notes || &#x27;&#x27;, Validators.maxLength(1000)],
+      follow_up_date: [current?.follow_up?.date || &#x27;&#x27;, futureDate],   // our custom validator
+      urgency_level: [this.appointment.urgency_level || &#x27;low&#x27;]
+    });
+  }
+
+  /** Is invalid. */
+  isInvalid(control: string) {
+    return this.notesForm.controls[control].invalid &amp;&amp;
+           this.notesForm.controls[control].touched;
+  }
+
+  /** Save. */
+  save() {
+    if (this.notesForm.invalid) {
+      this.notesForm.markAllAsTouched();
+      return;
+    }
+    this.saving &#x3D; true;
+    this.errorMessage &#x3D; &#x27;&#x27;;
+    const values &#x3D; this.notesForm.value;
+
+    this.telemedApi.addNotes(this.appointment._id, values).subscribe({
+      next: () &#x3D;&gt; {
+        // update the card straight away - same object as the parent page
+        this.appointment.consultation_notes &#x3D; {
+          diagnosis: values.diagnosis,
+          notes: values.notes,
+          follow_up: { required: !!values.follow_up_date, date: values.follow_up_date || null }
+        };
+        this.appointment.appointment.status &#x3D; &#x27;completed&#x27;;
+        this.appointment.urgency_level &#x3D; values.urgency_level;
+
+        this.saving &#x3D; false;
+        this.open &#x3D; false;
+        this.message &#x3D; &#x27;Notes saved. The appointment is now marked as completed.&#x27;;
+      },
+      error: (error) &#x3D;&gt; {
+        this.saving &#x3D; false;
+        this.errorMessage &#x3D; error.error?.error || error.error?.message ||
+                            &quot;Sorry, we couldn&#x27;t save the notes.&quot;;
+      }
+    });
+  }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;tool-box&quot;&gt;
+  @if (!open) {
+    &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;btn btn-outline-tm btn-sm&quot; (click)&#x3D;&quot;open &#x3D; true; message &#x3D; &#x27;&#x27;&quot;&gt;
+      &lt;i class&#x3D;&quot;bi bi-journal-medical&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt;
+      {{ appointment.consultation_notes ? &#x27;Update notes&#x27; : &#x27;Write notes &amp; complete&#x27; }}
+    &lt;/button&gt;
+  } @else {
+    &lt;form [formGroup]&#x3D;&quot;notesForm&quot; (ngSubmit)&#x3D;&quot;save()&quot; novalidate&gt;
+      &lt;h3 class&#x3D;&quot;tool-title&quot;&gt;Doctor&#x27;s notes&lt;/h3&gt;
+
+      &lt;div class&#x3D;&quot;mb-3&quot;&gt;
+        &lt;label [for]&#x3D;&quot;&#x27;diag-&#x27; + appointment._id&quot; class&#x3D;&quot;form-label&quot;&gt;Diagnosis&lt;/label&gt;
+        &lt;input [id]&#x3D;&quot;&#x27;diag-&#x27; + appointment._id&quot; type&#x3D;&quot;text&quot; class&#x3D;&quot;form-control&quot; formControlName&#x3D;&quot;diagnosis&quot;
+               [class.is-invalid]&#x3D;&quot;isInvalid(&#x27;diagnosis&#x27;)&quot; [attr.aria-invalid]&#x3D;&quot;isInvalid(&#x27;diagnosis&#x27;)&quot;&gt;
+        @if (isInvalid(&#x27;diagnosis&#x27;)) {
+          &lt;div class&#x3D;&quot;invalid-feedback&quot;&gt;Please enter a diagnosis (200 characters max).&lt;/div&gt;
+        }
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;mb-3&quot;&gt;
+        &lt;label [for]&#x3D;&quot;&#x27;notes-&#x27; + appointment._id&quot; class&#x3D;&quot;form-label&quot;&gt;Notes for the patient (optional)&lt;/label&gt;
+        &lt;textarea [id]&#x3D;&quot;&#x27;notes-&#x27; + appointment._id&quot; rows&#x3D;&quot;3&quot; class&#x3D;&quot;form-control&quot; formControlName&#x3D;&quot;notes&quot;&gt;&lt;/textarea&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;row g-3&quot;&gt;
+        &lt;div class&#x3D;&quot;col-sm-6&quot;&gt;
+          &lt;label [for]&#x3D;&quot;&#x27;fu-&#x27; + appointment._id&quot; class&#x3D;&quot;form-label&quot;&gt;Follow-up date (optional)&lt;/label&gt;
+          &lt;input [id]&#x3D;&quot;&#x27;fu-&#x27; + appointment._id&quot; type&#x3D;&quot;date&quot; class&#x3D;&quot;form-control&quot; [min]&#x3D;&quot;tomorrow&quot;
+                 formControlName&#x3D;&quot;follow_up_date&quot;
+                 [class.is-invalid]&#x3D;&quot;isInvalid(&#x27;follow_up_date&#x27;)&quot; [attr.aria-invalid]&#x3D;&quot;isInvalid(&#x27;follow_up_date&#x27;)&quot;&gt;
+          @if (isInvalid(&#x27;follow_up_date&#x27;)) {
+            &lt;div class&#x3D;&quot;invalid-feedback&quot;&gt;The follow-up must be after today.&lt;/div&gt;
+          }
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;col-sm-6&quot;&gt;
+          &lt;label [for]&#x3D;&quot;&#x27;urg-&#x27; + appointment._id&quot; class&#x3D;&quot;form-label&quot;&gt;Urgency&lt;/label&gt;
+          &lt;select [id]&#x3D;&quot;&#x27;urg-&#x27; + appointment._id&quot; class&#x3D;&quot;form-select&quot; formControlName&#x3D;&quot;urgency_level&quot;&gt;
+            &lt;option value&#x3D;&quot;low&quot;&gt;Low&lt;/option&gt;
+            &lt;option value&#x3D;&quot;medium&quot;&gt;Medium&lt;/option&gt;
+            &lt;option value&#x3D;&quot;high&quot;&gt;High&lt;/option&gt;
+          &lt;/select&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      @if (errorMessage) {
+        &lt;div class&#x3D;&quot;alert alert-danger mt-3 mb-0&quot; role&#x3D;&quot;alert&quot;&gt;{{ errorMessage }}&lt;/div&gt;
+      }
+
+      &lt;div class&#x3D;&quot;d-flex gap-2 mt-3&quot;&gt;
+        &lt;button type&#x3D;&quot;submit&quot; class&#x3D;&quot;btn btn-tm btn-sm&quot; [disabled]&#x3D;&quot;saving&quot;&gt;Save notes&lt;/button&gt;
+        &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;btn btn-outline-secondary btn-sm&quot; (click)&#x3D;&quot;open &#x3D; false&quot;&gt;Cancel&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  }
+
+  @if (message) {
+    &lt;div class&#x3D;&quot;alert alert-success mt-3 mb-0&quot; role&#x3D;&quot;status&quot;&gt;{{ message }}&lt;/div&gt;
+  }
+&lt;/div&gt;</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./notes-form.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.tool-box {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--tm-mint);
+  border: 1px solid #d5efe9;
+}
+.tool-title {
+  margin-bottom: 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--tm-dark);
+}
+.form-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="tool-box">  @if (!open) {    <button type="button" class="btn btn-outline-tm btn-sm" (click)="open = true; message = \'\'">      <i class="bi bi-journal-medical" aria-hidden="true"></i>      {{ appointment.consultation_notes ? \'Update notes\' : \'Write notes & complete\' }}    </button>  } @else {    <form [formGroup]="notesForm" (ngSubmit)="save()" novalidate>      <h3 class="tool-title">Doctor\'s notes</h3>      <div class="mb-3">        <label [for]="\'diag-\' + appointment._id" class="form-label">Diagnosis</label>        <input [id]="\'diag-\' + appointment._id" type="text" class="form-control" formControlName="diagnosis"               [class.is-invalid]="isInvalid(\'diagnosis\')" [attr.aria-invalid]="isInvalid(\'diagnosis\')">        @if (isInvalid(\'diagnosis\')) {          <div class="invalid-feedback">Please enter a diagnosis (200 characters max).</div>        }      </div>      <div class="mb-3">        <label [for]="\'notes-\' + appointment._id" class="form-label">Notes for the patient (optional)</label>        <textarea [id]="\'notes-\' + appointment._id" rows="3" class="form-control" formControlName="notes"></textarea>      </div>      <div class="row g-3">        <div class="col-sm-6">          <label [for]="\'fu-\' + appointment._id" class="form-label">Follow-up date (optional)</label>          <input [id]="\'fu-\' + appointment._id" type="date" class="form-control" [min]="tomorrow"                 formControlName="follow_up_date"                 [class.is-invalid]="isInvalid(\'follow_up_date\')" [attr.aria-invalid]="isInvalid(\'follow_up_date\')">          @if (isInvalid(\'follow_up_date\')) {            <div class="invalid-feedback">The follow-up must be after today.</div>          }        </div>        <div class="col-sm-6">          <label [for]="\'urg-\' + appointment._id" class="form-label">Urgency</label>          <select [id]="\'urg-\' + appointment._id" class="form-select" formControlName="urgency_level">            <option value="low">Low</option>            <option value="medium">Medium</option>            <option value="high">High</option>          </select>        </div>      </div>      @if (errorMessage) {        <div class="alert alert-danger mt-3 mb-0" role="alert">{{ errorMessage }}</div>      }      <div class="d-flex gap-2 mt-3">        <button type="submit" class="btn btn-tm btn-sm" [disabled]="saving">Save notes</button>        <button type="button" class="btn btn-outline-secondary btn-sm" (click)="open = false">Cancel</button>      </div>    </form>  }  @if (message) {    <div class="alert alert-success mt-3 mb-0" role="status">{{ message }}</div>  }</div></div>'
+    var COMPONENTS = [{'name': 'AccessibilityMenu', 'selector': 'app-accessibility-menu'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'App', 'selector': 'app-root'},{'name': 'AppointmentActions', 'selector': 'app-appointment-actions'},{'name': 'Appointments', 'selector': 'app-appointments'},{'name': 'BookAppointment', 'selector': 'app-book-appointment'},{'name': 'Doctor', 'selector': 'app-doctor'},{'name': 'DoctorDashboard', 'selector': 'app-doctor-dashboard'},{'name': 'Doctors', 'selector': 'app-doctors'},{'name': 'FeedbackForm', 'selector': 'app-feedback-form'},{'name': 'Home', 'selector': 'app-home'},{'name': 'Info', 'selector': 'app-info'},{'name': 'Login', 'selector': 'app-login'},{'name': 'ManageDoctors', 'selector': 'app-manage-doctors'},{'name': 'MyAvailability', 'selector': 'app-my-availability'},{'name': 'Navigation', 'selector': 'app-navigation'},{'name': 'NotesForm', 'selector': 'app-notes-form'},{'name': 'PatientSummary', 'selector': 'app-patient-summary'},{'name': 'Prescriptions', 'selector': 'app-prescriptions'},{'name': 'Register', 'selector': 'app-register'},{'name': 'SymptomForm', 'selector': 'app-symptom-form'},{'name': 'TestWebService', 'selector': 'app-test-web-service'}];
+    var DIRECTIVES = [{'name': 'CountUp', 'selector': '[appCountUp]'},{'name': 'Reveal', 'selector': '[appReveal]'}];
+    var ACTUAL_COMPONENT = {'name': 'NotesForm'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'NotesForm.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

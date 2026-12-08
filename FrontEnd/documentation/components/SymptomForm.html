@@ -1,0 +1,1401 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>telemed-fe documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">telemed-fe documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  SymptomForm</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/components/symptom-form/symptom-form.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Form to add a symptom to a consultation, with the 999 warning for emergency symptoms.</p>
+
+    </p>
+
+
+
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-symptom-form</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./symptom-form.css</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./symptom-form.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./symptom-form.css</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="../components/Appointments.html" target="_self" >Appointments</a></code>
+                                </li>
+                        </ul>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#errorMessage" >errorMessage</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#noDuplicate" >noDuplicate</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#saving" >saving</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#successMessage" >successMessage</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#suggestions" >suggestions</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#symptomForm" >symptomForm</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#warning" >warning</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#isInvalid" >isInvalid</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#onSubmit" >onSubmit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#severityWord" >severityWord</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Inputs</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">I</span><a href="#consultationId" >consultationId</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">I</span><a href="#existingSymptoms" >existingSymptoms</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Outputs</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">O</span><a href="#symptomAdded" >symptomAdded</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(formBuilder: <a href="https://angular.dev/api/forms/FormBuilder" target="_blank">FormBuilder</a>, telemedApi: <a href="../injectables/TelemedApi.html" target="_self">TelemedApi</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="57" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:57</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Angular injects the services this class uses.</p>
+</div>
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>formBuilder</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/forms/FormBuilder" target="_blank" >FormBuilder</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>telemedApi</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/TelemedApi.html" target="_self" >TelemedApi</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+    <section data-compodoc="block-inputs">
+    <h3 id="inputs">Inputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="consultationId"></a>
+                        <b>consultationId</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Required : </i>&nbsp;<b>true</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:18</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>IN: which consultation this form belongs to (given by the parent)</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="existingSymptoms"></a>
+                        <b>existingSymptoms</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:28</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>IN: the symptoms this appointment already has (to stop duplicates)</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+    <section data-compodoc="block-outputs">
+    <h3 id="outputs">Outputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="symptomAdded"></a>
+                        <b>symptomAdded</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://angular.dev/api/core/EventEmitter" target="_blank" >EventEmitter</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:23</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>OUT: tells the parent &quot;a symptom was added&quot; (with the API&#39;s answer)</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isInvalid"></a>
+                    <span class="name">
+                        <span ><b>isInvalid</b></span>
+                        <a href="#isInvalid"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>isInvalid(control: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="75"
+                                    class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:75</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>FE15: true when a field is wrong AND the user has touched it</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>control</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="63"
+                                    class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:63</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Angular lifecycle hook (ngOnInit).</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onSubmit"></a>
+                    <span class="name">
+                        <span ><b>onSubmit</b></span>
+                        <a href="#onSubmit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onSubmit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="91"
+                                    class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:91</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>On submit.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="severityWord"></a>
+                    <span class="name">
+                        <span ><b>severityWord</b></span>
+                        <a href="#severityWord"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>severityWord()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="83"
+                                    class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:83</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>1-3 Mild, 4-7 Moderate, 8-10 Severe</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>&quot;Severe&quot; | &quot;Moderate&quot; | &quot;Mild&quot;</code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="errorMessage"></a>
+                    <span class="name">
+                        <span ><b>errorMessage</b></span>
+                        <a href="#errorMessage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:49</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Error message.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="noDuplicate"></a>
+                    <span class="name">
+                        <span ><b>noDuplicate</b></span>
+                        <a href="#noDuplicate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>() &#x3D;&gt; {...}</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:34</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>OUR OWN VALIDATOR - an error if this symptom is already on the appointment
+(an arrow function so &quot;this&quot; still means this component)</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="saving"></a>
+                    <span class="name">
+                        <span ><b>saving</b></span>
+                        <a href="#saving"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="45" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:45</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Saving.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="successMessage"></a>
+                    <span class="name">
+                        <span ><b>successMessage</b></span>
+                        <a href="#successMessage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:47</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Success message.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="suggestions"></a>
+                    <span class="name">
+                        <span ><b>suggestions</b></span>
+                        <a href="#suggestions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[&#x27;Headache&#x27;, &#x27;Fever&#x27;, &#x27;Cough&#x27;, &#x27;Sore throat&#x27;, &#x27;Rash&#x27;, &#x27;Back pain&#x27;,
+                 &#x27;Low mood&#x27;, &#x27;Anxiety&#x27;, &#x27;Chest pain&#x27;, &#x27;Difficulty breathing&#x27;]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="56" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:56</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>suggestions shown while typing (the user can still type anything)</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="symptomForm"></a>
+                    <span class="name">
+                        <span ><b>symptomForm</b></span>
+                        <a href="#symptomForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:43</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Symptom form.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="warning"></a>
+                    <span class="name">
+                        <span ><b>warning</b></span>
+                        <a href="#warning"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="51" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:51</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Warning.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, EventEmitter, Input, Output } from &#x27;@angular/core&#x27;;
+import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from &#x27;@angular/forms&#x27;;
+import { TelemedApi } from &#x27;../../services/telemed-api&#x27;;
+
+/**
+ * Form to add a symptom to a consultation, with the 999 warning for emergency symptoms.
+ */
+@Component({
+  selector: &#x27;app-symptom-form&#x27;,
+  imports: [ReactiveFormsModule],
+  templateUrl: &#x27;./symptom-form.html&#x27;,
+  styleUrl: &#x27;./symptom-form.css&#x27;
+})
+export class SymptomForm {
+  /**
+   * IN: which consultation this form belongs to (given by the parent)
+   */
+  @Input({ required: true }) consultationId: string &#x3D; &#x27;&#x27;;
+
+  /**
+   * OUT: tells the parent &quot;a symptom was added&quot; (with the API&#x27;s answer)
+   */
+  @Output() symptomAdded &#x3D; new EventEmitter&lt;any&gt;();
+
+  /**
+   * IN: the symptoms this appointment already has (to stop duplicates)
+   */
+  @Input() existingSymptoms: any[] &#x3D; [];
+
+  /**
+   * OUR OWN VALIDATOR - an error if this symptom is already on the appointment
+   * (an arrow function so &quot;this&quot; still means this component)
+   */
+  noDuplicate &#x3D; (control: AbstractControl): ValidationErrors | null &#x3D;&gt; {
+    const name &#x3D; (control.value || &#x27;&#x27;).trim().toLowerCase();
+    const alreadyThere &#x3D; this.existingSymptoms.some(
+      (symptom: any) &#x3D;&gt; symptom.name.toLowerCase() &#x3D;&#x3D; name
+    );
+    return alreadyThere ? { duplicate: true } : null;
+  };
+
+  /** Symptom form. */
+  symptomForm: any;
+  /** Saving. */
+  saving: boolean &#x3D; false;
+  /** Success message. */
+  successMessage: string &#x3D; &#x27;&#x27;;
+  /** Error message. */
+  errorMessage: string &#x3D; &#x27;&#x27;;
+  /** Warning. */
+  warning: string &#x3D; &#x27;&#x27;;
+
+  /**
+   * suggestions shown while typing (the user can still type anything)
+   */
+  suggestions &#x3D; [&#x27;Headache&#x27;, &#x27;Fever&#x27;, &#x27;Cough&#x27;, &#x27;Sore throat&#x27;, &#x27;Rash&#x27;, &#x27;Back pain&#x27;,
+                 &#x27;Low mood&#x27;, &#x27;Anxiety&#x27;, &#x27;Chest pain&#x27;, &#x27;Difficulty breathing&#x27;];
+
+  /** Angular injects the services this class uses. */
+  constructor(private formBuilder: FormBuilder, private telemedApi: TelemedApi) {}
+
+  /** Angular lifecycle hook (ngOnInit). */
+  ngOnInit() {
+    // FE15: FormBuilder - [starting value, validators]
+    this.symptomForm &#x3D; this.formBuilder.group({
+      name: [&#x27;&#x27;, [Validators.required, Validators.maxLength(60), this.noDuplicate]],
+      severity: [5, [Validators.required, Validators.min(1), Validators.max(10)]],
+      duration_days: [1, [Validators.required, Validators.min(1), Validators.max(365)]]
+    });
+  }
+
+  /**
+   * FE15: true when a field is wrong AND the user has touched it
+   */
+  isInvalid(control: string) {
+    return this.symptomForm.controls[control].invalid &amp;&amp;
+           this.symptomForm.controls[control].touched;
+  }
+
+  /**
+   * 1-3 Mild, 4-7 Moderate, 8-10 Severe
+   */
+  severityWord() {
+    const severity &#x3D; this.symptomForm.value.severity;
+    if (severity &gt;&#x3D; 8) return &#x27;Severe&#x27;;
+    if (severity &gt;&#x3D; 4) return &#x27;Moderate&#x27;;
+    return &#x27;Mild&#x27;;
+  }
+
+  /** On submit. */
+  onSubmit() {
+    if (this.symptomForm.invalid) {
+      this.symptomForm.markAllAsTouched();
+      return;
+    }
+
+    this.saving &#x3D; true;
+    this.successMessage &#x3D; &#x27;&#x27;;
+    this.errorMessage &#x3D; &#x27;&#x27;;
+    this.warning &#x3D; &#x27;&#x27;;
+
+    this.telemedApi.addSymptom(this.consultationId, this.symptomForm.value).subscribe({
+      next: (response) &#x3D;&gt; {
+        this.saving &#x3D; false;
+        this.successMessage &#x3D; &#x27;Symptom added. Urgency is now &#x27; + response.urgency_level + &#x27;.&#x27;;
+        if (response.warning) {
+          this.warning &#x3D; response.warning;     // the API&#x27;s 999 message
+        }
+        this.symptomAdded.emit(response);      // tell the parent page
+        // FE15: reset the form (back to the starting values)
+        this.symptomForm.reset({ name: &#x27;&#x27;, severity: 5, duration_days: 1 });
+      },
+      error: (error) &#x3D;&gt; {
+        this.saving &#x3D; false;
+        // show the API&#x27;s own message if it sent one
+        this.errorMessage &#x3D; error.error?.error || &quot;Sorry, we couldn&#x27;t add that symptom. Please try again.&quot;;
+      }
+    });
+  }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;form [formGroup]&#x3D;&quot;symptomForm&quot; (ngSubmit)&#x3D;&quot;onSubmit()&quot; novalidate class&#x3D;&quot;symptom-form&quot;&gt;
+  &lt;h3 class&#x3D;&quot;form-title&quot;&gt;&lt;i class&#x3D;&quot;bi bi-plus-circle&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt; Add a symptom&lt;/h3&gt;
+
+  &lt;div class&#x3D;&quot;row g-3&quot;&gt;
+    &lt;!-- NAME --&gt;
+    &lt;div class&#x3D;&quot;col-md-5&quot;&gt;
+      &lt;label [for]&#x3D;&quot;&#x27;name-&#x27; + consultationId&quot; class&#x3D;&quot;form-label&quot;&gt;What symptom?&lt;/label&gt;
+      &lt;input [id]&#x3D;&quot;&#x27;name-&#x27; + consultationId&quot; type&#x3D;&quot;text&quot; class&#x3D;&quot;form-control&quot;
+             formControlName&#x3D;&quot;name&quot; [attr.list]&#x3D;&quot;&#x27;suggest-&#x27; + consultationId&quot;
+             [class.is-invalid]&#x3D;&quot;isInvalid(&#x27;name&#x27;)&quot;
+             [attr.aria-invalid]&#x3D;&quot;isInvalid(&#x27;name&#x27;)&quot;
+             [attr.aria-describedby]&#x3D;&quot;&#x27;name-error-&#x27; + consultationId&quot;&gt;
+      &lt;datalist [id]&#x3D;&quot;&#x27;suggest-&#x27; + consultationId&quot;&gt;
+        @for (s of suggestions; track s) {
+          &lt;option [value]&#x3D;&quot;s&quot;&gt;&lt;/option&gt;
+        }
+      &lt;/datalist&gt;
+      @if (isInvalid(&#x27;name&#x27;)) {
+        &lt;div [id]&#x3D;&quot;&#x27;name-error-&#x27; + consultationId&quot; class&#x3D;&quot;invalid-feedback&quot;&gt;
+          @if (symptomForm.controls.name.errors?.[&#x27;duplicate&#x27;]) {
+            That symptom is already listed for this appointment.
+          } @else {
+            Please type a symptom (60 characters max).
+          }
+        &lt;/div&gt;
+      }
+    &lt;/div&gt;
+
+    &lt;!-- SEVERITY --&gt;
+    &lt;div class&#x3D;&quot;col-md-4&quot;&gt;
+      &lt;label [for]&#x3D;&quot;&#x27;severity-&#x27; + consultationId&quot; class&#x3D;&quot;form-label&quot;&gt;
+        How bad? &lt;span class&#x3D;&quot;severity-value&quot;&gt;{{ symptomForm.value.severity }}/10 · {{ severityWord() }}&lt;/span&gt;
+      &lt;/label&gt;
+      &lt;input [id]&#x3D;&quot;&#x27;severity-&#x27; + consultationId&quot; type&#x3D;&quot;range&quot; class&#x3D;&quot;form-range&quot;
+             min&#x3D;&quot;1&quot; max&#x3D;&quot;10&quot; step&#x3D;&quot;1&quot; formControlName&#x3D;&quot;severity&quot;
+             [attr.aria-valuetext]&#x3D;&quot;symptomForm.value.severity + &#x27; out of 10, &#x27; + severityWord()&quot;&gt;
+      &lt;div class&#x3D;&quot;d-flex justify-content-between small text-muted&quot; aria-hidden&#x3D;&quot;true&quot;&gt;
+        &lt;span&gt;1 Mild&lt;/span&gt;&lt;span&gt;10 Severe&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- DURATION --&gt;
+    &lt;div class&#x3D;&quot;col-md-3&quot;&gt;
+      &lt;label [for]&#x3D;&quot;&#x27;days-&#x27; + consultationId&quot; class&#x3D;&quot;form-label&quot;&gt;How long? (days)&lt;/label&gt;
+      &lt;input [id]&#x3D;&quot;&#x27;days-&#x27; + consultationId&quot; type&#x3D;&quot;number&quot; class&#x3D;&quot;form-control&quot;
+             min&#x3D;&quot;1&quot; max&#x3D;&quot;365&quot; formControlName&#x3D;&quot;duration_days&quot;
+             [class.is-invalid]&#x3D;&quot;isInvalid(&#x27;duration_days&#x27;)&quot;
+             [attr.aria-invalid]&#x3D;&quot;isInvalid(&#x27;duration_days&#x27;)&quot;
+             [attr.aria-describedby]&#x3D;&quot;&#x27;days-error-&#x27; + consultationId&quot;&gt;
+      @if (isInvalid(&#x27;duration_days&#x27;)) {
+        &lt;div [id]&#x3D;&quot;&#x27;days-error-&#x27; + consultationId&quot; class&#x3D;&quot;invalid-feedback&quot;&gt;
+          Enter 1 to 365 days.
+        &lt;/div&gt;
+      }
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;button type&#x3D;&quot;submit&quot; class&#x3D;&quot;btn btn-tm mt-3&quot; [disabled]&#x3D;&quot;saving&quot;&gt;
+    @if (saving) {
+      &lt;span class&#x3D;&quot;spinner-border spinner-border-sm me-2&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/span&gt; Adding…
+    } @else {
+      &lt;i class&#x3D;&quot;bi bi-plus-lg&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt; Add symptom
+    }
+  &lt;/button&gt;
+
+  &lt;!-- RESULTS --&gt;
+  @if (warning) {
+    &lt;div class&#x3D;&quot;emergency&quot; role&#x3D;&quot;alert&quot;&gt;
+      &lt;i class&#x3D;&quot;bi bi-exclamation-octagon-fill&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt;
+      &lt;div&gt;
+        &lt;strong&gt;{{ warning }}&lt;/strong&gt;
+        &lt;a href&#x3D;&quot;tel:999&quot; class&#x3D;&quot;btn btn-light btn-sm mt-2 d-inline-block&quot;&gt;
+          &lt;i class&#x3D;&quot;bi bi-telephone-fill&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt; Call 999
+        &lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  }
+  @if (successMessage &amp;&amp; !warning) {
+    &lt;div class&#x3D;&quot;alert alert-success mt-3 mb-0&quot; role&#x3D;&quot;status&quot;&gt;{{ successMessage }}&lt;/div&gt;
+  }
+  @if (errorMessage) {
+    &lt;div class&#x3D;&quot;alert alert-danger mt-3 mb-0&quot; role&#x3D;&quot;alert&quot;&gt;{{ errorMessage }}&lt;/div&gt;
+  }
+&lt;/form&gt;</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./symptom-form.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.symptom-form {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--tm-mint);
+  border: 1px solid #d5efe9;
+}
+
+.form-title {
+  margin: 0 0 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--tm-dark);
+}
+
+.form-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.severity-value {
+  margin-left: 6px;
+  font-weight: 700;
+  color: var(--tm-primary);
+}
+
+/* the slider in teal */
+.form-range {
+  accent-color: var(--tm-primary);
+}
+
+/* 999 warning - impossible to miss, white on dark red (7.7:1) */
+.emergency {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #b91c1c;
+  color: white;
+  font-size: 1.05rem;
+  box-shadow: 0 8px 20px rgba(185, 28, 28, 0.35);
+}
+.emergency .bi-exclamation-octagon-fill {
+  font-size: 2rem;
+  line-height: 1;
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><form [formGroup]="symptomForm" (ngSubmit)="onSubmit()" novalidate class="symptom-form">  <h3 class="form-title"><i class="bi bi-plus-circle" aria-hidden="true"></i> Add a symptom</h3>  <div class="row g-3">    <!-- NAME -->    <div class="col-md-5">      <label [for]="\'name-\' + consultationId" class="form-label">What symptom?</label>      <input [id]="\'name-\' + consultationId" type="text" class="form-control"             formControlName="name" [attr.list]="\'suggest-\' + consultationId"             [class.is-invalid]="isInvalid(\'name\')"             [attr.aria-invalid]="isInvalid(\'name\')"             [attr.aria-describedby]="\'name-error-\' + consultationId">      <datalist [id]="\'suggest-\' + consultationId">        @for (s of suggestions; track s) {          <option [value]="s"></option>        }      </datalist>      @if (isInvalid(\'name\')) {        <div [id]="\'name-error-\' + consultationId" class="invalid-feedback">          @if (symptomForm.controls.name.errors?.[\'duplicate\']) {            That symptom is already listed for this appointment.          } @else {            Please type a symptom (60 characters max).          }        </div>      }    </div>    <!-- SEVERITY -->    <div class="col-md-4">      <label [for]="\'severity-\' + consultationId" class="form-label">        How bad? <span class="severity-value">{{ symptomForm.value.severity }}/10 · {{ severityWord() }}</span>      </label>      <input [id]="\'severity-\' + consultationId" type="range" class="form-range"             min="1" max="10" step="1" formControlName="severity"             [attr.aria-valuetext]="symptomForm.value.severity + \' out of 10, \' + severityWord()">      <div class="d-flex justify-content-between small text-muted" aria-hidden="true">        <span>1 Mild</span><span>10 Severe</span>      </div>    </div>    <!-- DURATION -->    <div class="col-md-3">      <label [for]="\'days-\' + consultationId" class="form-label">How long? (days)</label>      <input [id]="\'days-\' + consultationId" type="number" class="form-control"             min="1" max="365" formControlName="duration_days"             [class.is-invalid]="isInvalid(\'duration_days\')"             [attr.aria-invalid]="isInvalid(\'duration_days\')"             [attr.aria-describedby]="\'days-error-\' + consultationId">      @if (isInvalid(\'duration_days\')) {        <div [id]="\'days-error-\' + consultationId" class="invalid-feedback">          Enter 1 to 365 days.        </div>      }    </div>  </div>  <button type="submit" class="btn btn-tm mt-3" [disabled]="saving">    @if (saving) {      <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span> Adding…    } @else {      <i class="bi bi-plus-lg" aria-hidden="true"></i> Add symptom    }  </button>  <!-- RESULTS -->  @if (warning) {    <div class="emergency" role="alert">      <i class="bi bi-exclamation-octagon-fill" aria-hidden="true"></i>      <div>        <strong>{{ warning }}</strong>        <a href="tel:999" class="btn btn-light btn-sm mt-2 d-inline-block">          <i class="bi bi-telephone-fill" aria-hidden="true"></i> Call 999        </a>      </div>    </div>  }  @if (successMessage && !warning) {    <div class="alert alert-success mt-3 mb-0" role="status">{{ successMessage }}</div>  }  @if (errorMessage) {    <div class="alert alert-danger mt-3 mb-0" role="alert">{{ errorMessage }}</div>  }</form></div>'
+    var COMPONENTS = [{'name': 'AccessibilityMenu', 'selector': 'app-accessibility-menu'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'App', 'selector': 'app-root'},{'name': 'AppointmentActions', 'selector': 'app-appointment-actions'},{'name': 'Appointments', 'selector': 'app-appointments'},{'name': 'BookAppointment', 'selector': 'app-book-appointment'},{'name': 'Doctor', 'selector': 'app-doctor'},{'name': 'DoctorDashboard', 'selector': 'app-doctor-dashboard'},{'name': 'Doctors', 'selector': 'app-doctors'},{'name': 'FeedbackForm', 'selector': 'app-feedback-form'},{'name': 'Home', 'selector': 'app-home'},{'name': 'Info', 'selector': 'app-info'},{'name': 'Login', 'selector': 'app-login'},{'name': 'ManageDoctors', 'selector': 'app-manage-doctors'},{'name': 'MyAvailability', 'selector': 'app-my-availability'},{'name': 'Navigation', 'selector': 'app-navigation'},{'name': 'NotesForm', 'selector': 'app-notes-form'},{'name': 'PatientSummary', 'selector': 'app-patient-summary'},{'name': 'Prescriptions', 'selector': 'app-prescriptions'},{'name': 'Register', 'selector': 'app-register'},{'name': 'SymptomForm', 'selector': 'app-symptom-form'},{'name': 'TestWebService', 'selector': 'app-test-web-service'}];
+    var DIRECTIVES = [{'name': 'CountUp', 'selector': '[appCountUp]'},{'name': 'Reveal', 'selector': '[appReveal]'}];
+    var ACTUAL_COMPONENT = {'name': 'SymptomForm'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'SymptomForm.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

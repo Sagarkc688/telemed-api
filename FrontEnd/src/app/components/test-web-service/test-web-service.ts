@@ -4,16 +4,25 @@ import { TelemedApi } from '../../services/telemed-api';
 import { Auth } from '../../services/auth';
 import { toIsoDate } from '../../shared/booking-options';
 
-// one line in the test report
+/**
+ * one line in the test report
+ */
+/** One row in the test report. */
 interface TestResult {
+  /** Which part is being tested (Public, Patient, Doctor, Admin). */
   group: string;
+  /** What the test checks. */
   name: string;
+  /** The API call used, e.g. GET /doctors. */
   endpoint: string;
+  /** true = PASS, false = FAIL. */
   pass: boolean;
+  /** Extra information shown in the report. */
   detail: string;
 }
-
-// FE19: a custom test framework for our Web Service (TelemedApi)
+/**
+ * FE19: a custom test framework for our Web Service (TelemedApi)
+ */
 @Component({
   selector: 'app-test-web-service',
   imports: [],
@@ -21,19 +30,27 @@ interface TestResult {
   styleUrl: './test-web-service.css'
 })
 export class TestWebService {
+  /** Results. */
   results: TestResult[] = [];
+  /** Running. */
   running: boolean = false;
+  /** Finished. */
   finished: boolean = false;
 
+  /** Test id. */
   private testId: string = '';          // the test appointment we create (deleted at the end)
 
+  /** Angular injects the services this class uses. */
   constructor(private telemedApi: TelemedApi, private auth: Auth) {}
 
+  /** Passed count. */
   passedCount() {
     return this.results.filter(r => r.pass).length;
   }
 
-  // ===== RUN EVERYTHING, IN ORDER =====
+  /**
+   * ===== RUN EVERYTHING, IN ORDER =====
+   */
   async runAll() {
     this.results = [];
     this.running = true;
@@ -58,7 +75,9 @@ export class TestWebService {
     }
   }
 
-  // ===== 1. PUBLIC (no login) =====
+  /**
+   * ===== 1. PUBLIC (no login) =====
+   */
   private async publicTests() {
     const g = 'Doctors (public)';
 
@@ -99,7 +118,9 @@ export class TestWebService {
       this.auth.login('sarah', 'wrong-password'), 401);
   }
 
-  // ===== 2. PATIENT =====
+  /**
+   * ===== 2. PATIENT =====
+   */
   private async patientTests() {
     const g = 'Patient (sarah)';
     await this.login(g, 'sarah', 'patient123', 'patient');
@@ -152,7 +173,9 @@ export class TestWebService {
       this.telemedApi.getMonthly(), 403);
   }
 
-  // ===== 3. DOCTOR =====
+  /**
+   * ===== 3. DOCTOR =====
+   */
   private async doctorTests() {
     if (!this.testId) return;
     const g = 'Doctor (drwilson)';
@@ -208,7 +231,9 @@ export class TestWebService {
       this.telemedApi.deleteConsultation(this.testId), 403);
   }
 
-  // ===== 4. PATIENT FEEDBACK =====
+  /**
+   * ===== 4. PATIENT FEEDBACK =====
+   */
   private async feedbackTests() {
     if (!this.testId) return;
     const g = 'Patient feedback';
@@ -222,7 +247,9 @@ export class TestWebService {
       this.telemedApi.addFeedback(this.testId, { rating: 1 }), 409);
   }
 
-  // ===== 5. ADMIN =====
+  /**
+   * ===== 5. ADMIN =====
+   */
   private async adminTests() {
     const g = 'Admin';
     await this.login(g, 'admin', 'admin123', 'admin');
@@ -266,6 +293,7 @@ export class TestWebService {
 
   // ===== HELPERS =====
 
+  /** Login. */
   private async login(group: string, username: string, password: string, role: string) {
     await this.check(group, 'Log in as ' + username, 'GET /login (Basic Auth)',
       this.auth.login(username, password),
@@ -273,7 +301,9 @@ export class TestWebService {
       () => 'token received, role = ' + role);
   }
 
-  // call the API and decide PASS/FAIL with "test" - returns the response (or null)
+  /**
+   * call the API and decide PASS/FAIL with "test" - returns the response (or null)
+   */
   private async check(group: string, name: string, endpoint: string, call: Observable<any>,
                       test: (response: any) => boolean, detail?: (response: any) => string) {
     try {
@@ -288,7 +318,9 @@ export class TestWebService {
     }
   }
 
-  // call the API and PASS only if it fails with the expected status (e.g. 401, 403, 404, 409)
+  /**
+   * call the API and PASS only if it fails with the expected status (e.g. 401, 403, 404, 409)
+   */
   private async checkError(group: string, name: string, endpoint: string,
                            call: Observable<any>, expectedStatus: number) {
     try {
@@ -299,10 +331,12 @@ export class TestWebService {
     }
   }
 
+  /** Describe. */
   private describe(error: any) {
     return 'HTTP ' + error.status + ' ' + (error.error?.error || error.error?.message || '');
   }
 
+  /** Record. */
   private record(group: string, name: string, endpoint: string, pass: boolean, detail: string) {
     this.results.push({ group, name, endpoint, pass, detail });
   }

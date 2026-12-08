@@ -1,0 +1,1114 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>telemed-fe documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">telemed-fe documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  AccessibilityMenu</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/components/accessibility-menu/accessibility-menu.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>The &quot;Accessibility&quot; button in the navbar and its panel of settings.</p>
+
+    </p>
+
+
+
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-accessibility-menu</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/router/RouterModule" target="_blank" >RouterModule</a></code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./accessibility-menu.css</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./accessibility-menu.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./accessibility-menu.css</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="../components/Navigation.html" target="_self" >Navigation</a></code>
+                                </li>
+                        </ul>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterModule" target="_blank" >RouterModule</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#open" >open</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#sizes" >sizes</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier"></span>
+                                <a href="#onDocumentClick" >onDocumentClick</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier"></span>
+                                <a href="#onEscape" >onEscape</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#toggle" >toggle</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>HostListeners</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">HL</span><a href="#document:click" >document:click</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">HL</span><a href="#document:keydown.escape" >document:keydown.escape</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(a11y: <a href="../injectables/Accessibility.html" target="_self">Accessibility</a>, el: <a href="https://angular.dev/api/core/ElementRef" target="_blank">ElementRef</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="20" class="link-to-prism">src/app/components/accessibility-menu/accessibility-menu.ts:20</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Angular injects the services this class uses.</p>
+</div>
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>a11y</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/Accessibility.html" target="_self" >Accessibility</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>el</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/core/ElementRef" target="_blank" >ElementRef</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+    <section data-compodoc="block-methods">
+    <h3>HostListeners</h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="document:click"></a>
+                    <span class="name">
+                        <span ><b>document:click</b></span>
+                        <a href="#document:click"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                    <i>Arguments : </i><code>'$event' </code>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>document:click(event: <a href="https://angular.dev/api/router/Event" target="_blank">Event</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="34"
+                                    class="link-to-prism">src/app/components/accessibility-menu/accessibility-menu.ts:34</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>click outside the menu -&gt; close it</p>
+</div>
+
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="document:keydown.escape"></a>
+                    <span class="name">
+                        <span ><b>document:keydown.escape</b></span>
+                        <a href="#document:keydown.escape"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>document:keydown.escape()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="44"
+                                    class="link-to-prism">src/app/components/accessibility-menu/accessibility-menu.ts:44</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Escape closes it</p>
+</div>
+
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onDocumentClick"></a>
+                    <span class="name">
+                            <span class="modifier"></span>
+                        <span ><b>onDocumentClick</b></span>
+                        <a href="#onDocumentClick"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>onDocumentClick(event: <a href="https://angular.dev/api/router/Event" target="_blank">Event</a>)</code>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <b>Decorators : </b>
+                    <br />
+                    <code>@HostListener(&#x27;document:click&#x27;, [&#x27;$event&#x27;])<br /></code>
+                </td>
+            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="34"
+                                    class="link-to-prism">src/app/components/accessibility-menu/accessibility-menu.ts:34</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>click outside the menu -&gt; close it</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://angular.dev/api/router/Event" target="_blank" >Event</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onEscape"></a>
+                    <span class="name">
+                            <span class="modifier"></span>
+                        <span ><b>onEscape</b></span>
+                        <a href="#onEscape"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>onEscape()</code>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <b>Decorators : </b>
+                    <br />
+                    <code>@HostListener(&#x27;document:keydown.escape&#x27;)<br /></code>
+                </td>
+            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="44"
+                                    class="link-to-prism">src/app/components/accessibility-menu/accessibility-menu.ts:44</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Escape closes it</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="toggle"></a>
+                    <span class="name">
+                        <span ><b>toggle</b></span>
+                        <a href="#toggle"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>toggle()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="26"
+                                    class="link-to-prism">src/app/components/accessibility-menu/accessibility-menu.ts:26</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Toggle.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="open"></a>
+                    <span class="name">
+                        <span ><b>open</b></span>
+                        <a href="#open"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">src/app/components/accessibility-menu/accessibility-menu.ts:14</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Open.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="sizes"></a>
+                    <span class="name">
+                        <span ><b>sizes</b></span>
+                        <a href="#sizes"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../miscellaneous/typealiases.html#TextSize" target="_self" >{ value: TextSize; label: string; sample: string }[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+    { value: &#x27;normal&#x27;, label: &#x27;Normal text size&#x27;, sample: &#x27;A&#x27; },
+    { value: &#x27;large&#x27;,  label: &#x27;Large text size&#x27;,  sample: &#x27;A+&#x27; },
+    { value: &#x27;larger&#x27;, label: &#x27;Largest text size&#x27;, sample: &#x27;A++&#x27; }
+  ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="16" class="link-to-prism">src/app/components/accessibility-menu/accessibility-menu.ts:16</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Sizes.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, ElementRef, HostListener } from &#x27;@angular/core&#x27;;
+import { RouterModule } from &#x27;@angular/router&#x27;;
+import { Accessibility, TextSize } from &#x27;../../services/accessibility&#x27;;
+
+/** The &quot;Accessibility&quot; button in the navbar and its panel of settings. */
+@Component({
+  selector: &#x27;app-accessibility-menu&#x27;,
+  imports: [RouterModule],
+  templateUrl: &#x27;./accessibility-menu.html&#x27;,
+  styleUrl: &#x27;./accessibility-menu.css&#x27;
+})
+export class AccessibilityMenu {
+  /** Open. */
+  open: boolean &#x3D; false;
+  /** Sizes. */
+  sizes: { value: TextSize, label: string, sample: string }[] &#x3D; [
+    { value: &#x27;normal&#x27;, label: &#x27;Normal text size&#x27;, sample: &#x27;A&#x27; },
+    { value: &#x27;large&#x27;,  label: &#x27;Large text size&#x27;,  sample: &#x27;A+&#x27; },
+    { value: &#x27;larger&#x27;, label: &#x27;Largest text size&#x27;, sample: &#x27;A++&#x27; }
+  ];
+
+  /** Angular injects the services this class uses. */
+  constructor(protected a11y: Accessibility, private el: ElementRef) {}
+
+  /** Toggle. */
+  toggle() {
+    this.open &#x3D; !this.open;
+  }
+
+  /**
+   * click outside the menu -&gt; close it
+   */
+  @HostListener(&#x27;document:click&#x27;, [&#x27;$event&#x27;])
+  onDocumentClick(event: Event) {
+    if (!this.el.nativeElement.contains(event.target)) {
+      this.open &#x3D; false;
+    }
+  }
+
+  /**
+   * Escape closes it
+   */
+  @HostListener(&#x27;document:keydown.escape&#x27;)
+  onEscape() {
+    this.open &#x3D; false;
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;a11y-menu&quot;&gt;
+  &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;a11y-button&quot; (click)&#x3D;&quot;toggle()&quot;
+          [attr.aria-expanded]&#x3D;&quot;open&quot; aria-controls&#x3D;&quot;a11y-panel&quot;&gt;
+    &lt;i class&#x3D;&quot;bi bi-universal-access-circle&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt;
+    &lt;span class&#x3D;&quot;a11y-word&quot;&gt;Accessibility&lt;/span&gt;
+  &lt;/button&gt;
+
+  @if (open) {
+    &lt;div class&#x3D;&quot;a11y-panel&quot; id&#x3D;&quot;a11y-panel&quot; role&#x3D;&quot;group&quot; aria-labelledby&#x3D;&quot;a11y-title&quot;&gt;
+      &lt;h2 id&#x3D;&quot;a11y-title&quot; class&#x3D;&quot;a11y-title&quot;&gt;Accessibility settings&lt;/h2&gt;
+
+      &lt;!-- TEXT SIZE: 3 radio-style buttons --&gt;
+      &lt;p class&#x3D;&quot;a11y-label&quot; id&#x3D;&quot;size-label&quot;&gt;Text size&lt;/p&gt;
+      &lt;div class&#x3D;&quot;size-row&quot; role&#x3D;&quot;radiogroup&quot; aria-labelledby&#x3D;&quot;size-label&quot;&gt;
+        @for (s of sizes; track s.value) {
+          &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;size-btn size-{{ s.value }}&quot; role&#x3D;&quot;radio&quot;
+                  [attr.aria-checked]&#x3D;&quot;a11y.textSize() &#x3D;&#x3D; s.value&quot; [attr.aria-label]&#x3D;&quot;s.label&quot;
+                  [class.active]&#x3D;&quot;a11y.textSize() &#x3D;&#x3D; s.value&quot; (click)&#x3D;&quot;a11y.setTextSize(s.value)&quot;&gt;
+            {{ s.sample }}
+          &lt;/button&gt;
+        }
+      &lt;/div&gt;
+
+      &lt;!-- ON / OFF SWITCHES --&gt;
+      &lt;div class&#x3D;&quot;form-check form-switch a11y-switch&quot;&gt;
+        &lt;input class&#x3D;&quot;form-check-input&quot; type&#x3D;&quot;checkbox&quot; role&#x3D;&quot;switch&quot; id&#x3D;&quot;a11y-contrast&quot;
+               [checked]&#x3D;&quot;a11y.highContrast()&quot; (change)&#x3D;&quot;a11y.toggleContrast()&quot;&gt;
+        &lt;label class&#x3D;&quot;form-check-label&quot; for&#x3D;&quot;a11y-contrast&quot;&gt;
+          &lt;strong&gt;High contrast&lt;/strong&gt;&lt;span&gt;Darker text, stronger borders&lt;/span&gt;
+        &lt;/label&gt;
+      &lt;/div&gt;
+      &lt;div class&#x3D;&quot;form-check form-switch a11y-switch&quot;&gt;
+        &lt;input class&#x3D;&quot;form-check-input&quot; type&#x3D;&quot;checkbox&quot; role&#x3D;&quot;switch&quot; id&#x3D;&quot;a11y-motion&quot;
+               [checked]&#x3D;&quot;a11y.reduceMotion()&quot; (change)&#x3D;&quot;a11y.toggleMotion()&quot;&gt;
+        &lt;label class&#x3D;&quot;form-check-label&quot; for&#x3D;&quot;a11y-motion&quot;&gt;
+          &lt;strong&gt;Stop animations&lt;/strong&gt;&lt;span&gt;No fading, sliding or counting&lt;/span&gt;
+        &lt;/label&gt;
+      &lt;/div&gt;
+      &lt;div class&#x3D;&quot;form-check form-switch a11y-switch&quot;&gt;
+        &lt;input class&#x3D;&quot;form-check-input&quot; type&#x3D;&quot;checkbox&quot; role&#x3D;&quot;switch&quot; id&#x3D;&quot;a11y-underline&quot;
+               [checked]&#x3D;&quot;a11y.underlineLinks()&quot; (change)&#x3D;&quot;a11y.toggleUnderline()&quot;&gt;
+        &lt;label class&#x3D;&quot;form-check-label&quot; for&#x3D;&quot;a11y-underline&quot;&gt;
+          &lt;strong&gt;Underline links&lt;/strong&gt;&lt;span&gt;Easier to spot what you can click&lt;/span&gt;
+        &lt;/label&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;a11y-foot&quot;&gt;
+        &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;btn btn-link btn-sm p-0&quot; (click)&#x3D;&quot;a11y.reset()&quot;&gt;Reset&lt;/button&gt;
+        &lt;a routerLink&#x3D;&quot;/info&quot; fragment&#x3D;&quot;accessibility&quot; class&#x3D;&quot;small fw-semibold&quot; (click)&#x3D;&quot;open &#x3D; false&quot;&gt;
+          Accessibility statement
+        &lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  }
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./accessibility-menu.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.a11y-menu {
+  position: relative;
+  margin-right: 16px;
+}
+/* white outline button on the teal navbar */
+.a11y-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  font-weight: 600;
+}
+.a11y-button i {
+  font-size: 1.25rem;
+  color: var(--tm-amber);
+}
+.a11y-button:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+.a11y-button:focus-visible {
+  outline: 3px solid var(--tm-amber);
+  outline-offset: 2px;
+}
+
+.a11y-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  z-index: 1060;
+  width: 300px;
+  padding: 18px;
+  background: white;
+  border: 1px solid var(--tm-border);
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(16, 40, 38, 0.18);
+  color: var(--tm-text);
+}
+.a11y-title {
+  margin-bottom: 14px;
+  font-size: 1rem;
+}
+.a11y-label {
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--tm-muted);
+}
+.size-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.size-btn {
+  flex: 1;
+  height: 44px;
+  border: 1px solid var(--tm-border);
+  border-radius: 10px;
+  background: white;
+  color: var(--tm-text);
+  font-weight: 700;
+}
+.size-normal { font-size: 0.95rem; }
+.size-large  { font-size: 1.15rem; }
+.size-larger { font-size: 1.35rem; }
+.size-btn.active {
+  border-color: var(--tm-brand);
+  background: var(--tm-brand);
+  color: white;
+}
+.a11y-switch {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-left: 0;
+}
+.a11y-switch .form-check-input {
+  flex-shrink: 0;
+  width: 2.4em;
+  height: 1.3em;
+  margin: 2px 0 0;
+}
+.a11y-switch label span {
+  display: block;
+  color: var(--tm-muted);
+  font-size: 0.82rem;
+}
+.a11y-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--tm-border);
+}
+
+/* phones: inside the ☰ menu, panel in the page flow, icon only */
+@media (max-width: 767px) {
+  .a11y-menu {
+    margin: 8px 0;
+  }
+  .a11y-panel {
+    position: static;
+    width: 100%;
+    margin-top: 8px;
+    box-shadow: none;
+  }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  /* icon only on medium screens - the word is still read out by screen readers */
+  .a11y-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="a11y-menu">  <button type="button" class="a11y-button" (click)="toggle()"          [attr.aria-expanded]="open" aria-controls="a11y-panel">    <i class="bi bi-universal-access-circle" aria-hidden="true"></i>    <span class="a11y-word">Accessibility</span>  </button>  @if (open) {    <div class="a11y-panel" id="a11y-panel" role="group" aria-labelledby="a11y-title">      <h2 id="a11y-title" class="a11y-title">Accessibility settings</h2>      <!-- TEXT SIZE: 3 radio-style buttons -->      <p class="a11y-label" id="size-label">Text size</p>      <div class="size-row" role="radiogroup" aria-labelledby="size-label">        @for (s of sizes; track s.value) {          <button type="button" class="size-btn size-{{ s.value }}" role="radio"                  [attr.aria-checked]="a11y.textSize() == s.value" [attr.aria-label]="s.label"                  [class.active]="a11y.textSize() == s.value" (click)="a11y.setTextSize(s.value)">            {{ s.sample }}          </button>        }      </div>      <!-- ON / OFF SWITCHES -->      <div class="form-check form-switch a11y-switch">        <input class="form-check-input" type="checkbox" role="switch" id="a11y-contrast"               [checked]="a11y.highContrast()" (change)="a11y.toggleContrast()">        <label class="form-check-label" for="a11y-contrast">          <strong>High contrast</strong><span>Darker text, stronger borders</span>        </label>      </div>      <div class="form-check form-switch a11y-switch">        <input class="form-check-input" type="checkbox" role="switch" id="a11y-motion"               [checked]="a11y.reduceMotion()" (change)="a11y.toggleMotion()">        <label class="form-check-label" for="a11y-motion">          <strong>Stop animations</strong><span>No fading, sliding or counting</span>        </label>      </div>      <div class="form-check form-switch a11y-switch">        <input class="form-check-input" type="checkbox" role="switch" id="a11y-underline"               [checked]="a11y.underlineLinks()" (change)="a11y.toggleUnderline()">        <label class="form-check-label" for="a11y-underline">          <strong>Underline links</strong><span>Easier to spot what you can click</span>        </label>      </div>      <div class="a11y-foot">        <button type="button" class="btn btn-link btn-sm p-0" (click)="a11y.reset()">Reset</button>        <a routerLink="/info" fragment="accessibility" class="small fw-semibold" (click)="open = false">          Accessibility statement        </a>      </div>    </div>  }</div></div>'
+    var COMPONENTS = [{'name': 'AccessibilityMenu', 'selector': 'app-accessibility-menu'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'App', 'selector': 'app-root'},{'name': 'AppointmentActions', 'selector': 'app-appointment-actions'},{'name': 'Appointments', 'selector': 'app-appointments'},{'name': 'BookAppointment', 'selector': 'app-book-appointment'},{'name': 'Doctor', 'selector': 'app-doctor'},{'name': 'DoctorDashboard', 'selector': 'app-doctor-dashboard'},{'name': 'Doctors', 'selector': 'app-doctors'},{'name': 'FeedbackForm', 'selector': 'app-feedback-form'},{'name': 'Home', 'selector': 'app-home'},{'name': 'Info', 'selector': 'app-info'},{'name': 'Login', 'selector': 'app-login'},{'name': 'ManageDoctors', 'selector': 'app-manage-doctors'},{'name': 'MyAvailability', 'selector': 'app-my-availability'},{'name': 'Navigation', 'selector': 'app-navigation'},{'name': 'NotesForm', 'selector': 'app-notes-form'},{'name': 'PatientSummary', 'selector': 'app-patient-summary'},{'name': 'Prescriptions', 'selector': 'app-prescriptions'},{'name': 'Register', 'selector': 'app-register'},{'name': 'SymptomForm', 'selector': 'app-symptom-form'},{'name': 'TestWebService', 'selector': 'app-test-web-service'}];
+    var DIRECTIVES = [{'name': 'CountUp', 'selector': '[appCountUp]'},{'name': 'Reveal', 'selector': '[appReveal]'}];
+    var ACTUAL_COMPONENT = {'name': 'AccessibilityMenu'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'AccessibilityMenu.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

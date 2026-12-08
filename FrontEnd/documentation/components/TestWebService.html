@@ -1,0 +1,1989 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>telemed-fe documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">telemed-fe documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  TestWebService</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/components/test-web-service/test-web-service.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>FE19: a custom test framework for our Web Service (TelemedApi)</p>
+
+    </p>
+
+
+
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-test-web-service</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./test-web-service.css</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./test-web-service.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./test-web-service.css</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#finished" >finished</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#results" >results</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#running" >running</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#testId" >testId</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#adminTests" >adminTests</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#check" >check</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#checkError" >checkError</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#describe" >describe</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#doctorTests" >doctorTests</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#feedbackTests" >feedbackTests</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#login" >login</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#passedCount" >passedCount</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#patientTests" >patientTests</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#publicTests" >publicTests</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#record" >record</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#runAll" >runAll</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(telemedApi: <a href="../injectables/TelemedApi.html" target="_self">TelemedApi</a>, auth: <a href="../injectables/Auth.html" target="_self">Auth</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/components/test-web-service/test-web-service.ts:41</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Angular injects the services this class uses.</p>
+</div>
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>telemedApi</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/TelemedApi.html" target="_self" >TelemedApi</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>auth</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/Auth.html" target="_self" >Auth</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="adminTests"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>adminTests</b></span>
+                        <a href="#adminTests"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>adminTests()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="253"
+                                    class="link-to-prism">src/app/components/test-web-service/test-web-service.ts:253</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>===== 5. ADMIN =====</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="check"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>check</b></span>
+                        <a href="#check"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>check(group: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, name: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, endpoint: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, call: Observable<any>, test: (response: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>) => void, detail?: (response?: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>) => void)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="307"
+                                    class="link-to-prism">src/app/components/test-web-service/test-web-service.ts:307</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>call the API and decide PASS/FAIL with &quot;test&quot; - returns the response (or null)</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>group</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>name</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>endpoint</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>call</td>
+                                            <td>
+                                                        <code>Observable&lt;any&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>test</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/function" target="_blank" >function</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>detail</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/function" target="_blank" >function</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="checkError"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>checkError</b></span>
+                        <a href="#checkError"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>checkError(group: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, name: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, endpoint: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, call: Observable<any>, expectedStatus: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="324"
+                                    class="link-to-prism">src/app/components/test-web-service/test-web-service.ts:324</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>call the API and PASS only if it fails with the expected status (e.g. 401, 403, 404, 409)</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>group</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>name</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>endpoint</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>call</td>
+                                            <td>
+                                                        <code>Observable&lt;any&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>expectedStatus</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="describe"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>describe</b></span>
+                        <a href="#describe"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>describe(error: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="335"
+                                    class="link-to-prism">src/app/components/test-web-service/test-web-service.ts:335</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Describe.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>error</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="doctorTests"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>doctorTests</b></span>
+                        <a href="#doctorTests"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>doctorTests()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="179"
+                                    class="link-to-prism">src/app/components/test-web-service/test-web-service.ts:179</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>===== 3. DOCTOR =====</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="feedbackTests"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>feedbackTests</b></span>
+                        <a href="#feedbackTests"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>feedbackTests()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="237"
+                                    class="link-to-prism">src/app/components/test-web-service/test-web-service.ts:237</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>===== 4. PATIENT FEEDBACK =====</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="login"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>login</b></span>
+                        <a href="#login"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>login(group: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, username: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, password: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, role: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="297"
+                                    class="link-to-prism">src/app/components/test-web-service/test-web-service.ts:297</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Login.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>group</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>username</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>password</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>role</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="passedCount"></a>
+                    <span class="name">
+                        <span ><b>passedCount</b></span>
+                        <a href="#passedCount"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>passedCount()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="47"
+                                    class="link-to-prism">src/app/components/test-web-service/test-web-service.ts:47</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Passed count.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="patientTests"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>patientTests</b></span>
+                        <a href="#patientTests"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>patientTests()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="124"
+                                    class="link-to-prism">src/app/components/test-web-service/test-web-service.ts:124</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>===== 2. PATIENT =====</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="publicTests"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>publicTests</b></span>
+                        <a href="#publicTests"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>publicTests()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="81"
+                                    class="link-to-prism">src/app/components/test-web-service/test-web-service.ts:81</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>===== 1. PUBLIC (no login) =====</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="record"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>record</b></span>
+                        <a href="#record"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>record(group: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, name: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, endpoint: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, pass: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank">boolean</a>, detail: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="340"
+                                    class="link-to-prism">src/app/components/test-web-service/test-web-service.ts:340</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Record.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>group</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>name</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>endpoint</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>pass</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>detail</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="runAll"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>runAll</b></span>
+                        <a href="#runAll"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>runAll()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="54"
+                                    class="link-to-prism">src/app/components/test-web-service/test-web-service.ts:54</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>===== RUN EVERYTHING, IN ORDER =====</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="finished"></a>
+                    <span class="name">
+                        <span ><b>finished</b></span>
+                        <a href="#finished"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/components/test-web-service/test-web-service.ts:38</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Finished.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="results"></a>
+                    <span class="name">
+                        <span ><b>results</b></span>
+                        <a href="#results"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/TestResult.html" target="_self" >TestResult[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/components/test-web-service/test-web-service.ts:34</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Results.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="running"></a>
+                    <span class="name">
+                        <span ><b>running</b></span>
+                        <a href="#running"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/components/test-web-service/test-web-service.ts:36</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Running.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="testId"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>testId</b></span>
+                        <a href="#testId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/components/test-web-service/test-web-service.ts:41</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Test id.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component } from &#x27;@angular/core&#x27;;
+import { Observable, firstValueFrom } from &#x27;rxjs&#x27;;
+import { TelemedApi } from &#x27;../../services/telemed-api&#x27;;
+import { Auth } from &#x27;../../services/auth&#x27;;
+import { toIsoDate } from &#x27;../../shared/booking-options&#x27;;
+
+/**
+ * one line in the test report
+ */
+/** One row in the test report. */
+interface TestResult {
+  /** Which part is being tested (Public, Patient, Doctor, Admin). */
+  group: string;
+  /** What the test checks. */
+  name: string;
+  /** The API call used, e.g. GET /doctors. */
+  endpoint: string;
+  /** true &#x3D; PASS, false &#x3D; FAIL. */
+  pass: boolean;
+  /** Extra information shown in the report. */
+  detail: string;
+}
+/**
+ * FE19: a custom test framework for our Web Service (TelemedApi)
+ */
+@Component({
+  selector: &#x27;app-test-web-service&#x27;,
+  imports: [],
+  templateUrl: &#x27;./test-web-service.html&#x27;,
+  styleUrl: &#x27;./test-web-service.css&#x27;
+})
+export class TestWebService {
+  /** Results. */
+  results: TestResult[] &#x3D; [];
+  /** Running. */
+  running: boolean &#x3D; false;
+  /** Finished. */
+  finished: boolean &#x3D; false;
+
+  /** Test id. */
+  private testId: string &#x3D; &#x27;&#x27;;          // the test appointment we create (deleted at the end)
+
+  /** Angular injects the services this class uses. */
+  constructor(private telemedApi: TelemedApi, private auth: Auth) {}
+
+  /** Passed count. */
+  passedCount() {
+    return this.results.filter(r &#x3D;&gt; r.pass).length;
+  }
+
+  /**
+   * &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; RUN EVERYTHING, IN ORDER &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+   */
+  async runAll() {
+    this.results &#x3D; [];
+    this.running &#x3D; true;
+    this.finished &#x3D; false;
+    this.auth.clearToken();               // start logged out
+
+    try {
+      await this.publicTests();
+      await this.patientTests();
+      await this.doctorTests();
+      await this.feedbackTests();
+      await this.adminTests();
+    } catch (error: any) {
+      this.record(&#x27;Test run&#x27;, &#x27;Stopped early&#x27;, &#x27;-&#x27;, false, &#x27;Unexpected error: &#x27; + (error?.message || error));
+    } finally {
+      // log out properly (token blacklisted) so the tests leave nothing behind
+      if (this.auth.getToken()) {
+        try { await firstValueFrom(this.auth.logout()); } catch { this.auth.clearToken(); }
+      }
+      this.running &#x3D; false;
+      this.finished &#x3D; true;
+    }
+  }
+
+  /**
+   * &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; 1. PUBLIC (no login) &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+   */
+  private async publicTests() {
+    const g &#x3D; &#x27;Doctors (public)&#x27;;
+
+    const doctors &#x3D; await this.check(g, &#x27;All doctors are returned&#x27;, &#x27;GET /doctors&#x27;,
+      this.telemedApi.getDoctors(),
+      r &#x3D;&gt; Array.isArray(r) &amp;&amp; r.length &gt; 0 &amp;&amp; !!r[0].doctor_id,
+      r &#x3D;&gt; r.length + &#x27; doctors&#x27;);
+
+    await this.check(g, &#x27;Specialty filter&#x27;, &#x27;GET /doctors?specialty&#x3D;Cardiology&#x27;,
+      this.telemedApi.getDoctors({ specialty: &#x27;Cardiology&#x27; }),
+      r &#x3D;&gt; r.length &gt; 0 &amp;&amp; r.every((d: any) &#x3D;&gt; d.specialty &#x3D;&#x3D; &#x27;Cardiology&#x27;),
+      r &#x3D;&gt; r.length + &#x27; cardiologists&#x27;);
+
+    await this.check(g, &#x27;Town + accepting filters together&#x27;, &#x27;GET /doctors?city&#x3D;Belfast&amp;accepting&#x3D;true&#x27;,
+      this.telemedApi.getDoctors({ city: &#x27;Belfast&#x27;, accepting: &#x27;true&#x27; }),
+      r &#x3D;&gt; r.every((d: any) &#x3D;&gt; d.clinic.city &#x3D;&#x3D; &#x27;Belfast&#x27; &amp;&amp; d.accepting_patients),
+      r &#x3D;&gt; r.length + &#x27; doctors in Belfast taking patients&#x27;);
+
+    if (doctors) {
+      await this.check(g, &#x27;One doctor by id&#x27;, &#x27;GET /doctors/&lt;id&gt;&#x27;,
+        this.telemedApi.getDoctor(doctors[0]._id),
+        r &#x3D;&gt; r.doctor_id &#x3D;&#x3D; doctors[0].doctor_id,
+        r &#x3D;&gt; r.name);
+    }
+
+    await this.checkError(g, &#x27;An invalid id is rejected&#x27;, &#x27;GET /doctors/abc&#x27;,
+      this.telemedApi.getDoctor(&#x27;abc&#x27;), 400);
+
+    await this.check(g, &#x27;Nearby doctors, nearest first&#x27;, &#x27;GET /doctors/nearby?lat&amp;lng&amp;distance&#x27;,
+      this.telemedApi.getNearbyDoctors(54.597, -5.930, 25),
+      r &#x3D;&gt; r.every((d: any, i: number) &#x3D;&gt; i &#x3D;&#x3D; 0 || d.distance_km &gt;&#x3D; r[i - 1].distance_km),
+      r &#x3D;&gt; r.length + &#x27; doctors within 25 km of Belfast&#x27;);
+
+    await this.checkError(&#x27;Security&#x27;, &#x27;Appointments need a login&#x27;, &#x27;GET /consultations (no token)&#x27;,
+      this.telemedApi.getConsultations(1, 5), 401);
+
+    await this.checkError(&#x27;Security&#x27;, &#x27;A wrong password is refused&#x27;, &#x27;GET /login&#x27;,
+      this.auth.login(&#x27;sarah&#x27;, &#x27;wrong-password&#x27;), 401);
+  }
+
+  /**
+   * &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; 2. PATIENT &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+   */
+  private async patientTests() {
+    const g &#x3D; &#x27;Patient (sarah)&#x27;;
+    await this.login(g, &#x27;sarah&#x27;, &#x27;patient123&#x27;, &#x27;patient&#x27;);
+
+    await this.check(g, &#x27;Only my own appointments, max 5 per page&#x27;, &#x27;GET /consultations?pn&#x3D;1&amp;ps&#x3D;5&#x27;,
+      this.telemedApi.getConsultations(1, 5),
+      r &#x3D;&gt; r.length &lt;&#x3D; 5 &amp;&amp; r.every((c: any) &#x3D;&gt; c.patient.contact.email &#x3D;&#x3D; this.auth.user().email),
+      r &#x3D;&gt; r.length + &#x27; appointments, all Sarah\&#x27;s&#x27;);
+
+    // book 30 days ahead with Dr Wilson (D101)
+    const future &#x3D; toIsoDate(new Date(Date.now() + 30 * 24 * 60 * 60 * 1000));
+    const booked &#x3D; await this.check(g, &#x27;Book an appointment&#x27;, &#x27;POST /consultations&#x27;,
+      this.telemedApi.bookConsultation({
+        patient_name: &#x27;Test Patient&#x27;, patient_email: this.auth.user().email,
+        doctor_id: &#x27;D101&#x27;, date: future, time_slot: &#x27;10:00&#x27;, type: &#x27;video&#x27;
+      }),
+      r &#x3D;&gt; !!r.url);
+    if (!booked) {
+      return;                              // nothing else can run without the test appointment
+    }
+    this.testId &#x3D; booked.url.split(&#x27;/&#x27;).pop();   // the new id is the last part of the URL
+
+    await this.check(g, &#x27;Read the new appointment&#x27;, &#x27;GET /consultations/&lt;id&gt;&#x27;,
+      this.telemedApi.getConsultation(this.testId),
+      r &#x3D;&gt; r.appointment.status &#x3D;&#x3D; &#x27;booked&#x27; &amp;&amp; r.doctor.doctor_id &#x3D;&#x3D; &#x27;D101&#x27;,
+      r &#x3D;&gt; r.appointment.date + &#x27; &#x27; + r.appointment.time_slot);
+
+    await this.check(g, &#x27;Add a symptom&#x27;, &#x27;POST /consultations/&lt;id&gt;/symptoms&#x27;,
+      this.telemedApi.addSymptom(this.testId, { name: &#x27;Headache&#x27;, severity: 3, duration_days: 2 }),
+      r &#x3D;&gt; r.symptom?.name &#x3D;&#x3D; &#x27;Headache&#x27;,
+      r &#x3D;&gt; &#x27;urgency now &#x27; + r.urgency_level);
+
+    await this.check(g, &#x27;An emergency symptom gives a 999 warning&#x27;, &#x27;POST /consultations/&lt;id&gt;/symptoms&#x27;,
+      this.telemedApi.addSymptom(this.testId, { name: &#x27;Chest pain&#x27;, severity: 9, duration_days: 1 }),
+      r &#x3D;&gt; !!r.warning,
+      r &#x3D;&gt; r.warning);
+
+    await this.check(g, &#x27;Reschedule&#x27;, &#x27;PUT /consultations/&lt;id&gt;&#x27;,
+      this.telemedApi.updateConsultation(this.testId, { time_slot: &#x27;11:30&#x27; }),
+      r &#x3D;&gt; !!r.url);
+
+    await this.check(g, &#x27;The new time is saved&#x27;, &#x27;GET /consultations/&lt;id&gt;&#x27;,
+      this.telemedApi.getConsultation(this.testId),
+      r &#x3D;&gt; r.appointment.time_slot &#x3D;&#x3D; &#x27;11:30&#x27;);
+
+    await this.checkError(g, &#x27;Feedback refused before it is completed&#x27;, &#x27;POST /consultations/&lt;id&gt;/feedback&#x27;,
+      this.telemedApi.addFeedback(this.testId, { rating: 5 }), 400);
+
+    await this.checkError(&#x27;Security&#x27;, &#x27;Patients cannot see analytics&#x27;, &#x27;GET /analytics/monthly&#x27;,
+      this.telemedApi.getMonthly(), 403);
+  }
+
+  /**
+   * &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; 3. DOCTOR &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+   */
+  private async doctorTests() {
+    if (!this.testId) return;
+    const g &#x3D; &#x27;Doctor (drwilson)&#x27;;
+    await this.login(g, &#x27;drwilson&#x27;, &#x27;doctor123&#x27;, &#x27;doctor&#x27;);
+
+    const added &#x3D; await this.check(g, &#x27;Add a prescription&#x27;, &#x27;POST /consultations/&lt;id&gt;/prescriptions&#x27;,
+      this.telemedApi.addPrescription(this.testId,
+        { medicine: &#x27;Paracetamol&#x27;, dosage: &#x27;500mg&#x27;, frequency: &#x27;Four times a day&#x27;, duration_days: 5 }),
+      r &#x3D;&gt; !!r.url);
+    const pid &#x3D; added?.url.split(&#x27;/&#x27;).pop();
+
+    if (pid) {
+      await this.check(g, &#x27;The prescription is in the list&#x27;, &#x27;GET /consultations/&lt;id&gt;/prescriptions&#x27;,
+        this.telemedApi.getPrescriptions(this.testId),
+        r &#x3D;&gt; r.some((p: any) &#x3D;&gt; p._id &#x3D;&#x3D; pid));
+
+      await this.check(g, &#x27;Read one prescription&#x27;, &#x27;GET /consultations/&lt;id&gt;/prescriptions/&lt;p_id&gt;&#x27;,
+        this.telemedApi.getPrescription(this.testId, pid),
+        r &#x3D;&gt; r.medicine &#x3D;&#x3D; &#x27;Paracetamol&#x27;);
+
+      await this.check(g, &#x27;Edit the prescription&#x27;, &#x27;PUT /consultations/&lt;id&gt;/prescriptions/&lt;p_id&gt;&#x27;,
+        this.telemedApi.updatePrescription(this.testId, pid, { duration_days: 7 }),
+        r &#x3D;&gt; !!r.url);
+
+      await this.check(g, &#x27;The edit is saved&#x27;, &#x27;GET /consultations/&lt;id&gt;/prescriptions/&lt;p_id&gt;&#x27;,
+        this.telemedApi.getPrescription(this.testId, pid),
+        r &#x3D;&gt; r.duration_days &#x3D;&#x3D; 7);
+
+      await this.check(g, &#x27;Delete the prescription&#x27;, &#x27;DELETE /consultations/&lt;id&gt;/prescriptions/&lt;p_id&gt;&#x27;,
+        this.telemedApi.deletePrescription(this.testId, pid),
+        r &#x3D;&gt; true);
+    }
+
+    await this.check(g, &#x27;Write notes&#x27;, &#x27;PUT /consultations/&lt;id&gt;/notes&#x27;,
+      this.telemedApi.addNotes(this.testId, { diagnosis: &#x27;Tension headache&#x27;, notes: &#x27;Automatic test&#x27; }),
+      r &#x3D;&gt; true);
+
+    await this.check(g, &#x27;Writing notes completes the appointment&#x27;, &#x27;GET /consultations/&lt;id&gt;&#x27;,
+      this.telemedApi.getConsultation(this.testId),
+      r &#x3D;&gt; r.appointment.status &#x3D;&#x3D; &#x27;completed&#x27; &amp;&amp; r.consultation_notes?.diagnosis &#x3D;&#x3D; &#x27;Tension headache&#x27;);
+
+    // send my CURRENT days back, so nothing really changes
+    const doctors &#x3D; await firstValueFrom(this.telemedApi.getDoctors());
+    const me &#x3D; doctors.find((d: any) &#x3D;&gt; d.doctor_id &#x3D;&#x3D; &#x27;D101&#x27;);
+    await this.check(g, &#x27;Update my working days&#x27;, &#x27;PUT /doctors/availability&#x27;,
+      this.telemedApi.updateAvailability({
+        available_days: me.available_days.join(&#x27;,&#x27;),
+        accepting_patients: String(me.accepting_patients)
+      }),
+      r &#x3D;&gt; r.doctor_id &#x3D;&#x3D; &#x27;D101&#x27;);
+
+    await this.checkError(&#x27;Security&#x27;, &#x27;Doctors cannot delete appointments&#x27;, &#x27;DELETE /consultations/&lt;id&gt;&#x27;,
+      this.telemedApi.deleteConsultation(this.testId), 403);
+  }
+
+  /**
+   * &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; 4. PATIENT FEEDBACK &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+   */
+  private async feedbackTests() {
+    if (!this.testId) return;
+    const g &#x3D; &#x27;Patient feedback&#x27;;
+    await this.login(g, &#x27;sarah&#x27;, &#x27;patient123&#x27;, &#x27;patient&#x27;);
+
+    await this.check(g, &#x27;Leave 5-star feedback&#x27;, &#x27;POST /consultations/&lt;id&gt;/feedback&#x27;,
+      this.telemedApi.addFeedback(this.testId, { rating: 5, comment: &#x27;Automatic test&#x27; }),
+      r &#x3D;&gt; r.feedback?.rating &#x3D;&#x3D; 5);
+
+    await this.checkError(g, &#x27;Feedback can only be given once&#x27;, &#x27;POST /consultations/&lt;id&gt;/feedback&#x27;,
+      this.telemedApi.addFeedback(this.testId, { rating: 1 }), 409);
+  }
+
+  /**
+   * &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; 5. ADMIN &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+   */
+  private async adminTests() {
+    const g &#x3D; &#x27;Admin&#x27;;
+    await this.login(g, &#x27;admin&#x27;, &#x27;admin123&#x27;, &#x27;admin&#x27;);
+
+    await this.check(g, &#x27;Analytics: consultations per month&#x27;, &#x27;GET /analytics/monthly&#x27;,
+      this.telemedApi.getMonthly(), r &#x3D;&gt; Array.isArray(r) &amp;&amp; r.length &gt; 0, r &#x3D;&gt; r.length + &#x27; months&#x27;);
+    await this.check(g, &#x27;Analytics: doctor ratings&#x27;, &#x27;GET /analytics/doctor-ratings&#x27;,
+      this.telemedApi.getDoctorRatings(), r &#x3D;&gt; Array.isArray(r), r &#x3D;&gt; r.length + &#x27; doctors rated&#x27;);
+    await this.check(g, &#x27;Analytics: top symptoms (max 5)&#x27;, &#x27;GET /analytics/top-symptoms&#x27;,
+      this.telemedApi.getTopSymptoms(), r &#x3D;&gt; r.length &lt;&#x3D; 5, r &#x3D;&gt; r.map((s: any) &#x3D;&gt; s.symptom).join(&#x27;, &#x27;));
+    await this.check(g, &#x27;Analytics: top medicines with filter + limit&#x27;, &#x27;GET /analytics/top-medicines?specialty&#x3D;Cardiology&amp;limit&#x3D;3&#x27;,
+      this.telemedApi.getTopMedicines(&#x27;Cardiology&#x27;, 3), r &#x3D;&gt; r.length &lt;&#x3D; 3, r &#x3D;&gt; r.length + &#x27; medicines&#x27;);
+    await this.check(g, &#x27;Analytics: peak times&#x27;, &#x27;GET /analytics/peak-times&#x27;,
+      this.telemedApi.getPeakTimes(), r &#x3D;&gt; !!r.busiest_days &amp;&amp; !!r.busiest_time_slots);
+
+    // add, edit and delete a TEST doctor
+    const newDoctor &#x3D; await this.check(g, &#x27;Add a doctor&#x27;, &#x27;POST /doctors&#x27;,
+      this.telemedApi.addDoctor({ name: &#x27;Dr Test Doctor&#x27;, specialty: &#x27;Cardiology&#x27;, city: &#x27;Newry&#x27;, years_experience: 3 }),
+      r &#x3D;&gt; !!r.doctor_id, r &#x3D;&gt; &#x27;new id &#x27; + r.doctor_id);
+    if (newDoctor) {
+      const all &#x3D; await firstValueFrom(this.telemedApi.getDoctors());
+      const created &#x3D; all.find((d: any) &#x3D;&gt; d.doctor_id &#x3D;&#x3D; newDoctor.doctor_id);
+      await this.check(g, &#x27;Edit the doctor&#x27;, &#x27;PUT /doctors/&lt;id&gt;&#x27;,
+        this.telemedApi.updateDoctor(created._id, { years_experience: 4 }), r &#x3D;&gt; !!r.url);
+      await this.check(g, &#x27;The edit is saved&#x27;, &#x27;GET /doctors/&lt;id&gt;&#x27;,
+        this.telemedApi.getDoctor(created._id), r &#x3D;&gt; r.years_experience &#x3D;&#x3D; 4);
+      await this.check(g, &#x27;Delete the doctor&#x27;, &#x27;DELETE /doctors/&lt;id&gt;&#x27;,
+        this.telemedApi.deleteDoctor(created._id), r &#x3D;&gt; true);
+      await this.checkError(g, &#x27;The deleted doctor is gone&#x27;, &#x27;GET /doctors/&lt;id&gt;&#x27;,
+        this.telemedApi.getDoctor(created._id), 404);
+    }
+
+    // clean up the test appointment
+    if (this.testId) {
+      await this.check(g, &#x27;Delete the test appointment&#x27;, &#x27;DELETE /consultations/&lt;id&gt;&#x27;,
+        this.telemedApi.deleteConsultation(this.testId), r &#x3D;&gt; true);
+      await this.checkError(g, &#x27;The deleted appointment is gone&#x27;, &#x27;GET /consultations/&lt;id&gt;&#x27;,
+        this.telemedApi.getConsultation(this.testId), 404);
+    }
+  }
+
+  // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; HELPERS &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+
+  /** Login. */
+  private async login(group: string, username: string, password: string, role: string) {
+    await this.check(group, &#x27;Log in as &#x27; + username, &#x27;GET /login (Basic Auth)&#x27;,
+      this.auth.login(username, password),
+      () &#x3D;&gt; this.auth.user()?.role &#x3D;&#x3D; role,
+      () &#x3D;&gt; &#x27;token received, role &#x3D; &#x27; + role);
+  }
+
+  /**
+   * call the API and decide PASS/FAIL with &quot;test&quot; - returns the response (or null)
+   */
+  private async check(group: string, name: string, endpoint: string, call: Observable&lt;any&gt;,
+                      test: (response: any) &#x3D;&gt; boolean, detail?: (response: any) &#x3D;&gt; string) {
+    try {
+      const response &#x3D; await firstValueFrom(call);     // wait for the answer
+      const pass &#x3D; test(response);
+      this.record(group, name, endpoint, pass,
+                  pass ? (detail ? detail(response) : &#x27;&#x27;) : &#x27;Unexpected response&#x27;);
+      return response;
+    } catch (error: any) {
+      this.record(group, name, endpoint, false, this.describe(error));
+      return null;
+    }
+  }
+
+  /**
+   * call the API and PASS only if it fails with the expected status (e.g. 401, 403, 404, 409)
+   */
+  private async checkError(group: string, name: string, endpoint: string,
+                           call: Observable&lt;any&gt;, expectedStatus: number) {
+    try {
+      await firstValueFrom(call);
+      this.record(group, name, endpoint, false, &#x27;Expected HTTP &#x27; + expectedStatus + &#x27; but it succeeded&#x27;);
+    } catch (error: any) {
+      this.record(group, name, endpoint, error.status &#x3D;&#x3D; expectedStatus, this.describe(error));
+    }
+  }
+
+  /** Describe. */
+  private describe(error: any) {
+    return &#x27;HTTP &#x27; + error.status + &#x27; &#x27; + (error.error?.error || error.error?.message || &#x27;&#x27;);
+  }
+
+  /** Record. */
+  private record(group: string, name: string, endpoint: string, pass: boolean, detail: string) {
+    this.results.push({ group, name, endpoint, pass, detail });
+  }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;section class&#x3D;&quot;container py-4&quot;&gt;
+  &lt;h1 class&#x3D;&quot;mb-1&quot;&gt;Web Service test report&lt;/h1&gt;
+  &lt;p class&#x3D;&quot;text-muted&quot;&gt;
+    Calls every method in TelemedApi against the real API as a patient, a doctor and an admin.
+    It creates a test appointment and a test doctor and deletes them both at the end.
+    You will be logged out when it finishes.
+  &lt;/p&gt;
+
+  &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;btn btn-tm mb-4&quot; (click)&#x3D;&quot;runAll()&quot; [disabled]&#x3D;&quot;running&quot;&gt;
+    @if (running) {
+      &lt;span class&#x3D;&quot;spinner-border spinner-border-sm me-2&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/span&gt; Running tests…
+    } @else {
+      &lt;i class&#x3D;&quot;bi bi-play-fill&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt; Run all tests
+    }
+  &lt;/button&gt;
+
+  &lt;!-- summary, announced to screen readers when it changes --&gt;
+  &lt;div aria-live&#x3D;&quot;polite&quot;&gt;
+    @if (finished) {
+      &lt;div class&#x3D;&quot;summary&quot; [class.all-pass]&#x3D;&quot;passedCount() &#x3D;&#x3D; results.length&quot;&gt;
+        &lt;strong&gt;{{ passedCount() }} / {{ results.length }} tests passed&lt;/strong&gt;
+        @if (passedCount() &#x3D;&#x3D; results.length) { &lt;span&gt; - everything works 🎉&lt;/span&gt; }
+      &lt;/div&gt;
+    }
+  &lt;/div&gt;
+
+  @if (results.length &gt; 0) {
+    &lt;div class&#x3D;&quot;table-responsive&quot;&gt;
+      &lt;table class&#x3D;&quot;table align-middle report&quot;&gt;
+        &lt;caption class&#x3D;&quot;visually-hidden&quot;&gt;Test results&lt;/caption&gt;
+        &lt;thead&gt;
+          &lt;tr&gt;
+            &lt;th scope&#x3D;&quot;col&quot;&gt;Area&lt;/th&gt;
+            &lt;th scope&#x3D;&quot;col&quot;&gt;Test&lt;/th&gt;
+            &lt;th scope&#x3D;&quot;col&quot;&gt;Endpoint&lt;/th&gt;
+            &lt;th scope&#x3D;&quot;col&quot;&gt;Result&lt;/th&gt;
+            &lt;th scope&#x3D;&quot;col&quot;&gt;Details&lt;/th&gt;
+          &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+          @for (r of results; track $index) {
+            &lt;tr&gt;
+              &lt;td class&#x3D;&quot;small text-muted&quot;&gt;{{ r.group }}&lt;/td&gt;
+              &lt;td&gt;{{ r.name }}&lt;/td&gt;
+              &lt;td&gt;&lt;code&gt;{{ r.endpoint }}&lt;/code&gt;&lt;/td&gt;
+              &lt;td&gt;
+                @if (r.pass) {
+                  &lt;span class&#x3D;&quot;badge status-yes&quot;&gt;&lt;i class&#x3D;&quot;bi bi-check-lg&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt; PASS&lt;/span&gt;
+                } @else {
+                  &lt;span class&#x3D;&quot;badge fail&quot;&gt;&lt;i class&#x3D;&quot;bi bi-x-lg&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt; FAIL&lt;/span&gt;
+                }
+              &lt;/td&gt;
+              &lt;td class&#x3D;&quot;small&quot;&gt;{{ r.detail }}&lt;/td&gt;
+            &lt;/tr&gt;
+          }
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+  }
+&lt;/section&gt;</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./test-web-service.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.summary {
+  margin-bottom: 16px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+.summary.all-pass {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+}
+.report code {
+  font-size: 0.8rem;
+  color: var(--tm-dark);
+}
+.fail {
+  background: #b91c1c;
+  color: white;
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><section class="container py-4">  <h1 class="mb-1">Web Service test report</h1>  <p class="text-muted">    Calls every method in TelemedApi against the real API as a patient, a doctor and an admin.    It creates a test appointment and a test doctor and deletes them both at the end.    You will be logged out when it finishes.  </p>  <button type="button" class="btn btn-tm mb-4" (click)="runAll()" [disabled]="running">    @if (running) {      <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span> Running tests…    } @else {      <i class="bi bi-play-fill" aria-hidden="true"></i> Run all tests    }  </button>  <!-- summary, announced to screen readers when it changes -->  <div aria-live="polite">    @if (finished) {      <div class="summary" [class.all-pass]="passedCount() == results.length">        <strong>{{ passedCount() }} / {{ results.length }} tests passed</strong>        @if (passedCount() == results.length) { <span> - everything works 🎉</span> }      </div>    }  </div>  @if (results.length > 0) {    <div class="table-responsive">      <table class="table align-middle report">        <caption class="visually-hidden">Test results</caption>        <thead>          <tr>            <th scope="col">Area</th>            <th scope="col">Test</th>            <th scope="col">Endpoint</th>            <th scope="col">Result</th>            <th scope="col">Details</th>          </tr>        </thead>        <tbody>          @for (r of results; track $index) {            <tr>              <td class="small text-muted">{{ r.group }}</td>              <td>{{ r.name }}</td>              <td><code>{{ r.endpoint }}</code></td>              <td>                @if (r.pass) {                  <span class="badge status-yes"><i class="bi bi-check-lg" aria-hidden="true"></i> PASS</span>                } @else {                  <span class="badge fail"><i class="bi bi-x-lg" aria-hidden="true"></i> FAIL</span>                }              </td>              <td class="small">{{ r.detail }}</td>            </tr>          }        </tbody>      </table>    </div>  }</section></div>'
+    var COMPONENTS = [{'name': 'AccessibilityMenu', 'selector': 'app-accessibility-menu'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'App', 'selector': 'app-root'},{'name': 'AppointmentActions', 'selector': 'app-appointment-actions'},{'name': 'Appointments', 'selector': 'app-appointments'},{'name': 'BookAppointment', 'selector': 'app-book-appointment'},{'name': 'Doctor', 'selector': 'app-doctor'},{'name': 'DoctorDashboard', 'selector': 'app-doctor-dashboard'},{'name': 'Doctors', 'selector': 'app-doctors'},{'name': 'FeedbackForm', 'selector': 'app-feedback-form'},{'name': 'Home', 'selector': 'app-home'},{'name': 'Info', 'selector': 'app-info'},{'name': 'Login', 'selector': 'app-login'},{'name': 'ManageDoctors', 'selector': 'app-manage-doctors'},{'name': 'MyAvailability', 'selector': 'app-my-availability'},{'name': 'Navigation', 'selector': 'app-navigation'},{'name': 'NotesForm', 'selector': 'app-notes-form'},{'name': 'PatientSummary', 'selector': 'app-patient-summary'},{'name': 'Prescriptions', 'selector': 'app-prescriptions'},{'name': 'Register', 'selector': 'app-register'},{'name': 'SymptomForm', 'selector': 'app-symptom-form'},{'name': 'TestWebService', 'selector': 'app-test-web-service'}];
+    var DIRECTIVES = [{'name': 'CountUp', 'selector': '[appCountUp]'},{'name': 'Reveal', 'selector': '[appReveal]'}];
+    var ACTUAL_COMPONENT = {'name': 'TestWebService'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'TestWebService.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

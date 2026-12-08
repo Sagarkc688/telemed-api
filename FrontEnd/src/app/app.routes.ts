@@ -15,6 +15,10 @@ import { authGuard } from './guards/auth-guard';
 import { adminGuard } from './guards/admin-guard';
 import { doctorGuard } from './guards/doctor-guard';
 
+/**
+ * Every page of the app, its URL and the guard that protects it.
+ * Unknown URLs go back to the home page.
+ */
 export const routes: Routes = [
   { path: '', component: Home },
   { path: 'doctors', component: Doctors },

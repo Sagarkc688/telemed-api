@@ -5,6 +5,9 @@ import { switchMap, catchError, of } from 'rxjs';
 import { DoctorData } from '../../services/doctor-data';
 import { TelemedApi } from '../../services/telemed-api';
 
+/**
+ * Doctor profile page: photo, details, about text and a map of the clinic.
+ */
 @Component({
   selector: 'app-doctor',
   imports: [RouterModule],
@@ -13,20 +16,29 @@ import { TelemedApi } from '../../services/telemed-api';
   styleUrl: './doctor.css'
 })
 export class Doctor {
+  /** Doctor. */
   doctor: any = null;
+  /** Loading. */
   loading: boolean = true;
+  /** Not found. */
   notFound: boolean = false;
+  /** Error message. */
   errorMessage: string = '';
 
+  /** Week days. */
   weekDays: string[] = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  /** Map url. */
   mapUrl: SafeResourceUrl | null = null;
+  /** Directions url. */
   directionsUrl: string = '';
 
+  /** Angular injects the services this class uses. */
   constructor(protected doctorData: DoctorData,
               private telemedApi: TelemedApi,
               private route: ActivatedRoute,
               private sanitizer: DomSanitizer) {}
 
+  /** Angular lifecycle hook (ngOnInit). */
   ngOnInit() {
     this.route.paramMap.pipe(
       // new id in the URL -> cancel any old request, fetch this doctor
@@ -59,14 +71,18 @@ export class Doctor {
 
 
 
-  // true if the doctor works on this day
+  /**
+   * true if the doctor works on this day
+   */
   isAvailable(day: string) {
     return this.doctor.available_days.some(
       (d: string) => d.substring(0, 3).toLowerCase() == day.toLowerCase()
     );
   }
 
-  // Build an OpenStreetMap link from the clinic's GeoJSON [lng, lat]
+  /**
+   * Build an OpenStreetMap link from the clinic's GeoJSON [lng, lat]
+   */
   makeMap() {
     let lng = this.doctor.clinic.location.coordinates[0];
     let lat = this.doctor.clinic.location.coordinates[1];

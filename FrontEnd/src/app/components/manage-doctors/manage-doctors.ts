@@ -9,6 +9,9 @@ import { TelemedApi } from '../../services/telemed-api';
 ModuleRegistry.registerModules([AllCommunityModule]);
 provideGlobalGridOptions({ theme: 'legacy' });
 
+/**
+ * Admin page to add, edit and delete doctors, using an AG Grid table (FE18).
+ */
 @Component({
   selector: 'app-manage-doctors',
   imports: [RouterModule, ReactiveFormsModule, AgGridAngular],
@@ -16,15 +19,21 @@ provideGlobalGridOptions({ theme: 'legacy' });
   styleUrl: './manage-doctors.css'
 })
 export class ManageDoctors {
-  // the same lists the API accepts (globals.py in the back end)
+  /**
+   * the same lists the API accepts (globals.py in the back end)
+   */
   specialties = ['General Practice', 'Dermatology', 'Cardiology',
                  'Paediatrics', 'Mental Health', 'Respiratory'];
+  /** Cities. */
   cities = ['Armagh', 'Ballymena', 'Belfast', 'Coleraine',
             'Derry', 'Enniskillen', 'Lisburn', 'Newry'];
+  /** Week days. */
   weekDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
-  // ===== FE18: the grid =====
-  // valueGetter reads data that is NOT a top-level field (e.g. clinic.city inside clinic)
+  /**
+   * ===== FE18: the grid =====
+   * valueGetter reads data that is NOT a top-level field (e.g. clinic.city inside clinic)
+   */
   headings: ColDef[] = [
     { field: 'doctor_id', headerName: 'ID', width: 90, maxWidth: 100 },
     // cellRenderer = build what the cell SHOWS (photo + name). textContent is used,
@@ -43,27 +52,44 @@ export class ManageDoctors {
     { headerName: 'Days', valueGetter: (p: any) => this.sortDays(p.data.available_days).join(', '),
       sortable: false, minWidth: 180 }
   ];
-  // every column shares the spare width, and can be resized by dragging
+  /**
+   * every column shares the spare width, and can be resized by dragging
+   */
   defaultColDef: ColDef = { flex: 1, minWidth: 90, resizable: true };
 
+  /** Doctors. */
   doctors: any[] = [];
+  /** Pagination. */
   pagination = true;
+  /** Pagination page size. */
   paginationPageSize = 10;
+  /** Pagination page size selector. */
   paginationPageSizeSelector = [10, 25, 50];
 
-  // ===== the selected doctor and the form =====
+  /**
+   * ===== the selected doctor and the form =====
+   */
   selected: any = null;
+  /** Mode. */
   mode: '' | 'add' | 'edit' | 'delete' = '';
+  /** Doctor form. */
   doctorForm: any;
+  /** Selected days. */
   selectedDays: string[] = [];
 
+  /** Loading. */
   loading: boolean = true;
+  /** Saving. */
   saving: boolean = false;
+  /** Message. */
   message: string = '';
+  /** Error message. */
   errorMessage: string = '';
 
+  /** Angular injects the services this class uses. */
   constructor(private formBuilder: FormBuilder, private telemedApi: TelemedApi) {}
 
+  /** Angular lifecycle hook (ngOnInit). */
   ngOnInit() {
     // FE15: FormBuilder with the SAME rules the API checks
     this.doctorForm = this.formBuilder.group({
@@ -77,7 +103,9 @@ export class ManageDoctors {
     this.loadDoctors();
   }
 
-  // GET /doctors -> fill the grid
+  /**
+   * GET /doctors -> fill the grid
+   */
   loadDoctors() {
     this.loading = true;
     this.telemedApi.getDoctors().subscribe({
@@ -96,7 +124,9 @@ export class ManageDoctors {
     });
   }
 
-  // ===== cells made by hand (safe: textContent only) =====
+  /**
+   * ===== cells made by hand (safe: textContent only) =====
+   */
   nameCell(doctor: any) {
     const cell = document.createElement('span');
     cell.className = 'grid-name';
@@ -110,6 +140,7 @@ export class ManageDoctors {
     return cell;
   }
 
+  /** Chip cell. */
   chipCell(text: string, className: string) {
     const chip = document.createElement('span');
     chip.className = className;
@@ -117,15 +148,19 @@ export class ManageDoctors {
     return chip;
   }
 
-  // ===== numbers for the summary tiles =====
+  /**
+   * ===== numbers for the summary tiles =====
+   */
   acceptingCount() {
     return this.doctors.filter(d => d.accepting_patients).length;
   }
 
+  /** Town count. */
   townCount() {
     return new Set(this.doctors.map(d => d.clinic.city)).size;    // Set removes duplicates
   }
 
+  /** Average years. */
   averageYears() {
     if (this.doctors.length == 0) {
       return 0;
@@ -133,7 +168,9 @@ export class ManageDoctors {
     return Math.round(this.doctors.reduce((sum, d) => sum + d.years_experience, 0) / this.doctors.length);
   }
 
-  // bring the card or form into view after a click (it opens below the grid)
+  /**
+   * bring the card or form into view after a click (it opens below the grid)
+   */
   private scrollTo(id: string) {
     setTimeout(() => {
       const element = document.getElementById(id);
@@ -142,7 +179,9 @@ export class ManageDoctors {
     });
   }
 
-  // ===== picking a doctor in the grid =====
+  /**
+   * ===== picking a doctor in the grid =====
+   */
   selectDoctor(doctor: any) {
     this.selected = doctor;
     this.mode = '';
@@ -150,19 +189,25 @@ export class ManageDoctors {
     this.scrollTo('selected-card');
   }
 
-  // mouse users click a row...
+  /**
+   * mouse users click a row...
+   */
   onRowClicked(event: any) {
     this.selectDoctor(event.data);
   }
 
-  // ...keyboard users move with the arrow keys and press Enter (accessibility)
+  /**
+   * ...keyboard users move with the arrow keys and press Enter (accessibility)
+   */
   onCellKeyDown(event: any) {
     if ((event.event as KeyboardEvent).key == 'Enter') {
       this.selectDoctor(event.data);
     }
   }
 
-  // ===== opening the form =====
+  /**
+   * ===== opening the form =====
+   */
   startAdd() {
     this.selected = null;
     this.mode = 'add';
@@ -172,6 +217,7 @@ export class ManageDoctors {
     this.scrollTo('doctor-form');
   }
 
+  /** Start edit. */
   startEdit() {
     this.mode = 'edit';
     this.clearMessages();
@@ -187,23 +233,29 @@ export class ManageDoctors {
     this.scrollTo('doctor-form');
   }
 
+  /** Toggle day. */
   toggleDay(day: string) {
     this.selectedDays = this.selectedDays.includes(day)
       ? this.selectedDays.filter(d => d != day)
       : [...this.selectedDays, day];
   }
 
-  // ["Wed", "Mon"] -> ["Mon", "Wed"]
+  /**
+   * ["Wed", "Mon"] -> ["Mon", "Wed"]
+   */
   sortDays(days: string[]) {
     return this.weekDays.filter(day => days.includes(day));
   }
 
+  /** Is invalid. */
   isInvalid(control: string) {
     return this.doctorForm.controls[control].invalid &&
            this.doctorForm.controls[control].touched;
   }
 
-  // ===== saving =====
+  /**
+   * ===== saving =====
+   */
   save() {
     if (this.doctorForm.invalid) {
       this.doctorForm.markAllAsTouched();
@@ -235,7 +287,9 @@ export class ManageDoctors {
     }
   }
 
-  // DELETE
+  /**
+   * DELETE
+   */
   confirmDelete() {
     this.saving = true;
     this.telemedApi.deleteDoctor(this.selected._id).subscribe({
@@ -247,6 +301,7 @@ export class ManageDoctors {
     });
   }
 
+  /** Finished. */
   private finished(message: string) {
     this.saving = false;
     this.mode = '';
@@ -254,6 +309,7 @@ export class ManageDoctors {
     this.loadDoctors();            // refresh the grid from the database
   }
 
+  /** Failed. */
   private failed(error: any) {
     this.saving = false;
     // show the API's own message, e.g. "Doctor has 3 upcoming appointments..."
@@ -261,6 +317,7 @@ export class ManageDoctors {
                         'Sorry, something went wrong. Please try again.';
   }
 
+  /** Clear messages. */
   private clearMessages() {
     this.message = '';
     this.errorMessage = '';

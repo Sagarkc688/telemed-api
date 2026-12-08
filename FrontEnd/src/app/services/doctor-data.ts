@@ -1,32 +1,44 @@
 import { Injectable } from '@angular/core';
 
-// Display helpers for doctors: CSS classes, photos and text.
-// All doctor DATA comes from the API (TelemedApi) - this service only decides how it LOOKS.
+/**
+ * Display helpers for doctors: CSS classes, photos and text.
+ * All doctor DATA comes from the API (TelemedApi) - this service only decides how it LOOKS.
+ */
 @Injectable({ providedIn: 'root' })
 export class DoctorData {
 
-  // "Mental Health" -> "spec-mental-health" (the specialty chip style in styles.css)
+  /**
+   * "Mental Health" -> "spec-mental-health" (the specialty chip style in styles.css)
+   */
   specialtyClass(specialty: string) {
     return 'spec-' + specialty.toLowerCase().replace(/ /g, '-');
   }
 
-  // ["Tue", "Wed", "Mon"] -> "Mon, Tue, Wed" (week order)
+  /**
+   * ["Tue", "Wed", "Mon"] -> "Mon, Tue, Wed" (week order)
+   */
   sortDays(days: string[]) {
     const week = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     return week.filter(day => days.includes(day)).join(', ');
   }
 
-  // each doctor's photo: D101 -> "images/doctors/D101.jpg"
+  /**
+   * each doctor's photo: D101 -> "images/doctors/D101.jpg"
+   */
   doctorImage(doctorId: string) {
     return 'images/doctors/' + doctorId + '.jpg';
   }
 
-  // if a photo is missing (e.g. a new doctor added by admin), show a plain placeholder instead
+  /**
+   * if a photo is missing (e.g. a new doctor added by admin), show a plain placeholder instead
+   */
   useFallbackImage(event: Event) {
     (event.target as HTMLImageElement).src = 'images/avatar-placeholder.svg';
   }
 
-  // a short "About" paragraph built from the doctor's real data
+  /**
+   * a short "About" paragraph built from the doctor's real data
+   */
   doctorAbout(doctor: any) {
     const focus: any = {
       'General Practice': 'helps with everyday health problems, check-ups and long-term conditions',

@@ -4,7 +4,9 @@ import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
 import { Auth } from '../services/auth';
 
-// runs on EVERY HTTP request the app makes
+/**
+ * runs on EVERY HTTP request the app makes
+ */
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const auth = inject(Auth);
   const router = inject(Router);

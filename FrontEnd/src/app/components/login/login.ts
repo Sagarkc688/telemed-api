@@ -3,6 +3,9 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { Auth } from '../../services/auth';
 
+/**
+ * Log in page: Basic Auth login that stores the JWT and sends each role to its own start page.
+ */
 @Component({
   selector: 'app-login',
   imports: [ReactiveFormsModule, RouterModule],
@@ -10,21 +13,29 @@ import { Auth } from '../../services/auth';
   styleUrl: './login.css'
 })
 export class Login {
+  /** Login form. */
   loginForm = new FormGroup({
     username: new FormControl('', Validators.required),
     password: new FormControl('', Validators.required)
   });
 
+  /** Error message. */
   errorMessage: string = '';
+  /** Loading. */
   loading: boolean = false;
+  /** Show password. */
   showPassword: boolean = false;
+  /** Session expired. */
   sessionExpired: boolean = false;
+  /** Return url. */
   returnUrl: string = '/';
 
+  /** Angular injects the services this class uses. */
   constructor(private auth: Auth,
               private router: Router,
               private route: ActivatedRoute) {}
 
+  /** Angular lifecycle hook (ngOnInit). */
   ngOnInit() {
     const params = this.route.snapshot.queryParamMap;
     this.sessionExpired = params.get('expired') == 'true';
@@ -37,7 +48,9 @@ export class Login {
     // after login we send them to their OWN page instead (see startPage)
   }
 
-  // each role has its own "start page" after logging in
+  /**
+   * each role has its own "start page" after logging in
+   */
   startPage() {
     const role = this.auth.user()?.role;
     if (role == 'admin') {
@@ -49,11 +62,13 @@ export class Login {
     return '/appointments';       // patients: their appointments
   }
 
+  /** Is invalid. */
   isInvalid(field: string) {
     const control = this.loginForm.get(field);
     return !!control && control.invalid && control.touched;
   }
 
+  /** On submit. */
   onSubmit() {
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();

@@ -1,0 +1,2262 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>telemed-fe documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">telemed-fe documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  AdminDashboard</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/components/admin-dashboard/admin-dashboard.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Admin dashboard: tiles, monthly chart and rankings from the 5 analytics endpoints.</p>
+
+    </p>
+
+
+
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-admin-dashboard</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/common/DecimalPipe" target="_blank" >DecimalPipe</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/router/RouterModule" target="_blank" >RouterModule</a></code>
+</div>
+                        <div>        <code><a href="../directives/CountUp.html" target="_self" >CountUp</a></code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./admin-dashboard.css</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./admin-dashboard.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./admin-dashboard.css</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/DecimalPipe" target="_blank" >DecimalPipe</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterModule" target="_blank" >RouterModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../directives/CountUp.html" target="_self" >CountUp</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#errorMessage" >errorMessage</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#loading" >loading</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#medicines" >medicines</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#medicineSpecialty" >medicineSpecialty</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#monthly" >monthly</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#peak" >peak</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#ratings" >ratings</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#specialties" >specialties</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#symptoms" >symptoms</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#symptomSpecialty" >symptomSpecialty</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#averageRating" >averageRating</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#barWidth" >barWidth</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#busiestMonth" >busiestMonth</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#columnHeight" >columnHeight</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#loadMedicines" >loadMedicines</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#loadSymptoms" >loadSymptoms</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#monthLabel" >monthLabel</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#percentOf" >percentOf</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#totalOf" >totalOf</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(telemedApi: <a href="../injectables/TelemedApi.html" target="_self">TelemedApi</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/components/admin-dashboard/admin-dashboard.ts:41</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Angular injects the services this class uses.</p>
+</div>
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>telemedApi</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/TelemedApi.html" target="_self" >TelemedApi</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="averageRating"></a>
+                    <span class="name">
+                        <span ><b>averageRating</b></span>
+                        <a href="#averageRating"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>averageRating()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="92"
+                                    class="link-to-prism">src/app/components/admin-dashboard/admin-dashboard.ts:92</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Average rating.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="barWidth"></a>
+                    <span class="name">
+                        <span ><b>barWidth</b></span>
+                        <a href="#barWidth"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>barWidth(value: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, list: any[], field: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="102"
+                                    class="link-to-prism">src/app/components/admin-dashboard/admin-dashboard.ts:102</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>bar length as a % of the BIGGEST value in the list (so the biggest = 100%)</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>value</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>list</td>
+                                            <td>
+                                                        <code>any[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>field</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="busiestMonth"></a>
+                    <span class="name">
+                        <span ><b>busiestMonth</b></span>
+                        <a href="#busiestMonth"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>busiestMonth()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="127"
+                                    class="link-to-prism">src/app/components/admin-dashboard/admin-dashboard.ts:127</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>the month with the most consultations</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="columnHeight"></a>
+                    <span class="name">
+                        <span ><b>columnHeight</b></span>
+                        <a href="#columnHeight"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>columnHeight(value: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="137"
+                                    class="link-to-prism">src/app/components/admin-dashboard/admin-dashboard.ts:137</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>bar HEIGHT for the monthly chart: % of the biggest month</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>value</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadMedicines"></a>
+                    <span class="name">
+                        <span ><b>loadMedicines</b></span>
+                        <a href="#loadMedicines"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadMedicines()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="78"
+                                    class="link-to-prism">src/app/components/admin-dashboard/admin-dashboard.ts:78</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Load medicines.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadSymptoms"></a>
+                    <span class="name">
+                        <span ><b>loadSymptoms</b></span>
+                        <a href="#loadSymptoms"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadSymptoms()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="72"
+                                    class="link-to-prism">src/app/components/admin-dashboard/admin-dashboard.ts:72</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Load symptoms.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="monthLabel"></a>
+                    <span class="name">
+                        <span ><b>monthLabel</b></span>
+                        <a href="#monthLabel"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>monthLabel(month: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="112"
+                                    class="link-to-prism">src/app/components/admin-dashboard/admin-dashboard.ts:112</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>&quot;2026-03&quot; -&gt; &quot;Mar&quot;</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>month</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="47"
+                                    class="link-to-prism">src/app/components/admin-dashboard/admin-dashboard.ts:47</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Angular lifecycle hook (ngOnInit).</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="percentOf"></a>
+                    <span class="name">
+                        <span ><b>percentOf</b></span>
+                        <a href="#percentOf"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>percentOf(field: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="119"
+                                    class="link-to-prism">src/app/components/admin-dashboard/admin-dashboard.ts:119</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>part of the total as a whole %, e.g. completed 197 of 302 -&gt; 65</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>field</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="totalOf"></a>
+                    <span class="name">
+                        <span ><b>totalOf</b></span>
+                        <a href="#totalOf"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>totalOf(field: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="87"
+                                    class="link-to-prism">src/app/components/admin-dashboard/admin-dashboard.ts:87</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>===== numbers for the tiles =====
+reduce = add up one field across the whole list</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>field</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="errorMessage"></a>
+                    <span class="name">
+                        <span ><b>errorMessage</b></span>
+                        <a href="#errorMessage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/components/admin-dashboard/admin-dashboard.ts:41</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Error message.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loading"></a>
+                    <span class="name">
+                        <span ><b>loading</b></span>
+                        <a href="#loading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/components/admin-dashboard/admin-dashboard.ts:39</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Loading.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="medicines"></a>
+                    <span class="name">
+                        <span ><b>medicines</b></span>
+                        <a href="#medicines"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/components/admin-dashboard/admin-dashboard.ts:31</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Medicines.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="medicineSpecialty"></a>
+                    <span class="name">
+                        <span ><b>medicineSpecialty</b></span>
+                        <a href="#medicineSpecialty"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/components/admin-dashboard/admin-dashboard.ts:36</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Medicine specialty.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="monthly"></a>
+                    <span class="name">
+                        <span ><b>monthly</b></span>
+                        <a href="#monthly"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/app/components/admin-dashboard/admin-dashboard.ts:23</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Monthly.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="peak"></a>
+                    <span class="name">
+                        <span ><b>peak</b></span>
+                        <a href="#peak"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{ busiest_days: [], busiest_time_slots: [] }</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/components/admin-dashboard/admin-dashboard.ts:27</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Peak.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ratings"></a>
+                    <span class="name">
+                        <span ><b>ratings</b></span>
+                        <a href="#ratings"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/components/admin-dashboard/admin-dashboard.ts:25</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Ratings.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="specialties"></a>
+                    <span class="name">
+                        <span ><b>specialties</b></span>
+                        <a href="#specialties"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[&#x27;General Practice&#x27;, &#x27;Dermatology&#x27;, &#x27;Cardiology&#x27;,
+                 &#x27;Paediatrics&#x27;, &#x27;Mental Health&#x27;, &#x27;Respiratory&#x27;]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/components/admin-dashboard/admin-dashboard.ts:19</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Specialties.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="symptoms"></a>
+                    <span class="name">
+                        <span ><b>symptoms</b></span>
+                        <a href="#symptoms"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/components/admin-dashboard/admin-dashboard.ts:29</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Symptoms.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="symptomSpecialty"></a>
+                    <span class="name">
+                        <span ><b>symptomSpecialty</b></span>
+                        <a href="#symptomSpecialty"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/components/admin-dashboard/admin-dashboard.ts:34</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Symptom specialty.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component } from &#x27;@angular/core&#x27;;
+import { DecimalPipe } from &#x27;@angular/common&#x27;;
+import { RouterModule } from &#x27;@angular/router&#x27;;
+import { forkJoin } from &#x27;rxjs&#x27;;
+import { TelemedApi } from &#x27;../../services/telemed-api&#x27;;
+import { CountUp } from &#x27;../../directives/count-up&#x27;;
+
+/**
+ * Admin dashboard: tiles, monthly chart and rankings from the 5 analytics endpoints.
+ */
+@Component({
+  selector: &#x27;app-admin-dashboard&#x27;,
+  imports: [DecimalPipe, RouterModule, CountUp],
+  templateUrl: &#x27;./admin-dashboard.html&#x27;,
+  styleUrl: &#x27;./admin-dashboard.css&#x27;
+})
+export class AdminDashboard {
+  /** Specialties. */
+  specialties &#x3D; [&#x27;General Practice&#x27;, &#x27;Dermatology&#x27;, &#x27;Cardiology&#x27;,
+                 &#x27;Paediatrics&#x27;, &#x27;Mental Health&#x27;, &#x27;Respiratory&#x27;];
+
+  /** Monthly. */
+  monthly: any[] &#x3D; [];
+  /** Ratings. */
+  ratings: any[] &#x3D; [];
+  /** Peak. */
+  peak: any &#x3D; { busiest_days: [], busiest_time_slots: [] };
+  /** Symptoms. */
+  symptoms: any[] &#x3D; [];
+  /** Medicines. */
+  medicines: any[] &#x3D; [];
+
+  /** Symptom specialty. */
+  symptomSpecialty: string &#x3D; &#x27;&#x27;;
+  /** Medicine specialty. */
+  medicineSpecialty: string &#x3D; &#x27;&#x27;;
+
+  /** Loading. */
+  loading: boolean &#x3D; true;
+  /** Error message. */
+  errorMessage: string &#x3D; &#x27;&#x27;;
+
+  /** Angular injects the services this class uses. */
+  constructor(private telemedApi: TelemedApi) {}
+
+  /** Angular lifecycle hook (ngOnInit). */
+  ngOnInit() {
+    // forkJoin &#x3D; send 3 requests AT THE SAME TIME and wait until all 3 have answered
+    forkJoin({
+      monthly: this.telemedApi.getMonthly(),
+      ratings: this.telemedApi.getDoctorRatings(),
+      peak: this.telemedApi.getPeakTimes()
+    }).subscribe({
+      next: (result) &#x3D;&gt; {
+        this.monthly &#x3D; result.monthly;
+        this.ratings &#x3D; result.ratings;
+        this.peak &#x3D; result.peak;
+        this.loading &#x3D; false;
+      },
+      error: () &#x3D;&gt; {
+        this.errorMessage &#x3D; &quot;Sorry, we couldn&#x27;t load the dashboard. Please check the API is running.&quot;;
+        this.loading &#x3D; false;
+      }
+    });
+
+    // these two have their own filters, so they load separately
+    this.loadSymptoms();
+    this.loadMedicines();
+  }
+
+  /** Load symptoms. */
+  loadSymptoms() {
+    this.telemedApi.getTopSymptoms(this.symptomSpecialty)
+      .subscribe(data &#x3D;&gt; this.symptoms &#x3D; data);
+  }
+
+  /** Load medicines. */
+  loadMedicines() {
+    this.telemedApi.getTopMedicines(this.medicineSpecialty)
+      .subscribe(data &#x3D;&gt; this.medicines &#x3D; data);
+  }
+
+  /**
+   * &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; numbers for the tiles &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+   * reduce &#x3D; add up one field across the whole list
+   */
+  totalOf(field: string) {
+    return this.monthly.reduce((sum, month) &#x3D;&gt; sum + month[field], 0);
+  }
+
+  /** Average rating. */
+  averageRating() {
+    if (this.ratings.length &#x3D;&#x3D; 0) {
+      return 0;
+    }
+    return this.ratings.reduce((sum, r) &#x3D;&gt; sum + r.average_rating, 0) / this.ratings.length;
+  }
+
+  /**
+   * bar length as a % of the BIGGEST value in the list (so the biggest &#x3D; 100%)
+   */
+  barWidth(value: number, list: any[], field: string) {
+    const biggest &#x3D; Math.max(...list.map(item &#x3D;&gt; item[field]));
+    return biggest ? (value / biggest) * 100 : 0;
+  }
+
+  // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; helpers for the new layout &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+
+  /**
+   * &quot;2026-03&quot; -&gt; &quot;Mar&quot;
+   */
+  monthLabel(month: string) {
+    return new Date(month + &#x27;-01&#x27;).toLocaleString(&#x27;en-GB&#x27;, { month: &#x27;short&#x27; });
+  }
+
+  /**
+   * part of the total as a whole %, e.g. completed 197 of 302 -&gt; 65
+   */
+  percentOf(field: string) {
+    const total &#x3D; this.totalOf(&#x27;total&#x27;);
+    return total ? Math.round(this.totalOf(field) / total * 100) : 0;
+  }
+
+  /**
+   * the month with the most consultations
+   */
+  busiestMonth() {
+    if (this.monthly.length &#x3D;&#x3D; 0) {
+      return null;
+    }
+    return this.monthly.reduce((best, month) &#x3D;&gt; month.total &gt; best.total ? month : best);
+  }
+
+  /**
+   * bar HEIGHT for the monthly chart: % of the biggest month
+   */
+  columnHeight(value: number) {
+    return this.barWidth(value, this.monthly, &#x27;total&#x27;);
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;section class&#x3D;&quot;container py-4&quot;&gt;
+
+  &lt;!-- HEADER --&gt;
+  &lt;header class&#x3D;&quot;page-header&quot;&gt;
+    &lt;div&gt;
+      &lt;span class&#x3D;&quot;role-chip&quot;&gt;&lt;i class&#x3D;&quot;bi bi-shield-lock&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt; Admin&lt;/span&gt;
+      &lt;h1&gt;Admin dashboard&lt;/h1&gt;
+      &lt;p&gt;Live figures from every consultation in the database.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;d-flex flex-wrap gap-2&quot;&gt;
+      &lt;a routerLink&#x3D;&quot;/appointments&quot; class&#x3D;&quot;btn btn-outline-tm&quot;&gt;
+        &lt;i class&#x3D;&quot;bi bi-calendar2-week&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt; All appointments
+      &lt;/a&gt;
+      &lt;a routerLink&#x3D;&quot;/admin/doctors&quot; class&#x3D;&quot;btn btn-tm&quot;&gt;
+        &lt;i class&#x3D;&quot;bi bi-person-gear&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt; Manage doctors
+      &lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  @if (loading) {
+    &lt;p role&#x3D;&quot;status&quot;&gt;
+      &lt;span class&#x3D;&quot;spinner-border spinner-border-sm me-2&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/span&gt; Loading dashboard…
+    &lt;/p&gt;
+  } @else if (errorMessage) {
+    &lt;div class&#x3D;&quot;alert alert-danger&quot; role&#x3D;&quot;alert&quot;&gt;{{ errorMessage }}&lt;/div&gt;
+  } @else {
+
+    &lt;!-- &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; 4 NUMBER TILES (icon + number + label + a short extra line) &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; --&gt;
+    &lt;div class&#x3D;&quot;row g-4 mb-4&quot;&gt;
+      &lt;div class&#x3D;&quot;col-sm-6 col-xl-3 stagger-in&quot; style&#x3D;&quot;--i: 0&quot;&gt;
+        &lt;div class&#x3D;&quot;tile lift tile-total&quot;&gt;
+          &lt;div class&#x3D;&quot;tile-top&quot;&gt;
+            &lt;span class&#x3D;&quot;tile-label&quot;&gt;Consultations&lt;/span&gt;
+            &lt;span class&#x3D;&quot;tile-icon&quot;&gt;&lt;i class&#x3D;&quot;bi bi-clipboard2-pulse&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;span class&#x3D;&quot;tile-number&quot; [appCountUp]&#x3D;&quot;totalOf(&#x27;total&#x27;)&quot;&gt;&lt;/span&gt;
+          &lt;span class&#x3D;&quot;tile-extra&quot;&gt;{{ monthly.length }} months of data&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class&#x3D;&quot;col-sm-6 col-xl-3 stagger-in&quot; style&#x3D;&quot;--i: 1&quot;&gt;
+        &lt;div class&#x3D;&quot;tile lift tile-done&quot;&gt;
+          &lt;div class&#x3D;&quot;tile-top&quot;&gt;
+            &lt;span class&#x3D;&quot;tile-label&quot;&gt;Completed&lt;/span&gt;
+            &lt;span class&#x3D;&quot;tile-icon&quot;&gt;&lt;i class&#x3D;&quot;bi bi-check2-circle&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;span class&#x3D;&quot;tile-number&quot; [appCountUp]&#x3D;&quot;totalOf(&#x27;completed&#x27;)&quot;&gt;&lt;/span&gt;
+          &lt;span class&#x3D;&quot;tile-extra&quot;&gt;&lt;strong&gt;{{ percentOf(&#x27;completed&#x27;) }}%&lt;/strong&gt; of all consultations&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class&#x3D;&quot;col-sm-6 col-xl-3 stagger-in&quot; style&#x3D;&quot;--i: 2&quot;&gt;
+        &lt;div class&#x3D;&quot;tile lift tile-cancel&quot;&gt;
+          &lt;div class&#x3D;&quot;tile-top&quot;&gt;
+            &lt;span class&#x3D;&quot;tile-label&quot;&gt;Cancelled&lt;/span&gt;
+            &lt;span class&#x3D;&quot;tile-icon&quot;&gt;&lt;i class&#x3D;&quot;bi bi-x-circle&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;span class&#x3D;&quot;tile-number&quot; [appCountUp]&#x3D;&quot;totalOf(&#x27;cancelled&#x27;)&quot;&gt;&lt;/span&gt;
+          &lt;span class&#x3D;&quot;tile-extra&quot;&gt;&lt;strong&gt;{{ percentOf(&#x27;cancelled&#x27;) }}%&lt;/strong&gt; cancellation rate&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class&#x3D;&quot;col-sm-6 col-xl-3 stagger-in&quot; style&#x3D;&quot;--i: 3&quot;&gt;
+        &lt;div class&#x3D;&quot;tile lift tile-rating&quot;&gt;
+          &lt;div class&#x3D;&quot;tile-top&quot;&gt;
+            &lt;span class&#x3D;&quot;tile-label&quot;&gt;Average doctor rating&lt;/span&gt;
+            &lt;span class&#x3D;&quot;tile-icon&quot;&gt;&lt;i class&#x3D;&quot;bi bi-star-fill&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;span class&#x3D;&quot;tile-number&quot;&gt;{{ averageRating() | number: &#x27;1.1-1&#x27; }}&lt;small&gt; / 5&lt;/small&gt;&lt;/span&gt;
+          &lt;span class&#x3D;&quot;tile-extra&quot;&gt;from {{ ratings.length }} rated doctors&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class&#x3D;&quot;row g-4&quot;&gt;
+
+      &lt;!-- &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; MONTHLY COLUMN CHART &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; --&gt;
+      &lt;div class&#x3D;&quot;col-xl-8&quot;&gt;
+        &lt;section class&#x3D;&quot;panel h-100&quot; aria-labelledby&#x3D;&quot;monthly-title&quot;&gt;
+          &lt;div class&#x3D;&quot;panel-head&quot;&gt;
+            &lt;div&gt;
+              &lt;h2 id&#x3D;&quot;monthly-title&quot; class&#x3D;&quot;panel-title mb-1&quot;&gt;
+                &lt;i class&#x3D;&quot;bi bi-bar-chart&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt; Consultations per month
+              &lt;/h2&gt;
+              @if (busiestMonth(); as best) {
+                &lt;p class&#x3D;&quot;panel-sub&quot;&gt;Busiest month: &lt;strong&gt;{{ monthLabel(best.month) }} {{ best.month.substring(0, 4) }}&lt;/strong&gt; with {{ best.total }}&lt;/p&gt;
+              }
+            &lt;/div&gt;
+            &lt;!-- legend: colour AND words --&gt;
+            &lt;ul class&#x3D;&quot;legend&quot; aria-hidden&#x3D;&quot;true&quot;&gt;
+              &lt;li&gt;&lt;span class&#x3D;&quot;key key-done&quot;&gt;&lt;/span&gt; Completed&lt;/li&gt;
+              &lt;li&gt;&lt;span class&#x3D;&quot;key key-other&quot;&gt;&lt;/span&gt; Booked / pending&lt;/li&gt;
+              &lt;li&gt;&lt;span class&#x3D;&quot;key key-cancel&quot;&gt;&lt;/span&gt; Cancelled&lt;/li&gt;
+            &lt;/ul&gt;
+          &lt;/div&gt;
+
+          &lt;!-- the chart is a picture for sighted users; screen readers get the table below --&gt;
+          &lt;div class&#x3D;&quot;month-chart&quot; aria-hidden&#x3D;&quot;true&quot;&gt;
+            @for (m of monthly; track m.month; let i &#x3D; $index) {
+              &lt;div class&#x3D;&quot;month&quot; [title]&#x3D;&quot;monthLabel(m.month) + &#x27;: &#x27; + m.total + &#x27; total, &#x27; + m.completed + &#x27; completed, &#x27; + m.cancelled + &#x27; cancelled&#x27;&quot;&gt;
+                &lt;span class&#x3D;&quot;month-value&quot;&gt;{{ m.total }}&lt;/span&gt;
+                &lt;div class&#x3D;&quot;month-track&quot;&gt;
+                  &lt;div class&#x3D;&quot;month-bar grow-up&quot; [style.height.%]&#x3D;&quot;columnHeight(m.total)&quot; [style.--i]&#x3D;&quot;i&quot;&gt;
+                    &lt;span class&#x3D;&quot;seg seg-cancel&quot; [style.flex-grow]&#x3D;&quot;m.cancelled&quot;&gt;&lt;/span&gt;
+                    &lt;span class&#x3D;&quot;seg seg-other&quot; [style.flex-grow]&#x3D;&quot;m.total - m.completed - m.cancelled&quot;&gt;&lt;/span&gt;
+                    &lt;span class&#x3D;&quot;seg seg-done&quot; [style.flex-grow]&#x3D;&quot;m.completed&quot;&gt;&lt;/span&gt;
+                  &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;span class&#x3D;&quot;month-label&quot;&gt;{{ monthLabel(m.month) }}&lt;/span&gt;
+              &lt;/div&gt;
+            }
+          &lt;/div&gt;
+
+          &lt;details class&#x3D;&quot;table-toggle&quot;&gt;
+            &lt;summary&gt;Show the numbers as a table&lt;/summary&gt;
+            &lt;div class&#x3D;&quot;table-responsive mt-2&quot;&gt;
+              &lt;table class&#x3D;&quot;table table-sm align-middle mb-0 dash-table&quot;&gt;
+                &lt;thead&gt;
+                  &lt;tr&gt;&lt;th scope&#x3D;&quot;col&quot;&gt;Month&lt;/th&gt;&lt;th scope&#x3D;&quot;col&quot;&gt;Total&lt;/th&gt;
+                      &lt;th scope&#x3D;&quot;col&quot;&gt;Completed&lt;/th&gt;&lt;th scope&#x3D;&quot;col&quot;&gt;Cancelled&lt;/th&gt;&lt;/tr&gt;
+                &lt;/thead&gt;
+                &lt;tbody&gt;
+                  @for (m of monthly; track m.month) {
+                    &lt;tr&gt;&lt;td&gt;{{ m.month }}&lt;/td&gt;&lt;td&gt;{{ m.total }}&lt;/td&gt;&lt;td&gt;{{ m.completed }}&lt;/td&gt;&lt;td&gt;{{ m.cancelled }}&lt;/td&gt;&lt;/tr&gt;
+                  }
+                &lt;/tbody&gt;
+              &lt;/table&gt;
+            &lt;/div&gt;
+          &lt;/details&gt;
+        &lt;/section&gt;
+      &lt;/div&gt;
+
+      &lt;!-- &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; BUSIEST DAYS &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; --&gt;
+      &lt;div class&#x3D;&quot;col-xl-4&quot;&gt;
+        &lt;section class&#x3D;&quot;panel h-100&quot; aria-labelledby&#x3D;&quot;days-title&quot;&gt;
+          &lt;h2 id&#x3D;&quot;days-title&quot; class&#x3D;&quot;panel-title&quot;&gt;&lt;i class&#x3D;&quot;bi bi-calendar3&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt; Busiest days&lt;/h2&gt;
+          &lt;ul class&#x3D;&quot;bar-list&quot;&gt;
+            @for (d of peak.busiest_days; track d.day; let i &#x3D; $index) {
+              &lt;li&gt;
+                &lt;div class&#x3D;&quot;bar-row&quot;&gt;
+                  &lt;span&gt;@if (i &#x3D;&#x3D; 0) { &lt;span class&#x3D;&quot;top-badge&quot;&gt;Top&lt;/span&gt; } {{ d.day }}&lt;/span&gt;
+                  &lt;strong&gt;{{ d.bookings }}&lt;/strong&gt;
+                &lt;/div&gt;
+                &lt;div class&#x3D;&quot;bar&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;span [style.width.%]&#x3D;&quot;barWidth(d.bookings, peak.busiest_days, &#x27;bookings&#x27;)&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+              &lt;/li&gt;
+            }
+          &lt;/ul&gt;
+        &lt;/section&gt;
+      &lt;/div&gt;
+
+      &lt;!-- &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; BUSIEST TIME SLOTS &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; --&gt;
+      &lt;div class&#x3D;&quot;col-lg-4&quot;&gt;
+        &lt;section class&#x3D;&quot;panel h-100&quot; aria-labelledby&#x3D;&quot;slots-title&quot;&gt;
+          &lt;h2 id&#x3D;&quot;slots-title&quot; class&#x3D;&quot;panel-title&quot;&gt;&lt;i class&#x3D;&quot;bi bi-clock&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt; Busiest time slots&lt;/h2&gt;
+          &lt;ul class&#x3D;&quot;bar-list&quot;&gt;
+            @for (t of peak.busiest_time_slots; track t.time_slot; let i &#x3D; $index) {
+              &lt;li&gt;
+                &lt;div class&#x3D;&quot;bar-row&quot;&gt;
+                  &lt;span&gt;@if (i &#x3D;&#x3D; 0) { &lt;span class&#x3D;&quot;top-badge&quot;&gt;Top&lt;/span&gt; } {{ t.time_slot }}&lt;/span&gt;
+                  &lt;strong&gt;{{ t.bookings }}&lt;/strong&gt;
+                &lt;/div&gt;
+                &lt;div class&#x3D;&quot;bar&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;span [style.width.%]&#x3D;&quot;barWidth(t.bookings, peak.busiest_time_slots, &#x27;bookings&#x27;)&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+              &lt;/li&gt;
+            }
+          &lt;/ul&gt;
+        &lt;/section&gt;
+      &lt;/div&gt;
+
+      &lt;!-- &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; TOP SYMPTOMS (with filter) &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; --&gt;
+      &lt;div class&#x3D;&quot;col-lg-4&quot;&gt;
+        &lt;section class&#x3D;&quot;panel h-100&quot; aria-labelledby&#x3D;&quot;symptoms-title&quot;&gt;
+          &lt;div class&#x3D;&quot;panel-head mb-3&quot;&gt;
+            &lt;h2 id&#x3D;&quot;symptoms-title&quot; class&#x3D;&quot;panel-title m-0&quot;&gt;&lt;i class&#x3D;&quot;bi bi-thermometer-half&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt; Top symptoms&lt;/h2&gt;
+            &lt;label for&#x3D;&quot;symptom-spec&quot; class&#x3D;&quot;visually-hidden&quot;&gt;Filter symptoms by specialty&lt;/label&gt;
+            &lt;select id&#x3D;&quot;symptom-spec&quot; class&#x3D;&quot;form-select form-select-sm w-auto&quot; #symptomSelect
+                    (change)&#x3D;&quot;symptomSpecialty &#x3D; symptomSelect.value; loadSymptoms()&quot;&gt;
+              &lt;option value&#x3D;&quot;&quot;&gt;All specialties&lt;/option&gt;
+              @for (s of specialties; track s) { &lt;option [value]&#x3D;&quot;s&quot;&gt;{{ s }}&lt;/option&gt; }
+            &lt;/select&gt;
+          &lt;/div&gt;
+          @if (symptoms.length &#x3D;&#x3D; 0) {
+            &lt;p class&#x3D;&quot;empty&quot;&gt;No symptoms recorded for this specialty yet.&lt;/p&gt;
+          }
+          &lt;ol class&#x3D;&quot;rank-list&quot;&gt;
+            @for (s of symptoms; track s.symptom; let i &#x3D; $index) {
+              &lt;li&gt;
+                &lt;span class&#x3D;&quot;rank&quot; aria-hidden&#x3D;&quot;true&quot;&gt;{{ i + 1 }}&lt;/span&gt;
+                &lt;div class&#x3D;&quot;flex-grow-1&quot;&gt;
+                  &lt;div class&#x3D;&quot;bar-row&quot;&gt;
+                    &lt;span class&#x3D;&quot;fw-semibold&quot;&gt;{{ s.symptom }}&lt;/span&gt;
+                    &lt;strong&gt;{{ s.count }}&lt;/strong&gt;
+                  &lt;/div&gt;
+                  &lt;span class&#x3D;&quot;rank-note&quot;&gt;Average severity {{ s.average_severity }}/10&lt;/span&gt;
+                &lt;/div&gt;
+              &lt;/li&gt;
+            }
+          &lt;/ol&gt;
+        &lt;/section&gt;
+      &lt;/div&gt;
+
+      &lt;!-- &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; TOP MEDICINES (with filter) &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; --&gt;
+      &lt;div class&#x3D;&quot;col-lg-4&quot;&gt;
+        &lt;section class&#x3D;&quot;panel h-100&quot; aria-labelledby&#x3D;&quot;medicines-title&quot;&gt;
+          &lt;div class&#x3D;&quot;panel-head mb-3&quot;&gt;
+            &lt;h2 id&#x3D;&quot;medicines-title&quot; class&#x3D;&quot;panel-title m-0&quot;&gt;&lt;i class&#x3D;&quot;bi bi-capsule&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt; Top medicines&lt;/h2&gt;
+            &lt;label for&#x3D;&quot;medicine-spec&quot; class&#x3D;&quot;visually-hidden&quot;&gt;Filter medicines by specialty&lt;/label&gt;
+            &lt;select id&#x3D;&quot;medicine-spec&quot; class&#x3D;&quot;form-select form-select-sm w-auto&quot; #medicineSelect
+                    (change)&#x3D;&quot;medicineSpecialty &#x3D; medicineSelect.value; loadMedicines()&quot;&gt;
+              &lt;option value&#x3D;&quot;&quot;&gt;All specialties&lt;/option&gt;
+              @for (s of specialties; track s) { &lt;option [value]&#x3D;&quot;s&quot;&gt;{{ s }}&lt;/option&gt; }
+            &lt;/select&gt;
+          &lt;/div&gt;
+          @if (medicines.length &#x3D;&#x3D; 0) {
+            &lt;p class&#x3D;&quot;empty&quot;&gt;No prescriptions for this specialty yet.&lt;/p&gt;
+          }
+          &lt;ol class&#x3D;&quot;rank-list&quot;&gt;
+            @for (m of medicines; track m.medicine; let i &#x3D; $index) {
+              &lt;li&gt;
+                &lt;span class&#x3D;&quot;rank&quot; aria-hidden&#x3D;&quot;true&quot;&gt;{{ i + 1 }}&lt;/span&gt;
+                &lt;div class&#x3D;&quot;flex-grow-1&quot;&gt;
+                  &lt;div class&#x3D;&quot;bar-row&quot;&gt;
+                    &lt;span class&#x3D;&quot;fw-semibold&quot;&gt;{{ m.medicine }}&lt;/span&gt;
+                    &lt;strong&gt;{{ m.times_prescribed }}×&lt;/strong&gt;
+                  &lt;/div&gt;
+                  &lt;span class&#x3D;&quot;rank-note&quot;&gt;Average {{ m.average_days }} days&lt;/span&gt;
+                &lt;/div&gt;
+              &lt;/li&gt;
+            }
+          &lt;/ol&gt;
+        &lt;/section&gt;
+      &lt;/div&gt;
+
+      &lt;!-- &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; DOCTOR RATINGS &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; --&gt;
+      &lt;div class&#x3D;&quot;col-12&quot;&gt;
+        &lt;section class&#x3D;&quot;panel&quot; aria-labelledby&#x3D;&quot;ratings-title&quot;&gt;
+          &lt;h2 id&#x3D;&quot;ratings-title&quot; class&#x3D;&quot;panel-title&quot;&gt;&lt;i class&#x3D;&quot;bi bi-award&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt; Doctor ratings&lt;/h2&gt;
+          &lt;div class&#x3D;&quot;table-responsive&quot;&gt;
+            &lt;table class&#x3D;&quot;table align-middle mb-0 dash-table&quot;&gt;
+              &lt;thead&gt;
+                &lt;tr&gt;&lt;th scope&#x3D;&quot;col&quot;&gt;Doctor&lt;/th&gt;&lt;th scope&#x3D;&quot;col&quot;&gt;Specialty&lt;/th&gt;
+                    &lt;th scope&#x3D;&quot;col&quot;&gt;Average rating&lt;/th&gt;&lt;th scope&#x3D;&quot;col&quot;&gt;Rated consultations&lt;/th&gt;&lt;/tr&gt;
+              &lt;/thead&gt;
+              &lt;tbody&gt;
+                @for (r of ratings; track r.doctor_id) {
+                  &lt;tr&gt;
+                    &lt;td&gt;
+                      &lt;div class&#x3D;&quot;d-flex align-items-center gap-2&quot;&gt;
+                        &lt;img [src]&#x3D;&quot;&#x27;images/doctors/&#x27; + r.doctor_id + &#x27;.jpg&#x27;&quot; class&#x3D;&quot;rating-photo&quot; alt&#x3D;&quot;&quot;
+                             width&#x3D;&quot;40&quot; height&#x3D;&quot;40&quot;
+                             (error)&#x3D;&quot;$any($event.target).src &#x3D; &#x27;images/avatar-placeholder.svg&#x27;&quot;&gt;
+                        &lt;span&gt;&lt;span class&#x3D;&quot;fw-semibold&quot;&gt;{{ r.name }}&lt;/span&gt; &lt;span class&#x3D;&quot;text-muted small&quot;&gt;({{ r.doctor_id }})&lt;/span&gt;&lt;/span&gt;
+                      &lt;/div&gt;
+                    &lt;/td&gt;
+                    &lt;td&gt;&lt;span class&#x3D;&quot;badge spec-chip&quot;&gt;{{ r.specialty }}&lt;/span&gt;&lt;/td&gt;
+                    &lt;td&gt;
+                      &lt;span class&#x3D;&quot;stars&quot; aria-hidden&#x3D;&quot;true&quot;&gt;
+                        &lt;span class&#x3D;&quot;stars-fill&quot; [style.width.%]&#x3D;&quot;r.average_rating * 20&quot;&gt;★★★★★&lt;/span&gt;★★★★★
+                      &lt;/span&gt;
+                      &lt;strong&gt;{{ r.average_rating }}&lt;/strong&gt; / 5
+                    &lt;/td&gt;
+                    &lt;td&gt;{{ r.total_consultations }}&lt;/td&gt;
+                  &lt;/tr&gt;
+                }
+              &lt;/tbody&gt;
+            &lt;/table&gt;
+          &lt;/div&gt;
+        &lt;/section&gt;
+      &lt;/div&gt;
+
+    &lt;/div&gt;
+  }
+&lt;/section&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./admin-dashboard.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">/* &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; number tiles &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; */
+.tile {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 22px 24px;
+  background: white;
+  border: 1px solid var(--tm-border);
+  border-radius: 18px;
+  border-top: 4px solid var(--tile);
+  box-shadow: var(--tm-shadow);
+}
+/* each tile has its own colour (the label still says what it is) */
+.tile-total  { --tile: #1f5c57; --tile-soft: #e3f2ef; }
+.tile-done   { --tile: #166534; --tile-soft: #dcfce7; }
+.tile-cancel { --tile: #b91c1c; --tile-soft: #fdecec; }
+.tile-rating { --tile: #b45309; --tile-soft: #fff4db; }
+
+.tile-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.tile-label {
+  color: var(--tm-muted);
+  font-weight: 600;
+}
+.tile-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--tile-soft);
+  color: var(--tile);
+  font-size: 1.3rem;
+}
+.tile-number {
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--tm-text);
+}
+.tile-number small {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--tm-muted);
+}
+.tile-extra {
+  margin-top: 6px;
+  color: var(--tm-muted);
+  font-size: 0.9rem;
+}
+.tile-extra strong {
+  color: var(--tile);
+}
+
+/* &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; panels &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; */
+.panel {
+  border-radius: 18px;
+}
+.panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.panel-title {
+  font-size: 1.1rem;
+}
+.panel-sub {
+  margin: 0;
+  color: var(--tm-muted);
+  font-size: 0.9rem;
+}
+
+/* legend: a coloured square + the word */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--tm-muted);
+  font-size: 0.85rem;
+}
+.key {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  border-radius: 3px;
+  vertical-align: -1px;
+}
+.key-done,   .seg-done   { background: #1f5c57; }
+.key-other,  .seg-other  { background: #8cc5bc; }
+.key-cancel, .seg-cancel { background: #d1d5db; }
+
+/* &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; monthly column chart &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; */
+.month-chart {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  height: 300px;
+  margin-top: 24px;
+  padding-bottom: 4px;
+  /* faint guide lines behind the columns */
+  background: repeating-linear-gradient(to top, transparent 0 59px, #eef2f1 59px 60px);
+}
+.month {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+.month-value {
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--tm-text);
+}
+.month-track {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  max-width: 44px;
+}
+.month-bar {
+  display: flex;
+  flex-direction: column;      /* cancelled on top, then booked, completed at the bottom */
+  width: 100%;
+  overflow: hidden;
+  border-radius: 8px 8px 4px 4px;
+}
+.seg {
+  display: block;
+  min-height: 0;
+}
+.month-label {
+  margin-top: 8px;
+  color: var(--tm-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.month:hover .month-bar {
+  filter: brightness(1.08);
+}
+
+.table-toggle {
+  margin-top: 20px;
+  font-size: 0.9rem;
+}
+.table-toggle summary {
+  color: var(--tm-primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; horizontal bars &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; */
+.bar-list {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.bar {
+  height: 10px;
+  margin-top: 6px;
+  border-radius: 999px;
+  background: #e8efed;
+  overflow: hidden;
+}
+.bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1f5c57, #3d8f86);
+}
+.top-badge {
+  margin-right: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--tm-amber);
+  color: var(--tm-footer);       /* 7.9:1 */
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; numbered ranking lists &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; */
+.rank-list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rank-list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+.rank-list li:hover {
+  background: var(--tm-light);
+}
+.rank {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--tm-mint);
+  color: var(--tm-brand);
+  font-weight: 700;
+}
+.rank-list li:first-child .rank {
+  background: var(--tm-brand);
+  color: white;
+}
+.rank-note {
+  color: var(--tm-muted);
+  font-size: 0.85rem;
+}
+
+/* &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; tables &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; */
+.dash-table th {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--tm-muted);
+}
+.dash-table td {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.rating-photo {
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 2px 6px rgba(16, 40, 38, 0.2);
+}
+/* stars: grey stars underneath, gold stars on top cut to the right width */
+.stars {
+  position: relative;
+  display: inline-block;
+  margin-right: 6px;
+  color: #d1d5db;
+  letter-spacing: 2px;
+}
+.stars-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  color: #f59e0b;
+}
+
+.empty {
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--tm-mint);
+  color: #374151;
+  text-align: center;
+}
+
+/* phones: thinner columns, hide the numbers above them */
+@media (max-width: 575px) {
+  .month-chart {
+    gap: 4px;
+    height: 220px;
+  }
+  .month-value {
+    display: none;
+  }
+  .month-label {
+    font-size: 0.7rem;
+  }
+}
+
+/* &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; motion (off for &quot;reduce motion&quot; users) &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; */
+@media (prefers-reduced-motion: no-preference) {
+  /* columns grow up from the bottom, one after another */
+  @keyframes growUp {
+    from { transform: scaleY(0); }
+    to   { transform: scaleY(1); }
+  }
+  .grow-up {
+    transform-origin: bottom;
+    animation: growUp 600ms ease-out both;
+    animation-delay: calc(var(--i, 0) * 50ms);
+  }
+  @keyframes growRight {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+  .bar span {
+    transform-origin: left;
+    animation: growRight 700ms ease-out both;
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><section class="container py-4">  <!-- HEADER -->  <header class="page-header">    <div>      <span class="role-chip"><i class="bi bi-shield-lock" aria-hidden="true"></i> Admin</span>      <h1>Admin dashboard</h1>      <p>Live figures from every consultation in the database.</p>    </div>    <div class="d-flex flex-wrap gap-2">      <a routerLink="/appointments" class="btn btn-outline-tm">        <i class="bi bi-calendar2-week" aria-hidden="true"></i> All appointments      </a>      <a routerLink="/admin/doctors" class="btn btn-tm">        <i class="bi bi-person-gear" aria-hidden="true"></i> Manage doctors      </a>    </div>  </header>  @if (loading) {    <p role="status">      <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span> Loading dashboard…    </p>  } @else if (errorMessage) {    <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>  } @else {    <!-- ===== 4 NUMBER TILES (icon + number + label + a short extra line) ===== -->    <div class="row g-4 mb-4">      <div class="col-sm-6 col-xl-3 stagger-in" style="--i: 0">        <div class="tile lift tile-total">          <div class="tile-top">            <span class="tile-label">Consultations</span>            <span class="tile-icon"><i class="bi bi-clipboard2-pulse" aria-hidden="true"></i></span>          </div>          <span class="tile-number" [appCountUp]="totalOf(\'total\')"></span>          <span class="tile-extra">{{ monthly.length }} months of data</span>        </div>      </div>      <div class="col-sm-6 col-xl-3 stagger-in" style="--i: 1">        <div class="tile lift tile-done">          <div class="tile-top">            <span class="tile-label">Completed</span>            <span class="tile-icon"><i class="bi bi-check2-circle" aria-hidden="true"></i></span>          </div>          <span class="tile-number" [appCountUp]="totalOf(\'completed\')"></span>          <span class="tile-extra"><strong>{{ percentOf(\'completed\') }}%</strong> of all consultations</span>        </div>      </div>      <div class="col-sm-6 col-xl-3 stagger-in" style="--i: 2">        <div class="tile lift tile-cancel">          <div class="tile-top">            <span class="tile-label">Cancelled</span>            <span class="tile-icon"><i class="bi bi-x-circle" aria-hidden="true"></i></span>          </div>          <span class="tile-number" [appCountUp]="totalOf(\'cancelled\')"></span>          <span class="tile-extra"><strong>{{ percentOf(\'cancelled\') }}%</strong> cancellation rate</span>        </div>      </div>      <div class="col-sm-6 col-xl-3 stagger-in" style="--i: 3">        <div class="tile lift tile-rating">          <div class="tile-top">            <span class="tile-label">Average doctor rating</span>            <span class="tile-icon"><i class="bi bi-star-fill" aria-hidden="true"></i></span>          </div>          <span class="tile-number">{{ averageRating() | number: \'1.1-1\' }}<small> / 5</small></span>          <span class="tile-extra">from {{ ratings.length }} rated doctors</span>        </div>      </div>    </div>    <div class="row g-4">      <!-- ===== MONTHLY COLUMN CHART ===== -->      <div class="col-xl-8">        <section class="panel h-100" aria-labelledby="monthly-title">          <div class="panel-head">            <div>              <h2 id="monthly-title" class="panel-title mb-1">                <i class="bi bi-bar-chart" aria-hidden="true"></i> Consultations per month              </h2>              @if (busiestMonth(); as best) {                <p class="panel-sub">Busiest month: <strong>{{ monthLabel(best.month) }} {{ best.month.substring(0, 4) }}</strong> with {{ best.total }}</p>              }            </div>            <!-- legend: colour AND words -->            <ul class="legend" aria-hidden="true">              <li><span class="key key-done"></span> Completed</li>              <li><span class="key key-other"></span> Booked / pending</li>              <li><span class="key key-cancel"></span> Cancelled</li>            </ul>          </div>          <!-- the chart is a picture for sighted users; screen readers get the table below -->          <div class="month-chart" aria-hidden="true">            @for (m of monthly; track m.month; let i = $index) {              <div class="month" [title]="monthLabel(m.month) + \': \' + m.total + \' total, \' + m.completed + \' completed, \' + m.cancelled + \' cancelled\'">                <span class="month-value">{{ m.total }}</span>                <div class="month-track">                  <div class="month-bar grow-up" [style.height.%]="columnHeight(m.total)" [style.--i]="i">                    <span class="seg seg-cancel" [style.flex-grow]="m.cancelled"></span>                    <span class="seg seg-other" [style.flex-grow]="m.total - m.completed - m.cancelled"></span>                    <span class="seg seg-done" [style.flex-grow]="m.completed"></span>                  </div>                </div>                <span class="month-label">{{ monthLabel(m.month) }}</span>              </div>            }          </div>          <details class="table-toggle">            <summary>Show the numbers as a table</summary>            <div class="table-responsive mt-2">              <table class="table table-sm align-middle mb-0 dash-table">                <thead>                  <tr><th scope="col">Month</th><th scope="col">Total</th>                      <th scope="col">Completed</th><th scope="col">Cancelled</th></tr>                </thead>                <tbody>                  @for (m of monthly; track m.month) {                    <tr><td>{{ m.month }}</td><td>{{ m.total }}</td><td>{{ m.completed }}</td><td>{{ m.cancelled }}</td></tr>                  }                </tbody>              </table>            </div>          </details>        </section>      </div>      <!-- ===== BUSIEST DAYS ===== -->      <div class="col-xl-4">        <section class="panel h-100" aria-labelledby="days-title">          <h2 id="days-title" class="panel-title"><i class="bi bi-calendar3" aria-hidden="true"></i> Busiest days</h2>          <ul class="bar-list">            @for (d of peak.busiest_days; track d.day; let i = $index) {              <li>                <div class="bar-row">                  <span>@if (i == 0) { <span class="top-badge">Top</span> } {{ d.day }}</span>                  <strong>{{ d.bookings }}</strong>                </div>                <div class="bar" aria-hidden="true"><span [style.width.%]="barWidth(d.bookings, peak.busiest_days, \'bookings\')"></span></div>              </li>            }          </ul>        </section>      </div>      <!-- ===== BUSIEST TIME SLOTS ===== -->      <div class="col-lg-4">        <section class="panel h-100" aria-labelledby="slots-title">          <h2 id="slots-title" class="panel-title"><i class="bi bi-clock" aria-hidden="true"></i> Busiest time slots</h2>          <ul class="bar-list">            @for (t of peak.busiest_time_slots; track t.time_slot; let i = $index) {              <li>                <div class="bar-row">                  <span>@if (i == 0) { <span class="top-badge">Top</span> } {{ t.time_slot }}</span>                  <strong>{{ t.bookings }}</strong>                </div>                <div class="bar" aria-hidden="true"><span [style.width.%]="barWidth(t.bookings, peak.busiest_time_slots, \'bookings\')"></span></div>              </li>            }          </ul>        </section>      </div>      <!-- ===== TOP SYMPTOMS (with filter) ===== -->      <div class="col-lg-4">        <section class="panel h-100" aria-labelledby="symptoms-title">          <div class="panel-head mb-3">            <h2 id="symptoms-title" class="panel-title m-0"><i class="bi bi-thermometer-half" aria-hidden="true"></i> Top symptoms</h2>            <label for="symptom-spec" class="visually-hidden">Filter symptoms by specialty</label>            <select id="symptom-spec" class="form-select form-select-sm w-auto" #symptomSelect                    (change)="symptomSpecialty = symptomSelect.value; loadSymptoms()">              <option value="">All specialties</option>              @for (s of specialties; track s) { <option [value]="s">{{ s }}</option> }            </select>          </div>          @if (symptoms.length == 0) {            <p class="empty">No symptoms recorded for this specialty yet.</p>          }          <ol class="rank-list">            @for (s of symptoms; track s.symptom; let i = $index) {              <li>                <span class="rank" aria-hidden="true">{{ i + 1 }}</span>                <div class="flex-grow-1">                  <div class="bar-row">                    <span class="fw-semibold">{{ s.symptom }}</span>                    <strong>{{ s.count }}</strong>                  </div>                  <span class="rank-note">Average severity {{ s.average_severity }}/10</span>                </div>              </li>            }          </ol>        </section>      </div>      <!-- ===== TOP MEDICINES (with filter) ===== -->      <div class="col-lg-4">        <section class="panel h-100" aria-labelledby="medicines-title">          <div class="panel-head mb-3">            <h2 id="medicines-title" class="panel-title m-0"><i class="bi bi-capsule" aria-hidden="true"></i> Top medicines</h2>            <label for="medicine-spec" class="visually-hidden">Filter medicines by specialty</label>            <select id="medicine-spec" class="form-select form-select-sm w-auto" #medicineSelect                    (change)="medicineSpecialty = medicineSelect.value; loadMedicines()">              <option value="">All specialties</option>              @for (s of specialties; track s) { <option [value]="s">{{ s }}</option> }            </select>          </div>          @if (medicines.length == 0) {            <p class="empty">No prescriptions for this specialty yet.</p>          }          <ol class="rank-list">            @for (m of medicines; track m.medicine; let i = $index) {              <li>                <span class="rank" aria-hidden="true">{{ i + 1 }}</span>                <div class="flex-grow-1">                  <div class="bar-row">                    <span class="fw-semibold">{{ m.medicine }}</span>                    <strong>{{ m.times_prescribed }}×</strong>                  </div>                  <span class="rank-note">Average {{ m.average_days }} days</span>                </div>              </li>            }          </ol>        </section>      </div>      <!-- ===== DOCTOR RATINGS ===== -->      <div class="col-12">        <section class="panel" aria-labelledby="ratings-title">          <h2 id="ratings-title" class="panel-title"><i class="bi bi-award" aria-hidden="true"></i> Doctor ratings</h2>          <div class="table-responsive">            <table class="table align-middle mb-0 dash-table">              <thead>                <tr><th scope="col">Doctor</th><th scope="col">Specialty</th>                    <th scope="col">Average rating</th><th scope="col">Rated consultations</th></tr>              </thead>              <tbody>                @for (r of ratings; track r.doctor_id) {                  <tr>                    <td>                      <div class="d-flex align-items-center gap-2">                        <img [src]="\'images/doctors/\' + r.doctor_id + \'.jpg\'" class="rating-photo" alt=""                             width="40" height="40"                             (error)="$any($event.target).src = \'images/avatar-placeholder.svg\'">                        <span><span class="fw-semibold">{{ r.name }}</span> <span class="text-muted small">({{ r.doctor_id }})</span></span>                      </div>                    </td>                    <td><span class="badge spec-chip">{{ r.specialty }}</span></td>                    <td>                      <span class="stars" aria-hidden="true">                        <span class="stars-fill" [style.width.%]="r.average_rating * 20">★★★★★</span>★★★★★                      </span>                      <strong>{{ r.average_rating }}</strong> / 5                    </td>                    <td>{{ r.total_consultations }}</td>                  </tr>                }              </tbody>            </table>          </div>        </section>      </div>    </div>  }</section></div>'
+    var COMPONENTS = [{'name': 'AccessibilityMenu', 'selector': 'app-accessibility-menu'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'App', 'selector': 'app-root'},{'name': 'AppointmentActions', 'selector': 'app-appointment-actions'},{'name': 'Appointments', 'selector': 'app-appointments'},{'name': 'BookAppointment', 'selector': 'app-book-appointment'},{'name': 'Doctor', 'selector': 'app-doctor'},{'name': 'DoctorDashboard', 'selector': 'app-doctor-dashboard'},{'name': 'Doctors', 'selector': 'app-doctors'},{'name': 'FeedbackForm', 'selector': 'app-feedback-form'},{'name': 'Home', 'selector': 'app-home'},{'name': 'Info', 'selector': 'app-info'},{'name': 'Login', 'selector': 'app-login'},{'name': 'ManageDoctors', 'selector': 'app-manage-doctors'},{'name': 'MyAvailability', 'selector': 'app-my-availability'},{'name': 'Navigation', 'selector': 'app-navigation'},{'name': 'NotesForm', 'selector': 'app-notes-form'},{'name': 'PatientSummary', 'selector': 'app-patient-summary'},{'name': 'Prescriptions', 'selector': 'app-prescriptions'},{'name': 'Register', 'selector': 'app-register'},{'name': 'SymptomForm', 'selector': 'app-symptom-form'},{'name': 'TestWebService', 'selector': 'app-test-web-service'}];
+    var DIRECTIVES = [{'name': 'CountUp', 'selector': '[appCountUp]'},{'name': 'Reveal', 'selector': '[appReveal]'}];
+    var ACTUAL_COMPONENT = {'name': 'AdminDashboard'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'AdminDashboard.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

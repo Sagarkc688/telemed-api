@@ -1,5 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 
+/** The three text sizes the user can choose in the Accessibility menu. */
 export type TextSize = 'normal' | 'large' | 'larger';
 
 /**
@@ -9,13 +10,19 @@ export type TextSize = 'normal' | 'large' | 'larger';
  */
 @Injectable({ providedIn: 'root' })
 export class Accessibility {
+  /** Text size. */
   textSize = signal<TextSize>('normal');
+  /** High contrast. */
   highContrast = signal(false);
+  /** Reduce motion. */
   reduceMotion = signal(false);
+  /** Underline links. */
   underlineLinks = signal(false);
 
+  /** Storage key. */
   private storageKey = 'tm-accessibility';
 
+  /** Angular injects the services this class uses. */
   constructor() {
     // load saved choices (storage can be blocked, so try/catch)
     try {
@@ -30,26 +37,31 @@ export class Accessibility {
     this.apply();
   }
 
+  /** Set text size. */
   setTextSize(size: TextSize) {
     this.textSize.set(size);
     this.saveAndApply();
   }
 
+  /** Toggle contrast. */
   toggleContrast() {
     this.highContrast.update(on => !on);
     this.saveAndApply();
   }
 
+  /** Toggle motion. */
   toggleMotion() {
     this.reduceMotion.update(on => !on);
     this.saveAndApply();
   }
 
+  /** Toggle underline. */
   toggleUnderline() {
     this.underlineLinks.update(on => !on);
     this.saveAndApply();
   }
 
+  /** Reset. */
   reset() {
     this.textSize.set('normal');
     this.highContrast.set(false);
@@ -63,6 +75,7 @@ export class Accessibility {
     return this.reduceMotion() || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
+  /** Save and apply. */
   private saveAndApply() {
     try {
       localStorage.setItem(this.storageKey, JSON.stringify({
@@ -75,7 +88,9 @@ export class Accessibility {
     this.apply();
   }
 
-  // put the matching classes on <html>
+  /**
+   * put the matching classes on <html>
+   */
   private apply() {
     const html = document.documentElement.classList;
     html.toggle('a11y-text-large', this.textSize() == 'large');

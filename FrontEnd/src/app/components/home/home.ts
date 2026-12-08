@@ -8,6 +8,9 @@ import { Reveal } from '../../directives/reveal';
 import { CountUp } from '../../directives/count-up';
 import { DoctorDashboard } from '../doctor-dashboard/doctor-dashboard';
 
+/**
+ * Home page: hero with quick doctor search, how it works, specialties and FAQs. Doctors see their dashboard here instead.
+ */
 @Component({
   selector: 'app-home',
   imports: [RouterModule, DatePipe, Reveal, CountUp, DoctorDashboard],
@@ -15,7 +18,9 @@ import { DoctorDashboard } from '../doctor-dashboard/doctor-dashboard';
   styleUrl: './home.css'
 })
 export class Home implements OnInit {
-  // each specialty has a LINE icon (Bootstrap Icons) - no 3D pictures
+  /**
+   * each specialty has a LINE icon (Bootstrap Icons) - no 3D pictures
+   */
   specialties = [
     { name: 'General Practice', text: 'Everyday health problems',     icon: 'bi-heart-pulse',    tint: '#e3f0ff', colour: '#2563eb' },
     { name: 'Dermatology',      text: 'Skin, rashes and acne',        icon: 'bi-droplet',        tint: '#fde8ef', colour: '#be185d' },
@@ -25,6 +30,7 @@ export class Home implements OnInit {
     { name: 'Respiratory',      text: 'Asthma, coughs and breathing', icon: 'bi-lungs',          tint: '#e3f5f1', colour: '#0f766e' }
   ];
 
+  /** Steps. */
   steps = [
     { icon: 'bi-search', title: 'Choose a doctor',
       text: 'Filter by specialty and town, or find doctors near you.' },
@@ -34,19 +40,29 @@ export class Home implements OnInit {
       text: 'Add your symptoms first, then your doctor calls you at the booked time.' }
   ];
 
+  /** Open faq. */
   openFaq: number | null = 0;     // the first question starts open
 
-  // from the API
+  /**
+   * from the API
+   */
   doctors: any[] = [];
+  /** Loaded. */
   loaded: boolean = false;
+  /** Next appointment. */
   nextAppointment: any = null;    // logged-in patients only
 
-  // the quick search in the hero
+  /**
+   * the quick search in the hero
+   */
   searchSpecialty: string = '';
+  /** Search city. */
   searchCity: string = '';
 
+  /** Angular injects the services this class uses. */
   constructor(private telemedApi: TelemedApi, protected auth: Auth, private router: Router) {}
 
+  /** Angular lifecycle hook (ngOnInit). */
   ngOnInit() {
     // ONE request for all doctors - the counts and the town list come from it
     this.telemedApi.getDoctors().subscribe({
@@ -73,7 +89,9 @@ export class Home implements OnInit {
     }
   }
 
-  // how many doctors: all, or one specialty ("…" until the API answers)
+  /**
+   * how many doctors: all, or one specialty ("…" until the API answers)
+   */
   count(specialty: string = '') {
     if (!this.loaded) {
       return '…';
@@ -84,13 +102,17 @@ export class Home implements OnInit {
     return this.doctors.length;
   }
 
-  // the towns that have at least one clinic, A-Z (used by the quick search + stats)
+  /**
+   * the towns that have at least one clinic, A-Z (used by the quick search + stats)
+   */
   towns() {
     const all = this.doctors.map(doctor => doctor.clinic.city);
     return [...new Set(all)].sort();       // Set removes duplicates
   }
 
-  // quick search -> Find a doctor page with the choices in the URL
+  /**
+   * quick search -> Find a doctor page with the choices in the URL
+   */
   search() {
     this.router.navigate(['/doctors'], {
       queryParams: {
@@ -100,11 +122,14 @@ export class Home implements OnInit {
     });
   }
 
+  /** Toggle faq. */
   toggleFaq(index: number) {
     this.openFaq = this.openFaq == index ? null : index;
   }
 
-  // the FAQ list - the first answer changes when you are logged in
+  /**
+   * the FAQ list - the first answer changes when you are logged in
+   */
   faqs() {
     return [
       { q: 'How do I book an appointment?', a: this.bookingAnswer() },
@@ -119,7 +144,9 @@ export class Home implements OnInit {
     ];
   }
 
-  // the booking answer depends on whether you are already logged in
+  /**
+   * the booking answer depends on whether you are already logged in
+   */
   bookingAnswer() {
     const start = 'Go to Find a doctor, choose a doctor who is taking new patients and press Book. ' +
                   'Pick a day and time, then add a short note about your symptoms.';

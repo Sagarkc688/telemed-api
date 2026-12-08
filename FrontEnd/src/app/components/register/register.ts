@@ -4,13 +4,18 @@ import { Router, RouterModule } from '@angular/router';
 import { switchMap } from 'rxjs';
 import { Auth } from '../../services/auth';
 
-// our own validator for the WHOLE form: "Confirm password" must match "Password"
+/**
+ * our own validator for the WHOLE form: "Confirm password" must match "Password"
+ */
 export function passwordsMatch(form: AbstractControl): ValidationErrors | null {
   const password = form.get('password')?.value;
   const confirm = form.get('confirm')?.value;
   return password && confirm && password != confirm ? { mismatch: true } : null;
 }
 
+/**
+ * Sign up page: creates a patient account (POST /register) and logs straight in.
+ */
 @Component({
   selector: 'app-register',
   imports: [ReactiveFormsModule, RouterModule],
@@ -18,6 +23,7 @@ export function passwordsMatch(form: AbstractControl): ValidationErrors | null {
   styleUrl: '../login/login.css'          // same look as the Log in page
 })
 export class Register {
+  /** Register form. */
   registerForm = new FormGroup({
     name: new FormControl('', [Validators.required, Validators.maxLength(80)]),
     username: new FormControl('', [Validators.required, Validators.pattern(/^[a-z0-9_]{3,20}$/)]),
@@ -27,23 +33,31 @@ export class Register {
     terms: new FormControl(false, Validators.requiredTrue)
   }, { validators: passwordsMatch });
 
+  /** Error message. */
   errorMessage: string = '';
+  /** Loading. */
   loading: boolean = false;
+  /** Show password. */
   showPassword: boolean = false;
 
+  /** Angular injects the services this class uses. */
   constructor(private auth: Auth, private router: Router) {}
 
+  /** Is invalid. */
   isInvalid(field: string) {
     const control = this.registerForm.get(field);
     return !!control && control.invalid && control.touched;
   }
 
-  // the confirm box shows an error when the two passwords differ
+  /**
+   * the confirm box shows an error when the two passwords differ
+   */
   confirmInvalid() {
     const confirm = this.registerForm.get('confirm')!;
     return confirm.touched && (confirm.invalid || this.registerForm.hasError('mismatch'));
   }
 
+  /** On submit. */
   onSubmit() {
     if (this.registerForm.invalid) {
       this.registerForm.markAllAsTouched();

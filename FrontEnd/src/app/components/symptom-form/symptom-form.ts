@@ -2,6 +2,9 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { TelemedApi } from '../../services/telemed-api';
 
+/**
+ * Form to add a symptom to a consultation, with the 999 warning for emergency symptoms.
+ */
 @Component({
   selector: 'app-symptom-form',
   imports: [ReactiveFormsModule],
@@ -9,17 +12,25 @@ import { TelemedApi } from '../../services/telemed-api';
   styleUrl: './symptom-form.css'
 })
 export class SymptomForm {
-  // IN: which consultation this form belongs to (given by the parent)
+  /**
+   * IN: which consultation this form belongs to (given by the parent)
+   */
   @Input({ required: true }) consultationId: string = '';
 
-  // OUT: tells the parent "a symptom was added" (with the API's answer)
+  /**
+   * OUT: tells the parent "a symptom was added" (with the API's answer)
+   */
   @Output() symptomAdded = new EventEmitter<any>();
 
-  // IN: the symptoms this appointment already has (to stop duplicates)
+  /**
+   * IN: the symptoms this appointment already has (to stop duplicates)
+   */
   @Input() existingSymptoms: any[] = [];
 
-  // OUR OWN VALIDATOR - an error if this symptom is already on the appointment
-  // (an arrow function so "this" still means this component)
+  /**
+   * OUR OWN VALIDATOR - an error if this symptom is already on the appointment
+   * (an arrow function so "this" still means this component)
+   */
   noDuplicate = (control: AbstractControl): ValidationErrors | null => {
     const name = (control.value || '').trim().toLowerCase();
     const alreadyThere = this.existingSymptoms.some(
@@ -28,18 +39,27 @@ export class SymptomForm {
     return alreadyThere ? { duplicate: true } : null;
   };
 
+  /** Symptom form. */
   symptomForm: any;
+  /** Saving. */
   saving: boolean = false;
+  /** Success message. */
   successMessage: string = '';
+  /** Error message. */
   errorMessage: string = '';
+  /** Warning. */
   warning: string = '';
 
-  // suggestions shown while typing (the user can still type anything)
+  /**
+   * suggestions shown while typing (the user can still type anything)
+   */
   suggestions = ['Headache', 'Fever', 'Cough', 'Sore throat', 'Rash', 'Back pain',
                  'Low mood', 'Anxiety', 'Chest pain', 'Difficulty breathing'];
 
+  /** Angular injects the services this class uses. */
   constructor(private formBuilder: FormBuilder, private telemedApi: TelemedApi) {}
 
+  /** Angular lifecycle hook (ngOnInit). */
   ngOnInit() {
     // FE15: FormBuilder - [starting value, validators]
     this.symptomForm = this.formBuilder.group({
@@ -49,13 +69,17 @@ export class SymptomForm {
     });
   }
 
-  // FE15: true when a field is wrong AND the user has touched it
+  /**
+   * FE15: true when a field is wrong AND the user has touched it
+   */
   isInvalid(control: string) {
     return this.symptomForm.controls[control].invalid &&
            this.symptomForm.controls[control].touched;
   }
 
-  // 1-3 Mild, 4-7 Moderate, 8-10 Severe
+  /**
+   * 1-3 Mild, 4-7 Moderate, 8-10 Severe
+   */
   severityWord() {
     const severity = this.symptomForm.value.severity;
     if (severity >= 8) return 'Severe';
@@ -63,6 +87,7 @@ export class SymptomForm {
     return 'Mild';
   }
 
+  /** On submit. */
   onSubmit() {
     if (this.symptomForm.invalid) {
       this.symptomForm.markAllAsTouched();

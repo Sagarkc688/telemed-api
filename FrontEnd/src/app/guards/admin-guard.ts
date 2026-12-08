@@ -2,7 +2,9 @@ import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { Auth } from '../services/auth';
 
-// only lets ADMINS open the page
+/**
+ * only lets ADMINS open the page
+ */
 export const adminGuard: CanActivateFn = (route, state) => {
   const auth = inject(Auth);
   const router = inject(Router);

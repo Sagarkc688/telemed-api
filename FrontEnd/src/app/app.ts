@@ -18,6 +18,9 @@ const PAGE_TITLES: { [path: string]: string } = {
   '/test': 'Web service tests'
 };
 
+/**
+ * Root component: navbar, the page shown by the router, and the footer. Also sets each page title and moves focus to the new page heading.
+ */
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet, RouterLink, Navigation],
@@ -25,12 +28,17 @@ const PAGE_TITLES: { [path: string]: string } = {
   styleUrl: './app.css'
 })
 export class App {
+  /** Year. */
   protected year = new Date().getFullYear();
 
+  /** Router. */
   private router = inject(Router);
+  /** Title service. */
   private titleService = inject(Title);
+  /** Last path. */
   private lastPath = '';
 
+  /** Angular injects the services this class uses. */
   constructor() {
     // every time a NEW PAGE opens (not just a filter in the URL changing)...
     this.router.events.pipe(filter(event => event instanceof NavigationEnd))
@@ -54,12 +62,14 @@ export class App {
       });
   }
 
+  /** Page title. */
   pageTitle(path: string) {
     if (path.endsWith('/book')) return 'Book an appointment';
     if (path.startsWith('/doctors/')) return 'Doctor profile';
     return PAGE_TITLES[path] || 'Telemedicine';
   }
 
+  /** Focus heading. */
   private focusHeading() {
     const heading = document.querySelector('main h1') as HTMLElement | null;
     if (heading) {

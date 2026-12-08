@@ -3,6 +3,9 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TelemedApi } from '../../services/telemed-api';
 import { futureDate, toIsoDate } from '../../shared/booking-options';
 
+/**
+ * Doctor's notes form: diagnosis, notes and follow-up date; saving completes the appointment.
+ */
 @Component({
   selector: 'app-notes-form',
   imports: [ReactiveFormsModule],
@@ -10,18 +13,28 @@ import { futureDate, toIsoDate } from '../../shared/booking-options';
   styleUrl: './notes-form.css'
 })
 export class NotesForm {
-  // IN: the whole appointment (we update it on screen after saving)
+  /**
+   * IN: the whole appointment (we update it on screen after saving)
+   */
   @Input({ required: true }) appointment: any;
 
+  /** Open. */
   open: boolean = false;
+  /** Notes form. */
   notesForm: any;
+  /** Saving. */
   saving: boolean = false;
+  /** Message. */
   message: string = '';
+  /** Error message. */
   errorMessage: string = '';
+  /** Tomorrow. */
   tomorrow = toIsoDate(new Date(Date.now() + 24 * 60 * 60 * 1000));
 
+  /** Angular injects the services this class uses. */
   constructor(private formBuilder: FormBuilder, private telemedApi: TelemedApi) {}
 
+  /** Angular lifecycle hook (ngOnInit). */
   ngOnInit() {
     // start with the notes already saved (if the doctor is updating them)
     const current = this.appointment.consultation_notes;
@@ -33,11 +46,13 @@ export class NotesForm {
     });
   }
 
+  /** Is invalid. */
   isInvalid(control: string) {
     return this.notesForm.controls[control].invalid &&
            this.notesForm.controls[control].touched;
   }
 
+  /** Save. */
   save() {
     if (this.notesForm.invalid) {
       this.notesForm.markAllAsTouched();
