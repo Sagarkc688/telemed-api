@@ -195,6 +195,7 @@ The front end only DECODES the payload, so the signature can be anything.</p>
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -209,6 +210,10 @@ The front end only DECODES the payload, so the signature can be anything.</p>
                                             </td>
 
 
+                                            <td>
+                                                    <p>The values to put in the token.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -242,7 +247,7 @@ The front end only DECODES the payload, so the signature can be anything.</p>
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>CUSTOM VALIDATOR: the date must be after today</p>
+                        <div class="io-description"><p>CUSTOM VALIDATOR: the date must be after today.</p>
 </div>
 
                             <div class="io-description">
@@ -254,6 +259,7 @@ The front end only DECODES the payload, so the signature can be anything.</p>
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -268,6 +274,10 @@ The front end only DECODES the payload, so the signature can be anything.</p>
                                             </td>
 
 
+                                            <td>
+                                                    <p>The form control to check.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -305,8 +315,8 @@ The front end only DECODES the payload, so the signature can be anything.</p>
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>the next few dates the doctor works, starting tomorrow
-e.g. available_days [&quot;Mon&quot;, &quot;Wed&quot;] -&gt; the next 10 Mondays and Wednesdays</p>
+                        <div class="io-description"><p>The next few dates the doctor works, starting tomorrow.
+For example [&quot;Mon&quot;, &quot;Wed&quot;] gives the next 10 Mondays and Wednesdays.</p>
 </div>
 
                             <div class="io-description">
@@ -319,6 +329,7 @@ e.g. available_days [&quot;Mon&quot;, &quot;Wed&quot;] -&gt; the next 10 Mondays
                                                 <td>Type</td>
                                             <td>Optional</td>
                                                 <td>Default value</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -334,6 +345,10 @@ e.g. available_days [&quot;Mon&quot;, &quot;Wed&quot;] -&gt; the next 10 Mondays
                                             <td>
                                             </td>
 
+                                            <td>
+                                                    <p>Working days, e.g. [&quot;Mon&quot;, &quot;Wed&quot;].</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>count</td>
@@ -349,6 +364,10 @@ e.g. available_days [&quot;Mon&quot;, &quot;Wed&quot;] -&gt; the next 10 Mondays
                                                     <code>10</code>
                                             </td>
 
+                                            <td>
+                                                    <p>How many dates to return.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -358,7 +377,8 @@ e.g. available_days [&quot;Mon&quot;, &quot;Wed&quot;] -&gt; the next 10 Mondays
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>The dates, in order.</p>
+
                             </div>
                 </td>
             </tr>
@@ -386,8 +406,8 @@ e.g. available_days [&quot;Mon&quot;, &quot;Wed&quot;] -&gt; the next 10 Mondays
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Date -&gt; &quot;2026-11-24&quot; (the format the API uses)
-built by hand because toISOString() uses UTC and could give the wrong day</p>
+                        <div class="io-description"><p>Turns a date into &quot;2026-11-24&quot;, the format the API uses.
+It is built by hand because toISOString() uses UTC and could give the wrong day.</p>
 </div>
 
                             <div class="io-description">
@@ -399,6 +419,7 @@ built by hand because toISOString() uses UTC and could give the wrong day</p>
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -413,6 +434,10 @@ built by hand because toISOString() uses UTC and could give the wrong day</p>
                                             </td>
 
 
+                                            <td>
+                                                    <p>The date to format.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -446,7 +471,7 @@ built by hand because toISOString() uses UTC and could give the wrong day</p>
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>our own validator for the WHOLE form: &quot;Confirm password&quot; must match &quot;Password&quot;</p>
+                        <div class="io-description"><p>Our own validator for the WHOLE form: &quot;Confirm password&quot; must match &quot;Password&quot;.</p>
 </div>
 
                             <div class="io-description">
@@ -458,6 +483,7 @@ built by hand because toISOString() uses UTC and could give the wrong day</p>
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -472,6 +498,10 @@ built by hand because toISOString() uses UTC and could give the wrong day</p>
                                             </td>
 
 
+                                            <td>
+                                                    <p>The whole form.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>

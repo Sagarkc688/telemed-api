@@ -1,22 +1,41 @@
 import { Directive, ElementRef, Input, OnDestroy, OnInit } from '@angular/core';
 
 /**
+ *
  * Add appReveal to any element: it fades + slides up when scrolled into view
- * [revealDelay]="200" waits 200ms first (to make cards appear one after another)
+ * [revealDelay]="200" waits 200ms first (to make cards appear one after another).
+ *
  */
 @Directive({
   selector: '[appReveal]'
 })
 export class Reveal implements OnInit, OnDestroy {
-  /** Wait this many milliseconds before fading in (to show cards one after another). */
+  /**
+   *
+   * Wait this many milliseconds before fading in (to show cards one after another).
+   *
+   */
   @Input() revealDelay: number = 0;
-  /** Watches when the element scrolls into view. */
+
+  /**
+   *
+   * Watches when the element scrolls into view.
+   *
+   */
   private observer?: IntersectionObserver;
 
-  /** Angular injects the services this class uses. */
+  /**
+   *
+   * Gets the element to reveal.
+   *
+   */
   constructor(private el: ElementRef<HTMLElement>) {}
 
-  /** Angular lifecycle hook (ngOnInit). */
+  /**
+   *
+   * Hides the element and fades it in once 15% of it is on screen.
+   *
+   */
   ngOnInit() {
     const element = this.el.nativeElement;
 
@@ -43,7 +62,9 @@ export class Reveal implements OnInit, OnDestroy {
   }
 
   /**
-   * stop watching if the page is left before it was revealed
+   *
+   * Stop watching if the page is left before it was revealed.
+   *
    */
   ngOnDestroy() {
     this.observer?.disconnect();

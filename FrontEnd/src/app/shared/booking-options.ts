@@ -1,12 +1,12 @@
 import { AbstractControl, ValidationErrors } from '@angular/forms';
 
-// half-hour appointment times: 09:00, 09:30 ... 16:30
 /**
-*
-* half-hour appointment times: 09:00, 09:30 ... 16:30
-* @author Sagar
-*
-*/
+ *
+ * Half-hour appointment times: 09:00, 09:30 ... 16:30.
+ *
+ * @author Sagar
+ *
+ */
 export const TIME_SLOTS: string[] = [];
 for (let hour = 9; hour < 17; hour++) {
   const hh = String(hour).padStart(2, '0');
@@ -15,8 +15,13 @@ for (let hour = 9; hour < 17; hour++) {
 }
 
 /**
- * Date -> "2026-11-24" (the format the API uses)
- * built by hand because toISOString() uses UTC and could give the wrong day
+ *
+ * Turns a date into "2026-11-24", the format the API uses.
+ * It is built by hand because toISOString() uses UTC and could give the wrong day.
+ *
+ * @param date The date to format.
+ * @returns The date as YYYY-MM-DD.
+ *
  */
 export function toIsoDate(date: Date) {
   const year = date.getFullYear();
@@ -26,8 +31,14 @@ export function toIsoDate(date: Date) {
 }
 
 /**
- * the next few dates the doctor works, starting tomorrow
- * e.g. available_days ["Mon", "Wed"] -> the next 10 Mondays and Wednesdays
+ *
+ * The next few dates the doctor works, starting tomorrow.
+ * For example ["Mon", "Wed"] gives the next 10 Mondays and Wednesdays.
+ *
+ * @param availableDays Working days, e.g. ["Mon", "Wed"].
+ * @param count How many dates to return.
+ * @returns The dates, in order.
+ *
  */
 export function nextWorkingDates(availableDays: string[], count: number = 10): Date[] {
   const dates: Date[] = [];
@@ -46,7 +57,11 @@ export function nextWorkingDates(availableDays: string[], count: number = 10): D
 }
 
 /**
- * CUSTOM VALIDATOR: the date must be after today
+ *
+ * CUSTOM VALIDATOR: the date must be after today.
+ *
+ * @param control The form control to check.
+ *
  */
 export function futureDate(control: AbstractControl): ValidationErrors | null {
   if (!control.value) {

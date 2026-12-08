@@ -10,12 +10,11 @@ consultations = globals.db.consultations
 doctors_bp = Blueprint("doctors_bp", __name__)
 
 
-# get all doctors, with filters and paging (no login needed)
-# eg /api/v1.0/doctors?specialty=Dermatology&city=Belfast&accepting=true
+# get all doctors, with optional filters and sort (no login needed)
+# no paging - there are only a few dozen doctors, so every match is sent at once
+# eg /api/v1.0/doctors?specialty=Dermatology&city=Belfast&accepting=true&name=wil&sort=experience
 @doctors_bp.route("/api/v1.0/doctors", methods=["GET"])
 def show_all_doctors():
-    # page number and page size must be whole numbers
-
     # only add the filters that were sent
     query = {}
     if request.args.get('specialty'):

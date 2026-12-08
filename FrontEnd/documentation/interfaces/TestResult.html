@@ -245,7 +245,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="21" class="link-to-prism">src/app/components/test-web-service/test-web-service.ts:21</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="51" class="link-to-prism">src/app/components/test-web-service/test-web-service.ts:51</a></div>
                                 </td>
                             </tr>
 
@@ -290,7 +290,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/app/components/test-web-service/test-web-service.ts:17</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/components/test-web-service/test-web-service.ts:37</a></div>
                                 </td>
                             </tr>
 
@@ -335,7 +335,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="13" class="link-to-prism">src/app/components/test-web-service/test-web-service.ts:13</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/app/components/test-web-service/test-web-service.ts:23</a></div>
                                 </td>
                             </tr>
 
@@ -380,7 +380,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="15" class="link-to-prism">src/app/components/test-web-service/test-web-service.ts:15</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/components/test-web-service/test-web-service.ts:30</a></div>
                                 </td>
                             </tr>
 
@@ -425,13 +425,13 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/components/test-web-service/test-web-service.ts:19</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">src/app/components/test-web-service/test-web-service.ts:44</a></div>
                                 </td>
                             </tr>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-description"><p>true = PASS, false = FAIL.</p>
+                            <div class="io-description"><p>True = PASS, false = FAIL.</p>
 </div>
                         </td>
                     </tr>
@@ -449,23 +449,56 @@ import { Auth } from &#x27;../../services/auth&#x27;;
 import { toIsoDate } from &#x27;../../shared/booking-options&#x27;;
 
 /**
- * one line in the test report
+ *
+ * One line in the test report.
+ *
  */
-/** One row in the test report. */
+/**
+ *
+ * One row in the test report.
+ *
+ */
 interface TestResult {
-  /** Which part is being tested (Public, Patient, Doctor, Admin). */
+  /**
+   *
+   * Which part is being tested (Public, Patient, Doctor, Admin).
+   *
+   */
   group: string;
-  /** What the test checks. */
+
+  /**
+   *
+   * What the test checks.
+   *
+   */
   name: string;
-  /** The API call used, e.g. GET /doctors. */
+
+  /**
+   *
+   * The API call used, e.g. GET /doctors.
+   *
+   */
   endpoint: string;
-  /** true &#x3D; PASS, false &#x3D; FAIL. */
+
+  /**
+   *
+   * True &#x3D; PASS, false &#x3D; FAIL.
+   *
+   */
   pass: boolean;
-  /** Extra information shown in the report. */
+
+  /**
+   *
+   * Extra information shown in the report.
+   *
+   */
   detail: string;
 }
+
 /**
- * FE19: a custom test framework for our Web Service (TelemedApi)
+ *
+ * FE19: a custom test framework for our Web Service (TelemedApi).
+ *
  */
 @Component({
   selector: &#x27;app-test-web-service&#x27;,
@@ -474,26 +507,56 @@ interface TestResult {
   styleUrl: &#x27;./test-web-service.css&#x27;
 })
 export class TestWebService {
-  /** Results. */
+  /**
+   *
+   * Every test result, shown in the report table.
+   *
+   */
   results: TestResult[] &#x3D; [];
-  /** Running. */
+
+  /**
+   *
+   * True while the tests are running.
+   *
+   */
   running: boolean &#x3D; false;
-  /** Finished. */
+
+  /**
+   *
+   * True once every test has run.
+   *
+   */
   finished: boolean &#x3D; false;
 
-  /** Test id. */
-  private testId: string &#x3D; &#x27;&#x27;;          // the test appointment we create (deleted at the end)
+  /**
+   *
+   * The id of the test appointment created during the tests.
+   *
+   */
+  private testId: string &#x3D; &#x27;&#x27;;
 
-  /** Angular injects the services this class uses. */
+  /**
+   *
+   * Gets the API and Auth services.
+   *
+   */
   constructor(private telemedApi: TelemedApi, private auth: Auth) {}
 
-  /** Passed count. */
+  /**
+   *
+   * How many tests passed.
+   *
+   */
   passedCount() {
     return this.results.filter(r &#x3D;&gt; r.pass).length;
   }
 
+  // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; RUN EVERYTHING, IN ORDER &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+
   /**
-   * &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; RUN EVERYTHING, IN ORDER &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+   *
+   * Runs every test in order (public, patient, doctor, feedback, admin), then logs out.
+   *
    */
   async runAll() {
     this.results &#x3D; [];
@@ -519,8 +582,12 @@ export class TestWebService {
     }
   }
 
+  // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; 1. PUBLIC (no login) &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+
   /**
-   * &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; 1. PUBLIC (no login) &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+   *
+   * Tests the public doctor endpoints (no login needed).
+   *
    */
   private async publicTests() {
     const g &#x3D; &#x27;Doctors (public)&#x27;;
@@ -562,8 +629,12 @@ export class TestWebService {
       this.auth.login(&#x27;sarah&#x27;, &#x27;wrong-password&#x27;), 401);
   }
 
+  // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; 2. PATIENT &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+
   /**
-   * &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; 2. PATIENT &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+   *
+   * Logs in as a patient and tests booking, symptoms, rescheduling and what a patient is not allowed to do.
+   *
    */
   private async patientTests() {
     const g &#x3D; &#x27;Patient (sarah)&#x27;;
@@ -617,8 +688,12 @@ export class TestWebService {
       this.telemedApi.getMonthly(), 403);
   }
 
+  // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; 3. DOCTOR &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+
   /**
-   * &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; 3. DOCTOR &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+   *
+   * Logs in as a doctor and tests notes, prescriptions, working days and what a doctor is not allowed to do.
+   *
    */
   private async doctorTests() {
     if (!this.testId) return;
@@ -675,8 +750,12 @@ export class TestWebService {
       this.telemedApi.deleteConsultation(this.testId), 403);
   }
 
+  // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; 4. PATIENT FEEDBACK &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+
   /**
-   * &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; 4. PATIENT FEEDBACK &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+   *
+   * Tests feedback: it works once on a completed appointment and is refused the second time (409).
+   *
    */
   private async feedbackTests() {
     if (!this.testId) return;
@@ -691,8 +770,12 @@ export class TestWebService {
       this.telemedApi.addFeedback(this.testId, { rating: 1 }), 409);
   }
 
+  // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; 5. ADMIN &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+
   /**
-   * &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; 5. ADMIN &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+   *
+   * Logs in as admin and tests the analytics, managing doctors and deleting the test appointment.
+   *
    */
   private async adminTests() {
     const g &#x3D; &#x27;Admin&#x27;;
@@ -737,7 +820,16 @@ export class TestWebService {
 
   // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; HELPERS &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
 
-  /** Login. */
+  /**
+   *
+   * Logs in as a test user and records whether it worked.
+   *
+   * @param group The test group (Public, Patient, Doctor or Admin).
+   * @param username The username.
+   * @param password The password.
+   * @param role The role the logged-in user should have.
+   *
+   */
   private async login(group: string, username: string, password: string, role: string) {
     await this.check(group, &#x27;Log in as &#x27; + username, &#x27;GET /login (Basic Auth)&#x27;,
       this.auth.login(username, password),
@@ -746,7 +838,15 @@ export class TestWebService {
   }
 
   /**
-   * call the API and decide PASS/FAIL with &quot;test&quot; - returns the response (or null)
+   *
+   * Call the API and decide PASS/FAIL with &quot;test&quot; - returns the response (or null).
+   *
+   * @param group The test group (Public, Patient, Doctor or Admin).
+   * @param name What the test checks.
+   * @param endpoint The API call being tested.
+   * @param call The API request to run.
+   * @param test Checks the answer and returns true for PASS.
+   *
    */
   private async check(group: string, name: string, endpoint: string, call: Observable&lt;any&gt;,
                       test: (response: any) &#x3D;&gt; boolean, detail?: (response: any) &#x3D;&gt; string) {
@@ -763,7 +863,15 @@ export class TestWebService {
   }
 
   /**
-   * call the API and PASS only if it fails with the expected status (e.g. 401, 403, 404, 409)
+   *
+   * Call the API and PASS only if it fails with the expected status (e.g. 401, 403, 404, 409).
+   *
+   * @param group The test group (Public, Patient, Doctor or Admin).
+   * @param name What the test checks.
+   * @param endpoint The API call being tested.
+   * @param call The API request to run.
+   * @param expectedStatus The HTTP error code the API should return, e.g. 403.
+   *
    */
   private async checkError(group: string, name: string, endpoint: string,
                            call: Observable&lt;any&gt;, expectedStatus: number) {
@@ -775,12 +883,28 @@ export class TestWebService {
     }
   }
 
-  /** Describe. */
+  /**
+   *
+   * Turns an HTTP error into a short readable message.
+   *
+   * @param error The error returned by the API.
+   *
+   */
   private describe(error: any) {
     return &#x27;HTTP &#x27; + error.status + &#x27; &#x27; + (error.error?.error || error.error?.message || &#x27;&#x27;);
   }
 
-  /** Record. */
+  /**
+   *
+   * Adds one PASS or FAIL row to the report.
+   *
+   * @param group The test group (Public, Patient, Doctor or Admin).
+   * @param name What the test checks.
+   * @param endpoint The API call being tested.
+   * @param pass True if the test passed.
+   * @param detail Extra information shown in the report.
+   *
+   */
   private record(group: string, name: string, endpoint: string, pass: boolean, detail: string) {
     this.results.push({ group, name, endpoint, pass, detail });
   }

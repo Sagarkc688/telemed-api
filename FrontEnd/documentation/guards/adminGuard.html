@@ -148,7 +148,7 @@
                 <h3>Description</h3>
                 </p>
                 <p class="comment">
-                    <p>only lets ADMINS open the page</p>
+                    <p>Only lets admins open the page. Logged-out users go to /login; patients and doctors go to the home page.</p>
 
                 </p>
 
@@ -165,7 +165,13 @@ import { CanActivateFn, Router } from &#x27;@angular/router&#x27;;
 import { Auth } from &#x27;../services/auth&#x27;;
 
 /**
- * only lets ADMINS open the page
+ *
+ * Only lets admins open the page. Logged-out users go to /login; patients and doctors go to the home page.
+ *
+ * @param route The route being opened.
+ * @param state The router state; state.url is the page being opened.
+ * @returns true to open the page, or a UrlTree that sends the user somewhere else.
+ *
  */
 export const adminGuard: CanActivateFn &#x3D; (route, state) &#x3D;&gt; {
   const auth &#x3D; inject(Auth);

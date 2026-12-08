@@ -3,7 +3,9 @@ import { TelemedApi } from '../../services/telemed-api';
 import { Auth } from '../../services/auth';
 
 /**
+ *
  * Doctor's working days and whether they take new patients (PUT /doctors/availability).
+ *
  */
 @Component({
   selector: 'app-my-availability',
@@ -12,29 +14,74 @@ import { Auth } from '../../services/auth';
   styleUrl: './my-availability.css'
 })
 export class MyAvailability {
-  /** Week days. */
+  /**
+   *
+   * The days of the week in order, used for the working-day buttons.
+   *
+   */
   weekDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
-  /** Doctor. */
+  /**
+   *
+   * The doctor loaded from the API (null until it arrives).
+   *
+   */
   doctor: any = null;
-  /** Selected days. */
+
+  /**
+   *
+   * The working days currently ticked in the form.
+   *
+   */
   selectedDays: string[] = [];
-  /** Accepting. */
+
+  /**
+   *
+   * 'true' or 'false': whether the doctor takes new patients.
+   *
+   */
   accepting: string = 'true';
 
-  /** Loading. */
+  /**
+   *
+   * True while the data is loading from the API, so a spinner can be shown.
+   *
+   */
   loading: boolean = true;
-  /** Saving. */
+
+  /**
+   *
+   * True while a request is being sent, so the button is disabled and cannot be pressed twice.
+   *
+   */
   saving: boolean = false;
-  /** Message. */
+
+  /**
+   *
+   * Success message shown after something has been saved.
+   *
+   */
   message: string = '';
-  /** Error message. */
+
+  /**
+   *
+   * Error message shown when the API call fails (empty means no error).
+   *
+   */
   errorMessage: string = '';
 
-  /** Angular injects the services this class uses. */
+  /**
+   *
+   * Gets the API service and the logged-in doctor.
+   *
+   */
   constructor(private telemedApi: TelemedApi, protected auth: Auth) {}
 
-  /** Angular lifecycle hook (ngOnInit). */
+  /**
+   *
+   * Finds the logged-in doctor's record (using doctor_id from the token).
+   *
+   */
   ngOnInit() {
     // find MY doctor record - the token tells us my doctor_id (e.g. D101)
     this.telemedApi.getDoctors().subscribe({
@@ -55,7 +102,13 @@ export class MyAvailability {
     });
   }
 
-  /** Toggle day. */
+  /**
+   *
+   * Ticks a working day, or unticks it if it was already ticked.
+   *
+   * @param day A day, e.g. "Mon".
+   *
+   */
   toggleDay(day: string) {
     this.message = '';
     this.selectedDays = this.selectedDays.includes(day)
@@ -63,7 +116,11 @@ export class MyAvailability {
       : [...this.selectedDays, day];
   }
 
-  /** Save. */
+  /**
+   *
+   * Saves the working days and accepting choice (PUT /doctors/availability).
+   *
+   */
   save() {
     this.message = '';
     this.errorMessage = '';

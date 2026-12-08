@@ -3,24 +3,42 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { tap, finalize } from 'rxjs';
 
 /**
+ *
  * Login, sign up and logout; keeps the JWT and the logged-in user (a signal).
+ *
  */
 @Injectable({ providedIn: 'root' })
 export class Auth {
-  /** Api url. */
+  /**
+   *
+   * The address of the Flask API.
+   *
+   */
   private apiUrl = 'http://localhost:5001/api/v1.0';
 
   /**
-   * the logged-in user (null when logged out)
-   * a SIGNAL - anything showing it (like the navbar) updates instantly when it changes
+   *
+   * The logged-in user (null when logged out)
+   * a SIGNAL - anything showing it (like the navbar) updates instantly when it changes.
+   *
    */
   user = signal<any>(this.readUserFromToken());
 
-  /** Angular injects the services this class uses. */
+  /**
+   *
+   * Gets HttpClient to call the API.
+   *
+   */
   constructor(private http: HttpClient) {}
 
   /**
-   * GET /login using Basic Auth -> the API sends back { token }
+   *
+   * GET /login using Basic Auth -> the API sends back { token }.
+   *
+   * @param username The username.
+   * @param password The password.
+   * @returns An Observable of the API response.
+   *
    */
   login(username: string, password: string) {
     const headers = new HttpHeaders({
@@ -37,7 +55,12 @@ export class Auth {
   }
 
   /**
-   * POST /register - creates a PATIENT account (the API reads request.form, so we send FormData)
+   *
+   * POST /register - creates a PATIENT account (the API reads request.form, so we send FormData).
+   *
+   * @param details Name, username, email and password.
+   * @returns An Observable of the API response.
+   *
    */
   register(details: { name: string, username: string, email: string, password: string }) {
     const formData = new FormData();
@@ -49,8 +72,12 @@ export class Auth {
   }
 
   /**
+   *
    * GET /logout - the API puts the token on its blacklist
-   * (the interceptor adds the token header for us)
+   * (the interceptor adds the token header for us).
+   *
+   * @returns An Observable of the API response.
+   *
    */
   logout() {
     return this.http.get(this.apiUrl + '/logout').pipe(
@@ -59,18 +86,29 @@ export class Auth {
       finalize(() => this.clearToken())
     );
   }
-  /** Get token. */
+
+  /**
+   *
+   * The JWT saved in this browser tab, or null when logged out.
+   *
+   */
   getToken() {
     return sessionStorage.getItem('token');
   }
 
-  /** Is logged in. */
+  /**
+   *
+   * True if a user is logged in.
+   *
+   */
   isLoggedIn() {
     return this.user() !== null;
   }
 
   /**
-   * forget the token on this side
+   *
+   * Forget the token on this side.
+   *
    */
   clearToken() {
     sessionStorage.removeItem('token');
@@ -78,8 +116,10 @@ export class Auth {
   }
 
   /**
-   * a JWT has 3 parts: header.PAYLOAD.signature
-   * the payload holds the user details - we read it to show the name and role
+   *
+   * A JWT has 3 parts: header.PAYLOAD.signature
+   * the payload holds the user details - we read it to show the name and role.
+   *
    */
   private readUserFromToken() {
     const token = sessionStorage.getItem('token');

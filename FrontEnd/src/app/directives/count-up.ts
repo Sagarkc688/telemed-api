@@ -1,30 +1,63 @@
 import { Directive, ElementRef, Input, OnChanges, OnDestroy, OnInit } from '@angular/core';
 
 /**
+ *
  * <span [appCountUp]="24"></span>
  * Shows the number, counting up from 0 the FIRST time it scrolls into view (about 1 second).
  * Text like "…" (still loading) is shown as it is. No counting if the user turned animations off.
+ *
  */
 @Directive({
   selector: '[appCountUp]'
 })
 export class CountUp implements OnInit, OnChanges, OnDestroy {
-  /** The number to count up to (text such as "…" is shown as it is). */
+  /**
+   *
+   * The number to count up to (text such as "…" is shown as it is).
+   *
+   */
   @Input('appCountUp') value: number | string | null = null;
-  /** How long the counting takes, in milliseconds. */
+
+  /**
+   *
+   * How long the counting takes, in milliseconds.
+   *
+   */
   @Input() countDuration: number = 1000;
 
-  /** Seen. */
-  private seen = false;                      // has it been on screen yet?
-  /** Observer. */
+  /**
+   *
+   * True once the number has been on screen (it only counts once).
+   *
+   */
+  private seen = false;
+
+  /**
+   *
+   * Watches when the number scrolls into view.
+   *
+   */
   private observer?: IntersectionObserver;
-  /** Frame. */
+
+  /**
+   *
+   * The current animation frame, so it can be cancelled.
+   *
+   */
   private frame = 0;
 
-  /** Angular injects the services this class uses. */
+  /**
+   *
+   * Gets the element the number is shown in.
+   *
+   */
   constructor(private el: ElementRef<HTMLElement>) {}
 
-  /** Angular lifecycle hook (ngOnInit). */
+  /**
+   *
+   * Starts watching for the number to scroll into view.
+   *
+   */
   ngOnInit() {
     if (!('IntersectionObserver' in window)) {
       this.seen = true;
@@ -42,19 +75,29 @@ export class CountUp implements OnInit, OnChanges, OnDestroy {
   }
 
   /**
-   * the value changed (e.g. the API answered) - show the new value
+   *
+   * The value changed (e.g. the API answered) - show the new value.
+   *
    */
   ngOnChanges() {
     this.show();
   }
 
-  /** Angular lifecycle hook (ngOnDestroy). */
+  /**
+   *
+   * Stops watching and stops any animation.
+   *
+   */
   ngOnDestroy() {
     this.observer?.disconnect();
     cancelAnimationFrame(this.frame);
   }
 
-  /** Show. */
+  /**
+   *
+   * Shows the value, counting up from 0 the first time (unless animations are off).
+   *
+   */
   private show() {
     const element = this.el.nativeElement;
     const target = Number(this.value);

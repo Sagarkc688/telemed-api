@@ -171,29 +171,7 @@ All doctor DATA comes from the API (TelemedApi) - this service only decides how 
         </section>
 
 
-                <section data-compodoc="block-relationships">
-            <h3>Relationships</h3>
-
-            <div class="row pt-3">
-                <div class="col-sm-6">
-                    <h4>Used by</h4>
-                        <ul class="list-unstyled relationships-list">
-                                <li>
-                                            <code><a href="../components/BookAppointment.html" target="_self" >BookAppointment</a></code>
-                                </li>
-                                <li>
-                                            <code><a href="../components/Doctor.html" target="_self" >Doctor</a></code>
-                                </li>
-                        </ul>
-                </div>
-
-                <div class="col-sm-6">
-                    <h4>Depends on</h4>
-                        <p class="comment"><i>No results matching.</i></p>
-                </div>
             </div>
-        </section>
-    </div>
 
     <div class="tab-pane fade " id="api">
             <section data-compodoc="block-index">
@@ -265,15 +243,15 @@ All doctor DATA comes from the API (TelemedApi) - this service only decides how 
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="42"
-                                    class="link-to-prism">src/app/services/doctor-data.ts:42</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="64"
+                                    class="link-to-prism">src/app/services/doctor-data.ts:64</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>a short &quot;About&quot; paragraph built from the doctor&#39;s real data</p>
+                        <div class="io-description"><p>A short &quot;About&quot; paragraph built from the doctor&#39;s real data.</p>
 </div>
 
                             <div class="io-description">
@@ -285,6 +263,7 @@ All doctor DATA comes from the API (TelemedApi) - this service only decides how 
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -299,6 +278,10 @@ All doctor DATA comes from the API (TelemedApi) - this service only decides how 
                                             </td>
 
 
+                                            <td>
+                                                    <p>A doctor from the API.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -334,15 +317,15 @@ All doctor DATA comes from the API (TelemedApi) - this service only decides how 
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="28"
-                                    class="link-to-prism">src/app/services/doctor-data.ts:28</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="42"
+                                    class="link-to-prism">src/app/services/doctor-data.ts:42</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>each doctor&#39;s photo: D101 -&gt; &quot;images/doctors/D101.jpg&quot;</p>
+                        <div class="io-description"><p>Each doctor&#39;s photo: D101 -&gt; &quot;images/doctors/D101.jpg&quot;.</p>
 </div>
 
                             <div class="io-description">
@@ -354,6 +337,7 @@ All doctor DATA comes from the API (TelemedApi) - this service only decides how 
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -368,6 +352,10 @@ All doctor DATA comes from the API (TelemedApi) - this service only decides how 
                                             </td>
 
 
+                                            <td>
+                                                    <p>The doctor id, e.g. D101.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -403,15 +391,15 @@ All doctor DATA comes from the API (TelemedApi) - this service only decides how 
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="20"
-                                    class="link-to-prism">src/app/services/doctor-data.ts:20</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="30"
+                                    class="link-to-prism">src/app/services/doctor-data.ts:30</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>[&quot;Tue&quot;, &quot;Wed&quot;, &quot;Mon&quot;] -&gt; &quot;Mon, Tue, Wed&quot; (week order)</p>
+                        <div class="io-description"><p>[&quot;Tue&quot;, &quot;Wed&quot;, &quot;Mon&quot;] -&gt; &quot;Mon, Tue, Wed&quot; (week order).</p>
 </div>
 
                             <div class="io-description">
@@ -423,6 +411,7 @@ All doctor DATA comes from the API (TelemedApi) - this service only decides how 
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -437,6 +426,10 @@ All doctor DATA comes from the API (TelemedApi) - this service only decides how 
                                             </td>
 
 
+                                            <td>
+                                                    <p>Working days in any order.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -472,15 +465,15 @@ All doctor DATA comes from the API (TelemedApi) - this service only decides how 
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="13"
-                                    class="link-to-prism">src/app/services/doctor-data.ts:13</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="19"
+                                    class="link-to-prism">src/app/services/doctor-data.ts:19</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>&quot;Mental Health&quot; -&gt; &quot;spec-mental-health&quot; (the specialty chip style in styles.css)</p>
+                        <div class="io-description"><p>&quot;Mental Health&quot; -&gt; &quot;spec-mental-health&quot; (the specialty chip style in styles.css).</p>
 </div>
 
                             <div class="io-description">
@@ -492,6 +485,7 @@ All doctor DATA comes from the API (TelemedApi) - this service only decides how 
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -506,6 +500,10 @@ All doctor DATA comes from the API (TelemedApi) - this service only decides how 
                                             </td>
 
 
+                                            <td>
+                                                    <p>A specialty name (empty for all).</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -541,15 +539,15 @@ All doctor DATA comes from the API (TelemedApi) - this service only decides how 
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="35"
-                                    class="link-to-prism">src/app/services/doctor-data.ts:35</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="53"
+                                    class="link-to-prism">src/app/services/doctor-data.ts:53</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>if a photo is missing (e.g. a new doctor added by admin), show a plain placeholder instead</p>
+                        <div class="io-description"><p>If a photo is missing (e.g. a new doctor added by admin), show a plain placeholder instead.</p>
 </div>
 
                             <div class="io-description">
@@ -561,6 +559,7 @@ All doctor DATA comes from the API (TelemedApi) - this service only decides how 
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -575,6 +574,10 @@ All doctor DATA comes from the API (TelemedApi) - this service only decides how 
                                             </td>
 
 
+                                            <td>
+                                                    <p>The browser event.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -600,21 +603,31 @@ All doctor DATA comes from the API (TelemedApi) - this service only decides how 
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable } from &#x27;@angular/core&#x27;;
 
 /**
+ *
  * Display helpers for doctors: CSS classes, photos and text.
  * All doctor DATA comes from the API (TelemedApi) - this service only decides how it LOOKS.
+ *
  */
 @Injectable({ providedIn: &#x27;root&#x27; })
 export class DoctorData {
 
   /**
-   * &quot;Mental Health&quot; -&gt; &quot;spec-mental-health&quot; (the specialty chip style in styles.css)
+   *
+   * &quot;Mental Health&quot; -&gt; &quot;spec-mental-health&quot; (the specialty chip style in styles.css).
+   *
+   * @param specialty A specialty name (empty for all).
+   *
    */
   specialtyClass(specialty: string) {
     return &#x27;spec-&#x27; + specialty.toLowerCase().replace(/ /g, &#x27;-&#x27;);
   }
 
   /**
-   * [&quot;Tue&quot;, &quot;Wed&quot;, &quot;Mon&quot;] -&gt; &quot;Mon, Tue, Wed&quot; (week order)
+   *
+   * [&quot;Tue&quot;, &quot;Wed&quot;, &quot;Mon&quot;] -&gt; &quot;Mon, Tue, Wed&quot; (week order).
+   *
+   * @param days Working days in any order.
+   *
    */
   sortDays(days: string[]) {
     const week &#x3D; [&#x27;Mon&#x27;, &#x27;Tue&#x27;, &#x27;Wed&#x27;, &#x27;Thu&#x27;, &#x27;Fri&#x27;, &#x27;Sat&#x27;, &#x27;Sun&#x27;];
@@ -622,21 +635,33 @@ export class DoctorData {
   }
 
   /**
-   * each doctor&#x27;s photo: D101 -&gt; &quot;images/doctors/D101.jpg&quot;
+   *
+   * Each doctor&#x27;s photo: D101 -&gt; &quot;images/doctors/D101.jpg&quot;.
+   *
+   * @param doctorId The doctor id, e.g. D101.
+   *
    */
   doctorImage(doctorId: string) {
     return &#x27;images/doctors/&#x27; + doctorId + &#x27;.jpg&#x27;;
   }
 
   /**
-   * if a photo is missing (e.g. a new doctor added by admin), show a plain placeholder instead
+   *
+   * If a photo is missing (e.g. a new doctor added by admin), show a plain placeholder instead.
+   *
+   * @param event The browser event.
+   *
    */
   useFallbackImage(event: Event) {
     (event.target as HTMLImageElement).src &#x3D; &#x27;images/avatar-placeholder.svg&#x27;;
   }
 
   /**
-   * a short &quot;About&quot; paragraph built from the doctor&#x27;s real data
+   *
+   * A short &quot;About&quot; paragraph built from the doctor&#x27;s real data.
+   *
+   * @param doctor A doctor from the API.
+   *
    */
   doctorAbout(doctor: any) {
     const focus: any &#x3D; {

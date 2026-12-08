@@ -4,7 +4,9 @@ import { TelemedApi } from '../../services/telemed-api';
 import { futureDate, toIsoDate } from '../../shared/booking-options';
 
 /**
+ *
  * Doctor's notes form: diagnosis, notes and follow-up date; saving completes the appointment.
+ *
  */
 @Component({
   selector: 'app-notes-form',
@@ -14,27 +16,66 @@ import { futureDate, toIsoDate } from '../../shared/booking-options';
 })
 export class NotesForm {
   /**
-   * IN: the whole appointment (we update it on screen after saving)
+   *
+   * IN: the whole appointment (we update it on screen after saving).
+   *
    */
   @Input({ required: true }) appointment: any;
 
-  /** Open. */
+  /**
+   *
+   * True when the notes form is open.
+   *
+   */
   open: boolean = false;
-  /** Notes form. */
+
+  /**
+   *
+   * The doctor's notes form: diagnosis, notes, urgency and follow-up date.
+   *
+   */
   notesForm: any;
-  /** Saving. */
+
+  /**
+   *
+   * True while a request is being sent, so the button is disabled and cannot be pressed twice.
+   *
+   */
   saving: boolean = false;
-  /** Message. */
+
+  /**
+   *
+   * Success message shown after something has been saved.
+   *
+   */
   message: string = '';
-  /** Error message. */
+
+  /**
+   *
+   * Error message shown when the API call fails (empty means no error).
+   *
+   */
   errorMessage: string = '';
-  /** Tomorrow. */
+
+  /**
+   *
+   * Tomorrow's date as YYYY-MM-DD - the earliest date that can be chosen.
+   *
+   */
   tomorrow = toIsoDate(new Date(Date.now() + 24 * 60 * 60 * 1000));
 
-  /** Angular injects the services this class uses. */
+  /**
+   *
+   * Gets the form builder and the API service.
+   *
+   */
   constructor(private formBuilder: FormBuilder, private telemedApi: TelemedApi) {}
 
-  /** Angular lifecycle hook (ngOnInit). */
+  /**
+   *
+   * Builds the form, filled in with any notes already written.
+   *
+   */
   ngOnInit() {
     // start with the notes already saved (if the doctor is updating them)
     const current = this.appointment.consultation_notes;
@@ -46,13 +87,23 @@ export class NotesForm {
     });
   }
 
-  /** Is invalid. */
+  /**
+   *
+   * Checks whether a form field should show its error message (it is invalid and has been touched).
+   *
+   * @param control The form control to check.
+   *
+   */
   isInvalid(control: string) {
     return this.notesForm.controls[control].invalid &&
            this.notesForm.controls[control].touched;
   }
 
-  /** Save. */
+  /**
+   *
+   * Saves the notes (PUT /notes), which also completes the appointment.
+   *
+   */
   save() {
     if (this.notesForm.invalid) {
       this.notesForm.markAllAsTouched();

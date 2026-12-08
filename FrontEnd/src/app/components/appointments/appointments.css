@@ -1,14 +1,3 @@
-.page-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 20px;
-}
-.head-img {
-  filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.18));
-}
-
 /* ===== filters ===== */
 .filter-bar {
   display: flex;

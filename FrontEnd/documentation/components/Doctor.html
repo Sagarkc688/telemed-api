@@ -181,13 +181,6 @@
 
 
 
-            <tr>
-                <td class="col-md-3">providers</td>
-                <td class="col-md-9">
-                                <code><a href="../injectables/DoctorData.html" target="_self" >DoctorData</a></code>
-                                <code><a href="../injectables/TelemedApi.html" target="_self" >TelemedApi</a></code>
-                </td>
-            </tr>
 
 
             <tr>
@@ -250,12 +243,6 @@
                         <ul class="list-unstyled relationships-list">
                                 <li>
                                             <code><a href="https://angular.dev/api/router/RouterModule" target="_blank" >RouterModule</a></code>
-                                </li>
-                                <li>
-                                            <code><a href="../injectables/DoctorData.html" target="_self" >DoctorData</a></code>
-                                </li>
-                                <li>
-                                            <code><a href="../injectables/TelemedApi.html" target="_self" >TelemedApi</a></code>
                                 </li>
                         </ul>
                 </div>
@@ -350,13 +337,13 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/components/doctor/doctor.ts:33</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="67" class="link-to-prism">src/app/components/doctor/doctor.ts:67</a></div>
                             </td>
                         </tr>
 
                 <tr>
                     <td class="col-md-4">
-                            <div class="io-description"><p>Angular injects the services this class uses.</p>
+                            <div class="io-description"><p>Gets the services, the doctor id from the URL and the sanitizer for the map.</p>
 </div>
                             <div>
                                     <b>Parameters :</b>
@@ -455,15 +442,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="77"
-                                    class="link-to-prism">src/app/components/doctor/doctor.ts:77</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="121"
+                                    class="link-to-prism">src/app/components/doctor/doctor.ts:121</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>true if the doctor works on this day</p>
+                        <div class="io-description"><p>True if the doctor works on this day.</p>
 </div>
 
                             <div class="io-description">
@@ -475,6 +462,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -489,6 +477,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>A day, e.g. &quot;Mon&quot;.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -524,15 +516,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="86"
-                                    class="link-to-prism">src/app/components/doctor/doctor.ts:86</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="132"
+                                    class="link-to-prism">src/app/components/doctor/doctor.ts:132</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Build an OpenStreetMap link from the clinic&#39;s GeoJSON [lng, lat]</p>
+                        <div class="io-description"><p>Build an OpenStreetMap link from the clinic&#39;s GeoJSON [lng, lat].</p>
 </div>
 
                         <div class="io-description">
@@ -563,15 +555,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="42"
-                                    class="link-to-prism">src/app/components/doctor/doctor.ts:42</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="84"
+                                    class="link-to-prism">src/app/components/doctor/doctor.ts:84</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Angular lifecycle hook (ngOnInit).</p>
+                        <div class="io-description"><p>Loads the doctor from the API and builds the map links.</p>
 </div>
 
                         <div class="io-description">
@@ -613,13 +605,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/components/doctor/doctor.ts:33</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="67" class="link-to-prism">src/app/components/doctor/doctor.ts:67</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Directions url.</p>
+                    <div class="io-description"><p>Link that opens directions to the clinic in Google Maps.</p>
 </div>
                 </td>
             </tr>
@@ -650,13 +642,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="20" class="link-to-prism">src/app/components/doctor/doctor.ts:20</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/components/doctor/doctor.ts:25</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Doctor.</p>
+                    <div class="io-description"><p>The doctor loaded from the API (null until it arrives).</p>
 </div>
                 </td>
             </tr>
@@ -687,13 +679,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="26" class="link-to-prism">src/app/components/doctor/doctor.ts:26</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="46" class="link-to-prism">src/app/components/doctor/doctor.ts:46</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Error message.</p>
+                    <div class="io-description"><p>Error message shown when the API call fails (empty means no error).</p>
 </div>
                 </td>
             </tr>
@@ -724,13 +716,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/components/doctor/doctor.ts:22</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/components/doctor/doctor.ts:32</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Loading.</p>
+                    <div class="io-description"><p>True while the data is loading from the API, so a spinner can be shown.</p>
 </div>
                 </td>
             </tr>
@@ -761,13 +753,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/components/doctor/doctor.ts:31</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="60" class="link-to-prism">src/app/components/doctor/doctor.ts:60</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Map url.</p>
+                    <div class="io-description"><p>Safe Google Maps link for the clinic, shown in the map frame.</p>
 </div>
                 </td>
             </tr>
@@ -798,13 +790,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="24" class="link-to-prism">src/app/components/doctor/doctor.ts:24</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/components/doctor/doctor.ts:39</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Not found.</p>
+                    <div class="io-description"><p>True if the API answered 404 because the doctor does not exist.</p>
 </div>
                 </td>
             </tr>
@@ -835,13 +827,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/components/doctor/doctor.ts:29</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">src/app/components/doctor/doctor.ts:53</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Week days.</p>
+                    <div class="io-description"><p>The days of the week in order, used for the working-day buttons.</p>
 </div>
                 </td>
             </tr>
@@ -862,39 +854,81 @@ import { DoctorData } from &#x27;../../services/doctor-data&#x27;;
 import { TelemedApi } from &#x27;../../services/telemed-api&#x27;;
 
 /**
+ *
  * Doctor profile page: photo, details, about text and a map of the clinic.
+ *
  */
 @Component({
   selector: &#x27;app-doctor&#x27;,
   imports: [RouterModule],
-  providers: [DoctorData, TelemedApi],
   templateUrl: &#x27;./doctor.html&#x27;,
   styleUrl: &#x27;./doctor.css&#x27;
 })
 export class Doctor {
-  /** Doctor. */
+  /**
+   *
+   * The doctor loaded from the API (null until it arrives).
+   *
+   */
   doctor: any &#x3D; null;
-  /** Loading. */
+
+  /**
+   *
+   * True while the data is loading from the API, so a spinner can be shown.
+   *
+   */
   loading: boolean &#x3D; true;
-  /** Not found. */
+
+  /**
+   *
+   * True if the API answered 404 because the doctor does not exist.
+   *
+   */
   notFound: boolean &#x3D; false;
-  /** Error message. */
+
+  /**
+   *
+   * Error message shown when the API call fails (empty means no error).
+   *
+   */
   errorMessage: string &#x3D; &#x27;&#x27;;
 
-  /** Week days. */
+  /**
+   *
+   * The days of the week in order, used for the working-day buttons.
+   *
+   */
   weekDays: string[] &#x3D; [&#x27;Mon&#x27;, &#x27;Tue&#x27;, &#x27;Wed&#x27;, &#x27;Thu&#x27;, &#x27;Fri&#x27;, &#x27;Sat&#x27;, &#x27;Sun&#x27;];
-  /** Map url. */
+
+  /**
+   *
+   * Safe Google Maps link for the clinic, shown in the map frame.
+   *
+   */
   mapUrl: SafeResourceUrl | null &#x3D; null;
-  /** Directions url. */
+
+  /**
+   *
+   * Link that opens directions to the clinic in Google Maps.
+   *
+   */
   directionsUrl: string &#x3D; &#x27;&#x27;;
 
-  /** Angular injects the services this class uses. */
+  /**
+   *
+   * Gets the services, the doctor id from the URL and the sanitizer for the map.
+   *
+   */
   constructor(protected doctorData: DoctorData,
               private telemedApi: TelemedApi,
               private route: ActivatedRoute,
               private sanitizer: DomSanitizer) {}
 
-  /** Angular lifecycle hook (ngOnInit). */
+  /**
+   *
+   * Loads the doctor from the API and builds the map links.
+   *
+   */
   ngOnInit() {
     this.route.paramMap.pipe(
       // new id in the URL -&gt; cancel any old request, fetch this doctor
@@ -925,10 +959,12 @@ export class Doctor {
     });
   }
 
-
-
   /**
-   * true if the doctor works on this day
+   *
+   * True if the doctor works on this day.
+   *
+   * @param day A day, e.g. &quot;Mon&quot;.
+   *
    */
   isAvailable(day: string) {
     return this.doctor.available_days.some(
@@ -937,7 +973,9 @@ export class Doctor {
   }
 
   /**
-   * Build an OpenStreetMap link from the clinic&#x27;s GeoJSON [lng, lat]
+   *
+   * Build an OpenStreetMap link from the clinic&#x27;s GeoJSON [lng, lat].
+   *
    */
   makeMap() {
     let lng &#x3D; this.doctor.clinic.location.coordinates[0];
@@ -1101,20 +1139,6 @@ export class Doctor {
   border-bottom: 1px solid var(--tm-border);
 }
 
-.avatar {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  background: white;
-  color: var(--tm-dark);
-  font-size: 1.8rem;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
 .profile-top .badge {
   border: 2px solid white;
   font-size: 0.85rem;
@@ -1166,11 +1190,7 @@ export class Doctor {
   display: block;
 }
 
-/* 3D specialty icon in the profile header */
-.profile-spec-img {
-  flex-shrink: 0;
-  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.25));
-}</code></pre>
+</code></pre>
     </div>
 
     <div class="tab-pane fade " id="tree">

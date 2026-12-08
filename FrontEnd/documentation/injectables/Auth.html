@@ -258,13 +258,13 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/app/services/auth.ts:17</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/services/auth.ts:25</a></div>
                             </td>
                         </tr>
 
                 <tr>
                     <td class="col-md-4">
-                            <div class="io-description"><p>Angular injects the services this class uses.</p>
+                            <div class="io-description"><p>Gets HttpClient to call the API.</p>
 </div>
                             <div>
                                     <b>Parameters :</b>
@@ -323,15 +323,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="75"
-                                    class="link-to-prism">src/app/services/auth.ts:75</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="113"
+                                    class="link-to-prism">src/app/services/auth.ts:113</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>forget the token on this side</p>
+                        <div class="io-description"><p>Forget the token on this side.</p>
 </div>
 
                         <div class="io-description">
@@ -362,15 +362,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="63"
-                                    class="link-to-prism">src/app/services/auth.ts:63</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="95"
+                                    class="link-to-prism">src/app/services/auth.ts:95</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Get token.</p>
+                        <div class="io-description"><p>The JWT saved in this browser tab, or null when logged out.</p>
 </div>
 
                         <div class="io-description">
@@ -401,15 +401,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="68"
-                                    class="link-to-prism">src/app/services/auth.ts:68</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="104"
+                                    class="link-to-prism">src/app/services/auth.ts:104</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Is logged in.</p>
+                        <div class="io-description"><p>True if a user is logged in.</p>
 </div>
 
                         <div class="io-description">
@@ -440,15 +440,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="25"
-                                    class="link-to-prism">src/app/services/auth.ts:25</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="43"
+                                    class="link-to-prism">src/app/services/auth.ts:43</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>GET /login using Basic Auth -&gt; the API sends back { token }</p>
+                        <div class="io-description"><p>GET /login using Basic Auth -&gt; the API sends back { token }.</p>
 </div>
 
                             <div class="io-description">
@@ -460,6 +460,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -474,6 +475,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The username.</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>password</td>
@@ -486,6 +491,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The password.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -495,7 +504,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An Observable of the API response.</p>
+
                             </div>
                 </td>
             </tr>
@@ -521,8 +531,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="55"
-                                    class="link-to-prism">src/app/services/auth.ts:55</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="82"
+                                    class="link-to-prism">src/app/services/auth.ts:82</a></div>
                         </td>
                     </tr>
 
@@ -530,13 +540,17 @@
             <tr>
                 <td class="col-md-4">
                         <div class="io-description"><p>GET /logout - the API puts the token on its blacklist
-(the interceptor adds the token header for us)</p>
+(the interceptor adds the token header for us).</p>
 </div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
 
                         </div>
+                            <div class="io-description">
+                                <p>An Observable of the API response.</p>
+
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -563,16 +577,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="84"
-                                    class="link-to-prism">src/app/services/auth.ts:84</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="124"
+                                    class="link-to-prism">src/app/services/auth.ts:124</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>a JWT has 3 parts: header.PAYLOAD.signature
-the payload holds the user details - we read it to show the name and role</p>
+                        <div class="io-description"><p>A JWT has 3 parts: header.PAYLOAD.signature
+the payload holds the user details - we read it to show the name and role.</p>
 </div>
 
                         <div class="io-description">
@@ -603,15 +617,15 @@ the payload holds the user details - we read it to show the name and role</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="42"
-                                    class="link-to-prism">src/app/services/auth.ts:42</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="65"
+                                    class="link-to-prism">src/app/services/auth.ts:65</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>POST /register - creates a PATIENT account (the API reads request.form, so we send FormData)</p>
+                        <div class="io-description"><p>POST /register - creates a PATIENT account (the API reads request.form, so we send FormData).</p>
 </div>
 
                             <div class="io-description">
@@ -623,6 +637,7 @@ the payload holds the user details - we read it to show the name and role</p>
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -637,6 +652,10 @@ the payload holds the user details - we read it to show the name and role</p>
                                             </td>
 
 
+                                            <td>
+                                                    <p>Name, username, email and password.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -646,7 +665,8 @@ the payload holds the user details - we read it to show the name and role</p>
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An Observable of the API response.</p>
+
                             </div>
                 </td>
             </tr>
@@ -684,13 +704,13 @@ the payload holds the user details - we read it to show the name and role</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="11" class="link-to-prism">src/app/services/auth.ts:11</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/app/services/auth.ts:17</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Api url.</p>
+                    <div class="io-description"><p>The address of the Flask API.</p>
 </div>
                 </td>
             </tr>
@@ -721,14 +741,14 @@ the payload holds the user details - we read it to show the name and role</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/app/services/auth.ts:17</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/services/auth.ts:25</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>the logged-in user (null when logged out)
-a SIGNAL - anything showing it (like the navbar) updates instantly when it changes</p>
+                    <div class="io-description"><p>The logged-in user (null when logged out)
+a SIGNAL - anything showing it (like the navbar) updates instantly when it changes.</p>
 </div>
                 </td>
             </tr>
@@ -746,24 +766,42 @@ import { HttpClient, HttpHeaders } from &#x27;@angular/common/http&#x27;;
 import { tap, finalize } from &#x27;rxjs&#x27;;
 
 /**
+ *
  * Login, sign up and logout; keeps the JWT and the logged-in user (a signal).
+ *
  */
 @Injectable({ providedIn: &#x27;root&#x27; })
 export class Auth {
-  /** Api url. */
+  /**
+   *
+   * The address of the Flask API.
+   *
+   */
   private apiUrl &#x3D; &#x27;http://localhost:5001/api/v1.0&#x27;;
 
   /**
-   * the logged-in user (null when logged out)
-   * a SIGNAL - anything showing it (like the navbar) updates instantly when it changes
+   *
+   * The logged-in user (null when logged out)
+   * a SIGNAL - anything showing it (like the navbar) updates instantly when it changes.
+   *
    */
   user &#x3D; signal&lt;any&gt;(this.readUserFromToken());
 
-  /** Angular injects the services this class uses. */
+  /**
+   *
+   * Gets HttpClient to call the API.
+   *
+   */
   constructor(private http: HttpClient) {}
 
   /**
-   * GET /login using Basic Auth -&gt; the API sends back { token }
+   *
+   * GET /login using Basic Auth -&gt; the API sends back { token }.
+   *
+   * @param username The username.
+   * @param password The password.
+   * @returns An Observable of the API response.
+   *
    */
   login(username: string, password: string) {
     const headers &#x3D; new HttpHeaders({
@@ -780,7 +818,12 @@ export class Auth {
   }
 
   /**
-   * POST /register - creates a PATIENT account (the API reads request.form, so we send FormData)
+   *
+   * POST /register - creates a PATIENT account (the API reads request.form, so we send FormData).
+   *
+   * @param details Name, username, email and password.
+   * @returns An Observable of the API response.
+   *
    */
   register(details: { name: string, username: string, email: string, password: string }) {
     const formData &#x3D; new FormData();
@@ -792,8 +835,12 @@ export class Auth {
   }
 
   /**
+   *
    * GET /logout - the API puts the token on its blacklist
-   * (the interceptor adds the token header for us)
+   * (the interceptor adds the token header for us).
+   *
+   * @returns An Observable of the API response.
+   *
    */
   logout() {
     return this.http.get(this.apiUrl + &#x27;/logout&#x27;).pipe(
@@ -802,18 +849,29 @@ export class Auth {
       finalize(() &#x3D;&gt; this.clearToken())
     );
   }
-  /** Get token. */
+
+  /**
+   *
+   * The JWT saved in this browser tab, or null when logged out.
+   *
+   */
   getToken() {
     return sessionStorage.getItem(&#x27;token&#x27;);
   }
 
-  /** Is logged in. */
+  /**
+   *
+   * True if a user is logged in.
+   *
+   */
   isLoggedIn() {
     return this.user() !&#x3D;&#x3D; null;
   }
 
   /**
-   * forget the token on this side
+   *
+   * Forget the token on this side.
+   *
    */
   clearToken() {
     sessionStorage.removeItem(&#x27;token&#x27;);
@@ -821,8 +879,10 @@ export class Auth {
   }
 
   /**
-   * a JWT has 3 parts: header.PAYLOAD.signature
-   * the payload holds the user details - we read it to show the name and role
+   *
+   * A JWT has 3 parts: header.PAYLOAD.signature
+   * the payload holds the user details - we read it to show the name and role.
+   *
    */
   private readUserFromToken() {
     const token &#x3D; sessionStorage.getItem(&#x27;token&#x27;);

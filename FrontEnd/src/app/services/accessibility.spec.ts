@@ -39,9 +39,4 @@ describe('Accessibility', () => {
     const saved = JSON.parse(localStorage.getItem('tm-accessibility')!);
     expect(saved.underlineLinks).toBeTrue();
   });
-
-  it('reduce motion should count as reduced motion', () => {
-    service.toggleMotion();
-    expect(service.motionIsReduced()).toBeTrue();
-  });
 });

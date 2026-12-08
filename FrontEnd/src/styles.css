@@ -131,15 +131,8 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   outline-offset: 2px;
 }
 /* on dark backgrounds use a bright amber ring instead */
-.tm-gradient :focus-visible,
 .site-footer :focus-visible {
   outline-color: #fbbf24;
-}
-
-/* old name kept so existing pages still work - now a FLAT teal, no gradient */
-.tm-gradient {
-  background: var(--tm-primary);
-  color: white;
 }
 
 /* ===== specialty chips: one calm style for all specialties =====
@@ -169,10 +162,8 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   text-decoration: underline;
 }
 
-/* ===== compact page header (title + one line) =====
-   .page-banner is the old name - restyled here so every page gets the same calm header */
-.page-header,
-.page-banner {
+/* ===== compact page header (title + one line) ===== */
+.page-header {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -180,26 +171,13 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   gap: 16px;
   margin-bottom: 24px;
 }
-.page-header h1,
-.page-banner h1 {
+.page-header h1 {
   margin-bottom: 4px;
   font-size: 1.9rem;
 }
-.page-header p,
-.page-banner p {
+.page-header p {
   margin-bottom: 0;
   color: var(--tm-muted);
-}
-.banner-text {
-  flex: 1;
-}
-/* the big photos and 3D icons in old headers are no longer shown */
-.banner-photo,
-.banner-icon {
-  display: none;
-}
-.banner-compact {
-  padding: 0;
 }
 
 /* small label above a heading, e.g. "HOW IT WORKS" */

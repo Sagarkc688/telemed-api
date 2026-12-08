@@ -4,7 +4,11 @@ import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router
 import { filter } from 'rxjs';
 import { Navigation } from './components/navigation/navigation';
 
-/** Page titles for the browser tab (and for screen readers, which read the title out) */
+/**
+ *
+ * Page titles for the browser tab (and for screen readers, which read the title out).
+ *
+ */
 const PAGE_TITLES: { [path: string]: string } = {
   '/': 'Home',
   '/doctors': 'Find a doctor',
@@ -19,7 +23,9 @@ const PAGE_TITLES: { [path: string]: string } = {
 };
 
 /**
+ *
  * Root component: navbar, the page shown by the router, and the footer. Also sets each page title and moves focus to the new page heading.
+ *
  */
 @Component({
   selector: 'app-root',
@@ -28,17 +34,39 @@ const PAGE_TITLES: { [path: string]: string } = {
   styleUrl: './app.css'
 })
 export class App {
-  /** Year. */
+  /**
+   *
+   * The current year, shown in the footer copyright line.
+   *
+   */
   protected year = new Date().getFullYear();
 
-  /** Router. */
+  /**
+   *
+   * The Angular router, used to watch when the page changes.
+   *
+   */
   private router = inject(Router);
-  /** Title service. */
+
+  /**
+   *
+   * Sets the text shown in the browser tab.
+   *
+   */
   private titleService = inject(Title);
-  /** Last path. */
+
+  /**
+   *
+   * The path of the page shown last, so filter changes on the same page are ignored.
+   *
+   */
   private lastPath = '';
 
-  /** Angular injects the services this class uses. */
+  /**
+   *
+   * Watches every page change to update the tab title and move focus to the new page heading.
+   *
+   */
   constructor() {
     // every time a NEW PAGE opens (not just a filter in the URL changing)...
     this.router.events.pipe(filter(event => event instanceof NavigationEnd))
@@ -62,14 +90,24 @@ export class App {
       });
   }
 
-  /** Page title. */
+  /**
+   *
+   * Works out the tab title for a page from its URL path.
+   *
+   * @param path The URL path.
+   *
+   */
   pageTitle(path: string) {
     if (path.endsWith('/book')) return 'Book an appointment';
     if (path.startsWith('/doctors/')) return 'Doctor profile';
     return PAGE_TITLES[path] || 'Telemedicine';
   }
 
-  /** Focus heading. */
+  /**
+   *
+   * Moves keyboard and screen reader focus to the h1 of the new page.
+   *
+   */
   private focusHeading() {
     const heading = document.querySelector('main h1') as HTMLElement | null;
     if (heading) {

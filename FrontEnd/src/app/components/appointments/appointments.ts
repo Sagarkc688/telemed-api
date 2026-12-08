@@ -12,7 +12,9 @@ import { Prescriptions } from '../prescriptions/prescriptions';
 import { FeedbackForm } from '../feedback-form/feedback-form';
 
 /**
+ *
  * Appointments page: filtered, paged list of consultations for the logged-in user (patient, doctor or admin).
+ *
  */
 @Component({
   selector: 'app-appointments',
@@ -22,57 +24,142 @@ import { FeedbackForm } from '../feedback-form/feedback-form';
   styleUrl: './appointments.css'
 })
 export class Appointments {
-  /** Appointments. */
+  /**
+   *
+   * The appointments on the current page.
+   *
+   */
   appointments: any[] = [];
-  /** Page. */
+
+  /**
+   *
+   * The current page number (starts at 1).
+   *
+   */
   page: number = 1;
-  /** Page size. */
+
+  /**
+   *
+   * How many appointments are shown on each page.
+   *
+   */
   pageSize: number = 5;
 
   /**
-   * filters - all read from (and written to) the URL
+   *
+   * Filters - all read from (and written to) the URL.
+   *
    */
   status: string = '';
-  /** Urgency. */
+
+  /**
+   *
+   * The urgency filter (empty means all).
+   *
+   */
   urgency: string = '';
-  /** Specialty. */
+
+  /**
+   *
+   * The specialty filter (empty means all).
+   *
+   */
   specialty: string = '';
-  /** Symptom. */
+
+  /**
+   *
+   * The symptom filter (empty means all).
+   *
+   */
   symptom: string = '';
-  /** Date from. */
+
+  /**
+   *
+   * Only show appointments on or after this date.
+   *
+   */
   dateFrom: string = '';
-  /** Date to. */
+
+  /**
+   *
+   * Only show appointments on or before this date.
+   *
+   */
   dateTo: string = '';
 
-  /** Loading. */
+  /**
+   *
+   * True while the data is loading from the API, so a spinner can be shown.
+   *
+   */
   loading: boolean = true;
-  /** Error message. */
-  errorMessage: string = '';
-  /** Open id. */
-  openId: string | null = null;     // which appointment is expanded
-  /** Show filters. */
-  showFilters: boolean = false;     // the filter bar opens with the "Filters" button
 
-  /** Statuses. */
+  /**
+   *
+   * Error message shown when the API call fails (empty means no error).
+   *
+   */
+  errorMessage: string = '';
+
+  /**
+   *
+   * The id of the appointment whose details are open (null means none).
+   *
+   */
+  openId: string | null = null;
+
+  /**
+   *
+   * True when the filter bar is open (the Filters button).
+   *
+   */
+  showFilters: boolean = false;
+
+  /**
+   *
+   * The appointment statuses, for the status filter.
+   *
+   */
   statuses = ['pending', 'booked', 'completed', 'cancelled'];
-  /** Urgencies. */
+
+  /**
+   *
+   * The urgency levels, for the urgency filter.
+   *
+   */
   urgencies = ['low', 'medium', 'high'];
-  /** Specialties. */
+
+  /**
+   *
+   * The six specialties offered, used in the specialty dropdowns.
+   *
+   */
   specialties = ['General Practice', 'Dermatology', 'Cardiology',
                  'Paediatrics', 'Mental Health', 'Respiratory'];
+
   /**
-   * suggestions for the symptom box (the API matches the name exactly)
+   *
+   * Suggestions for the symptom box (the API matches the name exactly).
+   *
    */
   commonSymptoms = ['Headache', 'Fever', 'Cough', 'Sore throat', 'Rash', 'Chest pain',
                     'Shortness of breath', 'Anxiety', 'Low mood', 'Dry skin', 'Acne'];
 
-  /** Angular injects the services this class uses. */
+  /**
+   *
+   * Gets the API service, the logged-in user and the router.
+   *
+   */
   constructor(private telemedApi: TelemedApi,
               private route: ActivatedRoute,
               private router: Router,
               protected auth: Auth) {}
 
-  /** Angular lifecycle hook (ngOnInit). */
+  /**
+   *
+   * Reads the filters and page from the URL and loads the matching appointments (switchMap cancels old requests).
+   *
+   */
   ngOnInit() {
     // /appointments?page=2&status=completed&specialty=Cardiology&date_from=2026-01-01 ...
     this.route.queryParamMap.pipe(
@@ -111,7 +198,9 @@ export class Appointments {
   }
 
   /**
-   * heading depends on who is logged in
+   *
+   * Heading depends on who is logged in.
+   *
    */
   heading() {
     const role = this.auth.user()?.role;
@@ -121,7 +210,11 @@ export class Appointments {
   }
 
   /**
-   * change the page/filters by changing the URL - so Back button and bookmarks work
+   *
+   * Change the page/filters by changing the URL - so Back button and bookmarks work.
+   *
+   * @param changes Only the fields to change.
+   *
    */
   updateUrl(changes: any) {
     this.router.navigate([], {
@@ -132,32 +225,53 @@ export class Appointments {
   }
 
   /**
-   * one method for every filter: setFilter('status', 'completed') - always back to page 1
+   *
+   * One method for every filter: setFilter('status', 'completed') - always back to page 1.
+   *
+   * @param name The filter to change, e.g. "status".
+   * @param value The new value (empty removes the filter).
+   *
    */
   setFilter(name: string, value: string) {
     this.updateUrl({ [name]: value.trim() || null, page: 1 });   // null removes it from the URL
   }
 
-  /** Has filters. */
+  /**
+   *
+   * True if any filter is in use (shows the Clear filters button).
+   *
+   */
   hasFilters() {
     return !!(this.status || this.urgency || this.specialty ||
               this.symptom || this.dateFrom || this.dateTo);
   }
 
-  /** Clear filters. */
+  /**
+   *
+   * Removes every filter from the URL and goes back to page 1.
+   *
+   */
   clearFilters() {
     this.updateUrl({ status: null, urgency: null, specialty: null, symptom: null,
                      date_from: null, date_to: null, page: 1 });
   }
 
-  /** Previous page. */
+  /**
+   *
+   * Goes to the previous page of appointments.
+   *
+   */
   previousPage() {
     if (this.page > 1) {
       this.updateUrl({ page: this.page - 1 });
     }
   }
 
-  /** Next page. */
+  /**
+   *
+   * Goes to the next page of appointments.
+   *
+   */
   nextPage() {
     if (this.hasNextPage()) {
       this.updateUrl({ page: this.page + 1 });
@@ -165,19 +279,32 @@ export class Appointments {
   }
 
   /**
-   * the API doesn't send a total, so: a FULL page means there might be more
+   *
+   * The API doesn't send a total, so: a FULL page means there might be more.
+   *
    */
   hasNextPage() {
     return this.appointments.length == this.pageSize;
   }
 
-  /** Toggle. */
+  /**
+   *
+   * Opens an appointment's details, or closes them if they are already open.
+   *
+   * @param id The MongoDB id.
+   *
+   */
   toggle(id: string) {
     this.openId = this.openId == id ? null : id;
   }
 
   /**
-   * the child form told us a symptom was added - show it straight away
+   *
+   * The child form told us a symptom was added - show it straight away.
+   *
+   * @param appointment An appointment from the API.
+   * @param response The new symptom returned by the API.
+   *
    */
   onSymptomAdded(appointment: any, response: any) {
     appointment.symptoms = [...(appointment.symptoms || []), response.symptom];
@@ -185,14 +312,22 @@ export class Appointments {
   }
 
   /**
-   * admin deleted one - take it off the list
+   *
+   * Admin deleted one - take it off the list.
+   *
+   * @param id The MongoDB id.
+   *
    */
   onDeleted(id: string) {
     this.appointments = this.appointments.filter(a => a._id != id);
   }
 
   /**
-   * 4 -> "★★★★☆"
+   *
+   * 4 -> "★★★★☆".
+   *
+   * @param rating A rating from 1 to 5.
+   *
    */
   stars(rating: number) {
     return '★'.repeat(rating) + '☆'.repeat(5 - rating);

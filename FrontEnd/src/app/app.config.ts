@@ -5,7 +5,11 @@ import { provideRouter, withInMemoryScrolling } from '@angular/router';
 
 import { routes } from './app.routes';
 
-/** App setup: the router (with #anchor scrolling) and HttpClient with our JWT interceptor. */
+/**
+ *
+ * App setup: the router (with #anchor scrolling) and HttpClient with our JWT interceptor.
+ *
+ */
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),

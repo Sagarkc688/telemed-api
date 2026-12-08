@@ -170,26 +170,7 @@
         </section>
 
 
-                <section data-compodoc="block-relationships">
-            <h3>Relationships</h3>
-
-            <div class="row pt-3">
-                <div class="col-sm-6">
-                    <h4>Used by</h4>
-                        <ul class="list-unstyled relationships-list">
-                                <li>
-                                            <code><a href="../components/Doctor.html" target="_self" >Doctor</a></code>
-                                </li>
-                        </ul>
-                </div>
-
-                <div class="col-sm-6">
-                    <h4>Depends on</h4>
-                        <p class="comment"><i>No results matching.</i></p>
-                </div>
             </div>
-        </section>
-    </div>
 
     <div class="tab-pane fade " id="api">
             <section data-compodoc="block-index">
@@ -354,13 +335,13 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="12" class="link-to-prism">src/app/services/telemed-api.ts:12</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="16" class="link-to-prism">src/app/services/telemed-api.ts:16</a></div>
                             </td>
                         </tr>
 
                 <tr>
                     <td class="col-md-4">
-                            <div class="io-description"><p>Angular injects the services this class uses.</p>
+                            <div class="io-description"><p>Gets HttpClient to call the API.</p>
 </div>
                             <div>
                                     <b>Parameters :</b>
@@ -419,15 +400,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="207"
-                                    class="link-to-prism">src/app/services/telemed-api.ts:207</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="328"
+                                    class="link-to-prism">src/app/services/telemed-api.ts:328</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>POST /doctors - name, specialty, city, years_experience, gmc_number (optional)</p>
+                        <div class="io-description"><p>POST /doctors - name, specialty, city, years_experience, gmc_number (optional).</p>
 </div>
 
                             <div class="io-description">
@@ -439,6 +420,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -453,6 +435,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The new doctor&#39;s details.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -462,7 +448,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An Observable of the API response.</p>
+
                             </div>
                 </td>
             </tr>
@@ -488,8 +475,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="137"
-                                    class="link-to-prism">src/app/services/telemed-api.ts:137</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="212"
+                                    class="link-to-prism">src/app/services/telemed-api.ts:212</a></div>
                         </td>
                     </tr>
 
@@ -497,7 +484,7 @@
             <tr>
                 <td class="col-md-4">
                         <div class="io-description"><p>POST /consultations/<id>/feedback - rating 1-5, comment (optional, max 500)
-patient only, completed appointments only, once only (409 if already given)</p>
+patient only, completed appointments only, once only (409 if already given).</p>
 </div>
 
                             <div class="io-description">
@@ -509,6 +496,7 @@ patient only, completed appointments only, once only (409 if already given)</p>
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -523,6 +511,10 @@ patient only, completed appointments only, once only (409 if already given)</p>
                                             </td>
 
 
+                                            <td>
+                                                    <p>The id of the consultation.</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>feedback</td>
@@ -535,6 +527,10 @@ patient only, completed appointments only, once only (409 if already given)</p>
                                             </td>
 
 
+                                            <td>
+                                                    <p>The rating (1-5) and comment.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -544,7 +540,8 @@ patient only, completed appointments only, once only (409 if already given)</p>
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An Observable of the API response.</p>
+
                             </div>
                 </td>
             </tr>
@@ -570,8 +567,8 @@ patient only, completed appointments only, once only (409 if already given)</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="148"
-                                    class="link-to-prism">src/app/services/telemed-api.ts:148</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="229"
+                                    class="link-to-prism">src/app/services/telemed-api.ts:229</a></div>
                         </td>
                     </tr>
 
@@ -579,7 +576,7 @@ patient only, completed appointments only, once only (409 if already given)</p>
             <tr>
                 <td class="col-md-4">
                         <div class="io-description"><p>PUT /consultations/<id>/notes - diagnosis (required), notes, follow_up_date, urgency_level
-the API also marks the appointment as completed</p>
+the API also marks the appointment as completed.</p>
 </div>
 
                             <div class="io-description">
@@ -591,6 +588,7 @@ the API also marks the appointment as completed</p>
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -605,6 +603,10 @@ the API also marks the appointment as completed</p>
                                             </td>
 
 
+                                            <td>
+                                                    <p>The id of the consultation.</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>notes</td>
@@ -617,6 +619,10 @@ the API also marks the appointment as completed</p>
                                             </td>
 
 
+                                            <td>
+                                                    <p>Diagnosis, notes, urgency and follow-up date.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -626,7 +632,8 @@ the API also marks the appointment as completed</p>
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An Observable of the API response.</p>
+
                             </div>
                 </td>
             </tr>
@@ -652,15 +659,15 @@ the API also marks the appointment as completed</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="181"
-                                    class="link-to-prism">src/app/services/telemed-api.ts:181</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="284"
+                                    class="link-to-prism">src/app/services/telemed-api.ts:284</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>POST - medicine, dosage, frequency, duration_days (doctor)</p>
+                        <div class="io-description"><p>POST - medicine, dosage, frequency, duration_days (doctor).</p>
 </div>
 
                             <div class="io-description">
@@ -672,6 +679,7 @@ the API also marks the appointment as completed</p>
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -686,6 +694,10 @@ the API also marks the appointment as completed</p>
                                             </td>
 
 
+                                            <td>
+                                                    <p>The id of the consultation.</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>prescription</td>
@@ -698,6 +710,10 @@ the API also marks the appointment as completed</p>
                                             </td>
 
 
+                                            <td>
+                                                    <p>Medicine, dosage, frequency and duration_days.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -707,7 +723,8 @@ the API also marks the appointment as completed</p>
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An Observable of the API response.</p>
+
                             </div>
                 </td>
             </tr>
@@ -733,15 +750,15 @@ the API also marks the appointment as completed</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="124"
-                                    class="link-to-prism">src/app/services/telemed-api.ts:124</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="193"
+                                    class="link-to-prism">src/app/services/telemed-api.ts:193</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>POST /consultations/<id>/symptoms (patient or admin) - 999 warning for emergencies</p>
+                        <div class="io-description"><p>POST /consultations/<id>/symptoms (patient or admin) - 999 warning for emergencies.</p>
 </div>
 
                             <div class="io-description">
@@ -753,6 +770,7 @@ the API also marks the appointment as completed</p>
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -767,6 +785,10 @@ the API also marks the appointment as completed</p>
                                             </td>
 
 
+                                            <td>
+                                                    <p>The id of the consultation.</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>symptom</td>
@@ -779,6 +801,10 @@ the API also marks the appointment as completed</p>
                                             </td>
 
 
+                                            <td>
+                                                    <p>The symptom: name, severity and duration_days.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -788,7 +814,8 @@ the API also marks the appointment as completed</p>
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An Observable of the API response.</p>
+
                             </div>
                 </td>
             </tr>
@@ -814,15 +841,15 @@ the API also marks the appointment as completed</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="94"
-                                    class="link-to-prism">src/app/services/telemed-api.ts:94</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="146"
+                                    class="link-to-prism">src/app/services/telemed-api.ts:146</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>POST /consultations - book (patient)</p>
+                        <div class="io-description"><p>POST /consultations - book (patient).</p>
 </div>
 
                             <div class="io-description">
@@ -834,6 +861,7 @@ the API also marks the appointment as completed</p>
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -848,6 +876,10 @@ the API also marks the appointment as completed</p>
                                             </td>
 
 
+                                            <td>
+                                                    <p>The booking details from the form.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -857,7 +889,8 @@ the API also marks the appointment as completed</p>
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An Observable of the API response.</p>
+
                             </div>
                 </td>
             </tr>
@@ -883,15 +916,15 @@ the API also marks the appointment as completed</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="117"
-                                    class="link-to-prism">src/app/services/telemed-api.ts:117</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="180"
+                                    class="link-to-prism">src/app/services/telemed-api.ts:180</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>DELETE /consultations/<id> - admin only</p>
+                        <div class="io-description"><p>DELETE /consultations/<id> - admin only.</p>
 </div>
 
                             <div class="io-description">
@@ -903,6 +936,7 @@ the API also marks the appointment as completed</p>
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -917,6 +951,10 @@ the API also marks the appointment as completed</p>
                                             </td>
 
 
+                                            <td>
+                                                    <p>The MongoDB id.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -926,7 +964,8 @@ the API also marks the appointment as completed</p>
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An Observable of the API response.</p>
+
                             </div>
                 </td>
             </tr>
@@ -952,15 +991,15 @@ the API also marks the appointment as completed</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="221"
-                                    class="link-to-prism">src/app/services/telemed-api.ts:221</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="353"
+                                    class="link-to-prism">src/app/services/telemed-api.ts:353</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>DELETE /doctors/&lt;_id&gt; - the API refuses (409) if the doctor has upcoming appointments</p>
+                        <div class="io-description"><p>DELETE /doctors/&lt;_id&gt; - the API refuses (409) if the doctor has upcoming appointments.</p>
 </div>
 
                             <div class="io-description">
@@ -972,6 +1011,7 @@ the API also marks the appointment as completed</p>
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -986,6 +1026,10 @@ the API also marks the appointment as completed</p>
                                             </td>
 
 
+                                            <td>
+                                                    <p>The MongoDB id.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -995,7 +1039,8 @@ the API also marks the appointment as completed</p>
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An Observable of the API response.</p>
+
                             </div>
                 </td>
             </tr>
@@ -1021,15 +1066,15 @@ the API also marks the appointment as completed</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="197"
-                                    class="link-to-prism">src/app/services/telemed-api.ts:197</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="313"
+                                    class="link-to-prism">src/app/services/telemed-api.ts:313</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>DELETE (doctor)</p>
+                        <div class="io-description"><p>DELETE (doctor).</p>
 </div>
 
                             <div class="io-description">
@@ -1041,6 +1086,7 @@ the API also marks the appointment as completed</p>
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -1055,6 +1101,10 @@ the API also marks the appointment as completed</p>
                                             </td>
 
 
+                                            <td>
+                                                    <p>The id of the consultation.</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>prescriptionId</td>
@@ -1067,6 +1117,10 @@ the API also marks the appointment as completed</p>
                                             </td>
 
 
+                                            <td>
+                                                    <p>The id of the prescription.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -1076,7 +1130,8 @@ the API also marks the appointment as completed</p>
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An Observable of the API response.</p>
+
                             </div>
                 </td>
             </tr>
@@ -1102,15 +1157,15 @@ the API also marks the appointment as completed</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="87"
-                                    class="link-to-prism">src/app/services/telemed-api.ts:87</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="134"
+                                    class="link-to-prism">src/app/services/telemed-api.ts:134</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>GET /consultations/<id> - one consultation</p>
+                        <div class="io-description"><p>GET /consultations/<id> - one consultation.</p>
 </div>
 
                             <div class="io-description">
@@ -1122,6 +1177,7 @@ the API also marks the appointment as completed</p>
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -1136,6 +1192,10 @@ the API also marks the appointment as completed</p>
                                             </td>
 
 
+                                            <td>
+                                                    <p>The MongoDB id.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -1145,7 +1205,8 @@ the API also marks the appointment as completed</p>
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An Observable of the API response.</p>
+
                             </div>
                 </td>
             </tr>
@@ -1171,15 +1232,15 @@ the API also marks the appointment as completed</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="79"
-                                    class="link-to-prism">src/app/services/telemed-api.ts:79</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="121"
+                                    class="link-to-prism">src/app/services/telemed-api.ts:121</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>GET /consultations?pn=1&amp;ps=5 + any of: status, urgency, specialty, symptom, date_from, date_to</p>
+                        <div class="io-description"><p>GET /consultations?pn=1&amp;ps=5 + any of: status, urgency, specialty, symptom, date_from, date_to.</p>
 </div>
 
                             <div class="io-description">
@@ -1192,6 +1253,7 @@ the API also marks the appointment as completed</p>
                                                 <td>Type</td>
                                             <td>Optional</td>
                                                 <td>Default value</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -1208,6 +1270,10 @@ the API also marks the appointment as completed</p>
                                             <td>
                                             </td>
 
+                                            <td>
+                                                    <p>The page number (starting at 1).</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>pageSize</td>
@@ -1222,6 +1288,10 @@ the API also marks the appointment as completed</p>
                                             <td>
                                             </td>
 
+                                            <td>
+                                                    <p>How many items per page.</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>filters</td>
@@ -1237,6 +1307,10 @@ the API also marks the appointment as completed</p>
                                                     <code>{}</code>
                                             </td>
 
+                                            <td>
+                                                    <p>Optional querystring filters (empty values are left out).</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -1246,7 +1320,8 @@ the API also marks the appointment as completed</p>
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An Observable of the API response.</p>
+
                             </div>
                 </td>
             </tr>
@@ -1272,15 +1347,15 @@ the API also marks the appointment as completed</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="70"
-                                    class="link-to-prism">src/app/services/telemed-api.ts:70</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="105"
+                                    class="link-to-prism">src/app/services/telemed-api.ts:105</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>GET /doctors/&lt;_id&gt;  - one doctor by their MongoDB id</p>
+                        <div class="io-description"><p>GET /doctors/&lt;_id&gt;  - one doctor by their MongoDB id.</p>
 </div>
 
                             <div class="io-description">
@@ -1292,6 +1367,7 @@ the API also marks the appointment as completed</p>
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -1306,6 +1382,10 @@ the API also marks the appointment as completed</p>
                                             </td>
 
 
+                                            <td>
+                                                    <p>The MongoDB id.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -1315,7 +1395,8 @@ the API also marks the appointment as completed</p>
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An Observable of the API response.</p>
+
                             </div>
                 </td>
             </tr>
@@ -1341,21 +1422,25 @@ the API also marks the appointment as completed</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="246"
-                                    class="link-to-prism">src/app/services/telemed-api.ts:246</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="394"
+                                    class="link-to-prism">src/app/services/telemed-api.ts:394</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>GET /analytics/doctor-ratings</p>
+                        <div class="io-description"><p>GET /analytics/doctor-ratings.</p>
 </div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
 
                         </div>
+                            <div class="io-description">
+                                <p>An Observable of the API response.</p>
+
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -1380,15 +1465,15 @@ the API also marks the appointment as completed</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="53"
-                                    class="link-to-prism">src/app/services/telemed-api.ts:53</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="74"
+                                    class="link-to-prism">src/app/services/telemed-api.ts:74</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>GET /doctors?specialty=Cardiology&amp;city=Belfast&amp;accepting=true  (all filters optional)</p>
+                        <div class="io-description"><p>GET /doctors?specialty=Cardiology&amp;city=Belfast&amp;accepting=true  (all filters optional).</p>
 </div>
 
                             <div class="io-description">
@@ -1401,6 +1486,7 @@ the API also marks the appointment as completed</p>
                                                 <td>Type</td>
                                             <td>Optional</td>
                                                 <td>Default value</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -1418,6 +1504,10 @@ the API also marks the appointment as completed</p>
                                                     <code>{}</code>
                                             </td>
 
+                                            <td>
+                                                    <p>Optional querystring filters (empty values are left out).</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -1427,7 +1517,8 @@ the API also marks the appointment as completed</p>
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An Observable of the API response.</p>
+
                             </div>
                 </td>
             </tr>
@@ -1453,21 +1544,25 @@ the API also marks the appointment as completed</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="253"
-                                    class="link-to-prism">src/app/services/telemed-api.ts:253</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="405"
+                                    class="link-to-prism">src/app/services/telemed-api.ts:405</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>GET /analytics/monthly</p>
+                        <div class="io-description"><p>GET /analytics/monthly.</p>
 </div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
 
                         </div>
+                            <div class="io-description">
+                                <p>An Observable of the API response.</p>
+
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -1492,8 +1587,8 @@ the API also marks the appointment as completed</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="61"
-                                    class="link-to-prism">src/app/services/telemed-api.ts:61</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="91"
+                                    class="link-to-prism">src/app/services/telemed-api.ts:91</a></div>
                         </td>
                     </tr>
 
@@ -1501,7 +1596,7 @@ the API also marks the appointment as completed</p>
             <tr>
                 <td class="col-md-4">
                         <div class="io-description"><p>GET /doctors/nearby?lat=54.597&amp;lng=-5.930&amp;distance=25&amp;specialty=Cardiology
-the API sorts nearest first and adds distance_km to each doctor</p>
+the API sorts nearest first and adds distance_km to each doctor.</p>
 </div>
 
                             <div class="io-description">
@@ -1514,6 +1609,7 @@ the API sorts nearest first and adds distance_km to each doctor</p>
                                                 <td>Type</td>
                                             <td>Optional</td>
                                                 <td>Default value</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -1530,6 +1626,10 @@ the API sorts nearest first and adds distance_km to each doctor</p>
                                             <td>
                                             </td>
 
+                                            <td>
+                                                    <p>Latitude of the search point.</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>lng</td>
@@ -1544,6 +1644,10 @@ the API sorts nearest first and adds distance_km to each doctor</p>
                                             <td>
                                             </td>
 
+                                            <td>
+                                                    <p>Longitude of the search point.</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>distance</td>
@@ -1558,6 +1662,10 @@ the API sorts nearest first and adds distance_km to each doctor</p>
                                             <td>
                                             </td>
 
+                                            <td>
+                                                    <p>Search radius in km.</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>specialty</td>
@@ -1573,6 +1681,10 @@ the API sorts nearest first and adds distance_km to each doctor</p>
                                                     <code>&#x27;&#x27;</code>
                                             </td>
 
+                                            <td>
+                                                    <p>A specialty name (empty for all).</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>filters</td>
@@ -1588,6 +1700,10 @@ the API sorts nearest first and adds distance_km to each doctor</p>
                                                     <code>{}</code>
                                             </td>
 
+                                            <td>
+                                                    <p>Optional querystring filters (empty values are left out).</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -1597,7 +1713,8 @@ the API sorts nearest first and adds distance_km to each doctor</p>
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An Observable of the API response.</p>
+
                             </div>
                 </td>
             </tr>
@@ -1623,21 +1740,25 @@ the API sorts nearest first and adds distance_km to each doctor</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="260"
-                                    class="link-to-prism">src/app/services/telemed-api.ts:260</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="416"
+                                    class="link-to-prism">src/app/services/telemed-api.ts:416</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>GET /analytics/peak-times -&gt; { busiest_days: [...], busiest_time_slots: [...] }</p>
+                        <div class="io-description"><p>GET /analytics/peak-times -&gt; { busiest_days: [...], busiest_time_slots: [...] }.</p>
 </div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
 
                         </div>
+                            <div class="io-description">
+                                <p>An Observable of the API response.</p>
+
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -1662,15 +1783,15 @@ the API sorts nearest first and adds distance_km to each doctor</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="173"
-                                    class="link-to-prism">src/app/services/telemed-api.ts:173</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="270"
+                                    class="link-to-prism">src/app/services/telemed-api.ts:270</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>GET one prescription</p>
+                        <div class="io-description"><p>GET one prescription.</p>
 </div>
 
                             <div class="io-description">
@@ -1682,6 +1803,7 @@ the API sorts nearest first and adds distance_km to each doctor</p>
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -1696,6 +1818,10 @@ the API sorts nearest first and adds distance_km to each doctor</p>
                                             </td>
 
 
+                                            <td>
+                                                    <p>The id of the consultation.</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>prescriptionId</td>
@@ -1708,6 +1834,10 @@ the API sorts nearest first and adds distance_km to each doctor</p>
                                             </td>
 
 
+                                            <td>
+                                                    <p>The id of the prescription.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -1717,7 +1847,8 @@ the API sorts nearest first and adds distance_km to each doctor</p>
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An Observable of the API response.</p>
+
                             </div>
                 </td>
             </tr>
@@ -1743,15 +1874,15 @@ the API sorts nearest first and adds distance_km to each doctor</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="166"
-                                    class="link-to-prism">src/app/services/telemed-api.ts:166</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="257"
+                                    class="link-to-prism">src/app/services/telemed-api.ts:257</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>GET all prescriptions of a consultation (patient, doctor or admin)</p>
+                        <div class="io-description"><p>GET all prescriptions of a consultation (patient, doctor or admin).</p>
 </div>
 
                             <div class="io-description">
@@ -1763,6 +1894,7 @@ the API sorts nearest first and adds distance_km to each doctor</p>
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -1777,6 +1909,10 @@ the API sorts nearest first and adds distance_km to each doctor</p>
                                             </td>
 
 
+                                            <td>
+                                                    <p>The id of the consultation.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -1786,7 +1922,8 @@ the API sorts nearest first and adds distance_km to each doctor</p>
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An Observable of the API response.</p>
+
                             </div>
                 </td>
             </tr>
@@ -1812,15 +1949,15 @@ the API sorts nearest first and adds distance_km to each doctor</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="238"
-                                    class="link-to-prism">src/app/services/telemed-api.ts:238</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="382"
+                                    class="link-to-prism">src/app/services/telemed-api.ts:382</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>GET /analytics/top-medicines?specialty=Cardiology&amp;limit=5</p>
+                        <div class="io-description"><p>GET /analytics/top-medicines?specialty=Cardiology&amp;limit=5.</p>
 </div>
 
                             <div class="io-description">
@@ -1833,6 +1970,7 @@ the API sorts nearest first and adds distance_km to each doctor</p>
                                                 <td>Type</td>
                                             <td>Optional</td>
                                                 <td>Default value</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -1850,6 +1988,10 @@ the API sorts nearest first and adds distance_km to each doctor</p>
                                                     <code>&#x27;&#x27;</code>
                                             </td>
 
+                                            <td>
+                                                    <p>A specialty name (empty for all).</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>limit</td>
@@ -1865,6 +2007,10 @@ the API sorts nearest first and adds distance_km to each doctor</p>
                                                     <code>5</code>
                                             </td>
 
+                                            <td>
+                                                    <p>How many results to return.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -1874,7 +2020,8 @@ the API sorts nearest first and adds distance_km to each doctor</p>
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An Observable of the API response.</p>
+
                             </div>
                 </td>
             </tr>
@@ -1900,15 +2047,15 @@ the API sorts nearest first and adds distance_km to each doctor</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="230"
-                                    class="link-to-prism">src/app/services/telemed-api.ts:230</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="368"
+                                    class="link-to-prism">src/app/services/telemed-api.ts:368</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>GET /analytics/top-symptoms?specialty=Cardiology&amp;limit=5</p>
+                        <div class="io-description"><p>GET /analytics/top-symptoms?specialty=Cardiology&amp;limit=5.</p>
 </div>
 
                             <div class="io-description">
@@ -1921,6 +2068,7 @@ the API sorts nearest first and adds distance_km to each doctor</p>
                                                 <td>Type</td>
                                             <td>Optional</td>
                                                 <td>Default value</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -1938,6 +2086,10 @@ the API sorts nearest first and adds distance_km to each doctor</p>
                                                     <code>&#x27;&#x27;</code>
                                             </td>
 
+                                            <td>
+                                                    <p>A specialty name (empty for all).</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>limit</td>
@@ -1953,6 +2105,10 @@ the API sorts nearest first and adds distance_km to each doctor</p>
                                                     <code>5</code>
                                             </td>
 
+                                            <td>
+                                                    <p>How many results to return.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -1962,7 +2118,8 @@ the API sorts nearest first and adds distance_km to each doctor</p>
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An Observable of the API response.</p>
+
                             </div>
                 </td>
             </tr>
@@ -1990,15 +2147,15 @@ the API sorts nearest first and adds distance_km to each doctor</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="22"
-                                    class="link-to-prism">src/app/services/telemed-api.ts:22</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="34"
+                                    class="link-to-prism">src/app/services/telemed-api.ts:34</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>turns an object into form data (the API reads request.form), skipping empty values</p>
+                        <div class="io-description"><p>Turns an object into form data (the API reads request.form), skipping empty values.</p>
 </div>
 
                             <div class="io-description">
@@ -2010,6 +2167,7 @@ the API sorts nearest first and adds distance_km to each doctor</p>
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -2024,6 +2182,10 @@ the API sorts nearest first and adds distance_km to each doctor</p>
                                             </td>
 
 
+                                            <td>
+                                                    <p>Field names and their values.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -2061,16 +2223,16 @@ the API sorts nearest first and adds distance_km to each doctor</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="37"
-                                    class="link-to-prism">src/app/services/telemed-api.ts:37</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="53"
+                                    class="link-to-prism">src/app/services/telemed-api.ts:53</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>turns an object into querystring parameters, skipping empty values
-e.g. { specialty: &#39;Cardiology&#39;, city: &#39;&#39; } -&gt; ?specialty=Cardiology</p>
+                        <div class="io-description"><p>Turns an object into querystring parameters, skipping empty values
+e.g. { specialty: &#39;Cardiology&#39;, city: &#39;&#39; } -&gt; ?specialty=Cardiology.</p>
 </div>
 
                             <div class="io-description">
@@ -2082,6 +2244,7 @@ e.g. { specialty: &#39;Cardiology&#39;, city: &#39;&#39; } -&gt; ?specialty=Card
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -2096,6 +2259,10 @@ e.g. { specialty: &#39;Cardiology&#39;, city: &#39;&#39; } -&gt; ?specialty=Card
                                             </td>
 
 
+                                            <td>
+                                                    <p>Field names and their values.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -2131,8 +2298,8 @@ e.g. { specialty: &#39;Cardiology&#39;, city: &#39;&#39; } -&gt; ?specialty=Card
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="157"
-                                    class="link-to-prism">src/app/services/telemed-api.ts:157</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="243"
+                                    class="link-to-prism">src/app/services/telemed-api.ts:243</a></div>
                         </td>
                     </tr>
 
@@ -2140,7 +2307,7 @@ e.g. { specialty: &#39;Cardiology&#39;, city: &#39;&#39; } -&gt; ?specialty=Card
             <tr>
                 <td class="col-md-4">
                         <div class="io-description"><p>PUT /doctors/availability - available_days &quot;Mon,Wed,Fri&quot;, accepting_patients &quot;true&quot;/&quot;false&quot;
-the API takes the doctor_id from the token, so doctors can only change their own</p>
+the API takes the doctor_id from the token, so doctors can only change their own.</p>
 </div>
 
                             <div class="io-description">
@@ -2152,6 +2319,7 @@ the API takes the doctor_id from the token, so doctors can only change their own
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -2166,6 +2334,10 @@ the API takes the doctor_id from the token, so doctors can only change their own
                                             </td>
 
 
+                                            <td>
+                                                    <p>Only the fields to change.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -2175,7 +2347,8 @@ the API takes the doctor_id from the token, so doctors can only change their own
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An Observable of the API response.</p>
+
                             </div>
                 </td>
             </tr>
@@ -2201,8 +2374,8 @@ the API takes the doctor_id from the token, so doctors can only change their own
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="106"
-                                    class="link-to-prism">src/app/services/telemed-api.ts:106</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="164"
+                                    class="link-to-prism">src/app/services/telemed-api.ts:164</a></div>
                         </td>
                     </tr>
 
@@ -2210,7 +2383,7 @@ the API takes the doctor_id from the token, so doctors can only change their own
             <tr>
                 <td class="col-md-4">
                         <div class="io-description"><p>PUT /consultations/<id> - only the fields we send are changed
-e.g. { date, time_slot, type } to reschedule, or { status: &#39;cancelled&#39; } to cancel</p>
+e.g. { date, time_slot, type } to reschedule, or { status: &#39;cancelled&#39; } to cancel.</p>
 </div>
 
                             <div class="io-description">
@@ -2222,6 +2395,7 @@ e.g. { date, time_slot, type } to reschedule, or { status: &#39;cancelled&#39; }
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -2236,6 +2410,10 @@ e.g. { date, time_slot, type } to reschedule, or { status: &#39;cancelled&#39; }
                                             </td>
 
 
+                                            <td>
+                                                    <p>The MongoDB id.</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>changes</td>
@@ -2248,6 +2426,10 @@ e.g. { date, time_slot, type } to reschedule, or { status: &#39;cancelled&#39; }
                                             </td>
 
 
+                                            <td>
+                                                    <p>Only the fields to change.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -2257,7 +2439,8 @@ e.g. { date, time_slot, type } to reschedule, or { status: &#39;cancelled&#39; }
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An Observable of the API response.</p>
+
                             </div>
                 </td>
             </tr>
@@ -2283,15 +2466,15 @@ e.g. { date, time_slot, type } to reschedule, or { status: &#39;cancelled&#39; }
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="214"
-                                    class="link-to-prism">src/app/services/telemed-api.ts:214</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="341"
+                                    class="link-to-prism">src/app/services/telemed-api.ts:341</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>PUT /doctors/&lt;_id&gt; - only the fields we send are changed</p>
+                        <div class="io-description"><p>PUT /doctors/&lt;_id&gt; - only the fields we send are changed.</p>
 </div>
 
                             <div class="io-description">
@@ -2303,6 +2486,7 @@ e.g. { date, time_slot, type } to reschedule, or { status: &#39;cancelled&#39; }
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -2317,6 +2501,10 @@ e.g. { date, time_slot, type } to reschedule, or { status: &#39;cancelled&#39; }
                                             </td>
 
 
+                                            <td>
+                                                    <p>The MongoDB id.</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>changes</td>
@@ -2329,6 +2517,10 @@ e.g. { date, time_slot, type } to reschedule, or { status: &#39;cancelled&#39; }
                                             </td>
 
 
+                                            <td>
+                                                    <p>Only the fields to change.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -2338,7 +2530,8 @@ e.g. { date, time_slot, type } to reschedule, or { status: &#39;cancelled&#39; }
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An Observable of the API response.</p>
+
                             </div>
                 </td>
             </tr>
@@ -2364,15 +2557,15 @@ e.g. { date, time_slot, type } to reschedule, or { status: &#39;cancelled&#39; }
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="189"
-                                    class="link-to-prism">src/app/services/telemed-api.ts:189</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="299"
+                                    class="link-to-prism">src/app/services/telemed-api.ts:299</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>PUT - only the fields we send are changed (doctor)</p>
+                        <div class="io-description"><p>PUT - only the fields we send are changed (doctor).</p>
 </div>
 
                             <div class="io-description">
@@ -2384,6 +2577,7 @@ e.g. { date, time_slot, type } to reschedule, or { status: &#39;cancelled&#39; }
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -2398,6 +2592,10 @@ e.g. { date, time_slot, type } to reschedule, or { status: &#39;cancelled&#39; }
                                             </td>
 
 
+                                            <td>
+                                                    <p>The id of the consultation.</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>prescriptionId</td>
@@ -2410,6 +2608,10 @@ e.g. { date, time_slot, type } to reschedule, or { status: &#39;cancelled&#39; }
                                             </td>
 
 
+                                            <td>
+                                                    <p>The id of the prescription.</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>changes</td>
@@ -2422,6 +2624,10 @@ e.g. { date, time_slot, type } to reschedule, or { status: &#39;cancelled&#39; }
                                             </td>
 
 
+                                            <td>
+                                                    <p>Only the fields to change.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -2431,7 +2637,8 @@ e.g. { date, time_slot, type } to reschedule, or { status: &#39;cancelled&#39; }
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An Observable of the API response.</p>
+
                             </div>
                 </td>
             </tr>
@@ -2469,13 +2676,13 @@ e.g. { date, time_slot, type } to reschedule, or { status: &#39;cancelled&#39; }
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="12" class="link-to-prism">src/app/services/telemed-api.ts:12</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="16" class="link-to-prism">src/app/services/telemed-api.ts:16</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>where the Flask API lives (CW1)</p>
+                    <div class="io-description"><p>Where the Flask API lives (CW1).</p>
 </div>
                 </td>
             </tr>
@@ -2492,22 +2699,34 @@ e.g. { date, time_slot, type } to reschedule, or { status: &#39;cancelled&#39; }
 import { HttpClient, HttpParams } from &#x27;@angular/common/http&#x27;;
 
 /**
+ *
  * Every call to the Flask API (doctors, consultations, prescriptions, admin and analytics).
+ *
  */
 @Injectable({ providedIn: &#x27;root&#x27; })
 export class TelemedApi {
   /**
-   * where the Flask API lives (CW1)
+   *
+   * Where the Flask API lives (CW1).
+   *
    */
   private apiUrl &#x3D; &#x27;http://localhost:5001/api/v1.0&#x27;;
 
-  /** Angular injects the services this class uses. */
+  /**
+   *
+   * Gets HttpClient to call the API.
+   *
+   */
   constructor(private http: HttpClient) {}
 
   // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; HELPERS &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
 
   /**
-   * turns an object into form data (the API reads request.form), skipping empty values
+   *
+   * Turns an object into form data (the API reads request.form), skipping empty values.
+   *
+   * @param values Field names and their values.
+   *
    */
   private toFormData(values: any) {
     const formData &#x3D; new FormData();
@@ -2521,8 +2740,12 @@ export class TelemedApi {
   }
 
   /**
-   * turns an object into querystring parameters, skipping empty values
-   * e.g. { specialty: &#x27;Cardiology&#x27;, city: &#x27;&#x27; } -&gt; ?specialty&#x3D;Cardiology
+   *
+   * Turns an object into querystring parameters, skipping empty values
+   * e.g. { specialty: &#x27;Cardiology&#x27;, city: &#x27;&#x27; } -&gt; ?specialty&#x3D;Cardiology.
+   *
+   * @param values Field names and their values.
+   *
    */
   private toParams(values: any) {
     let params &#x3D; new HttpParams();
@@ -2538,15 +2761,29 @@ export class TelemedApi {
   // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; DOCTORS (public) &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
 
   /**
-   * GET /doctors?specialty&#x3D;Cardiology&amp;city&#x3D;Belfast&amp;accepting&#x3D;true  (all filters optional)
+   *
+   * GET /doctors?specialty&#x3D;Cardiology&amp;city&#x3D;Belfast&amp;accepting&#x3D;true  (all filters optional).
+   *
+   * @param filters Optional querystring filters (empty values are left out).
+   * @returns An Observable of the API response.
+   *
    */
   getDoctors(filters: any &#x3D; {}) {
     return this.http.get&lt;any[]&gt;(this.apiUrl + &#x27;/doctors&#x27;, { params: this.toParams(filters) });
   }
 
   /**
+   *
    * GET /doctors/nearby?lat&#x3D;54.597&amp;lng&#x3D;-5.930&amp;distance&#x3D;25&amp;specialty&#x3D;Cardiology
-   * the API sorts nearest first and adds distance_km to each doctor
+   * the API sorts nearest first and adds distance_km to each doctor.
+   *
+   * @param lat Latitude of the search point.
+   * @param lng Longitude of the search point.
+   * @param distance Search radius in km.
+   * @param specialty A specialty name (empty for all).
+   * @param filters Optional querystring filters (empty values are left out).
+   * @returns An Observable of the API response.
+   *
    */
   getNearbyDoctors(lat: number, lng: number, distance: number, specialty: string &#x3D; &#x27;&#x27;, filters: any &#x3D; {}) {
     // filters &#x3D; optional extra querystring values, e.g. { name: &#x27;wil&#x27;, accepting: &#x27;true&#x27; }
@@ -2555,7 +2792,12 @@ export class TelemedApi {
   }
 
   /**
-   * GET /doctors/&lt;_id&gt;  - one doctor by their MongoDB id
+   *
+   * GET /doctors/&lt;_id&gt;  - one doctor by their MongoDB id.
+   *
+   * @param id The MongoDB id.
+   * @returns An Observable of the API response.
+   *
    */
   getDoctor(id: string) {
     return this.http.get&lt;any&gt;(this.apiUrl + &#x27;/doctors/&#x27; + id);
@@ -2564,7 +2806,14 @@ export class TelemedApi {
   // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; CONSULTATIONS (need login - the interceptor adds the token) &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
 
   /**
-   * GET /consultations?pn&#x3D;1&amp;ps&#x3D;5 + any of: status, urgency, specialty, symptom, date_from, date_to
+   *
+   * GET /consultations?pn&#x3D;1&amp;ps&#x3D;5 + any of: status, urgency, specialty, symptom, date_from, date_to.
+   *
+   * @param page The page number (starting at 1).
+   * @param pageSize How many items per page.
+   * @param filters Optional querystring filters (empty values are left out).
+   * @returns An Observable of the API response.
+   *
    */
   getConsultations(page: number, pageSize: number, filters: any &#x3D; {}) {
     const params &#x3D; this.toParams({ pn: page, ps: pageSize, ...filters });
@@ -2572,14 +2821,24 @@ export class TelemedApi {
   }
 
   /**
-   * GET /consultations/&lt;id&gt; - one consultation
+   *
+   * GET /consultations/&lt;id&gt; - one consultation.
+   *
+   * @param id The MongoDB id.
+   * @returns An Observable of the API response.
+   *
    */
   getConsultation(id: string) {
     return this.http.get&lt;any&gt;(this.apiUrl + &#x27;/consultations/&#x27; + id);
   }
 
   /**
-   * POST /consultations - book (patient)
+   *
+   * POST /consultations - book (patient).
+   *
+   * @param booking The booking details from the form.
+   * @returns An Observable of the API response.
+   *
    */
   bookConsultation(booking: any) {
     const formData &#x3D; new FormData();
@@ -2590,8 +2849,14 @@ export class TelemedApi {
   }
 
   /**
+   *
    * PUT /consultations/&lt;id&gt; - only the fields we send are changed
-   * e.g. { date, time_slot, type } to reschedule, or { status: &#x27;cancelled&#x27; } to cancel
+   * e.g. { date, time_slot, type } to reschedule, or { status: &#x27;cancelled&#x27; } to cancel.
+   *
+   * @param id The MongoDB id.
+   * @param changes Only the fields to change.
+   * @returns An Observable of the API response.
+   *
    */
   updateConsultation(id: string, changes: any) {
     const formData &#x3D; new FormData();
@@ -2602,14 +2867,25 @@ export class TelemedApi {
   }
 
   /**
-   * DELETE /consultations/&lt;id&gt; - admin only
+   *
+   * DELETE /consultations/&lt;id&gt; - admin only.
+   *
+   * @param id The MongoDB id.
+   * @returns An Observable of the API response.
+   *
    */
   deleteConsultation(id: string) {
     return this.http.delete&lt;any&gt;(this.apiUrl + &#x27;/consultations/&#x27; + id);
   }
 
   /**
-   * POST /consultations/&lt;id&gt;/symptoms (patient or admin) - 999 warning for emergencies
+   *
+   * POST /consultations/&lt;id&gt;/symptoms (patient or admin) - 999 warning for emergencies.
+   *
+   * @param consultationId The id of the consultation.
+   * @param symptom The symptom: name, severity and duration_days.
+   * @returns An Observable of the API response.
+   *
    */
   addSymptom(consultationId: string, symptom: any) {
     const formData &#x3D; new FormData();
@@ -2621,8 +2897,14 @@ export class TelemedApi {
   }
 
   /**
+   *
    * POST /consultations/&lt;id&gt;/feedback - rating 1-5, comment (optional, max 500)
-   * patient only, completed appointments only, once only (409 if already given)
+   * patient only, completed appointments only, once only (409 if already given).
+   *
+   * @param consultationId The id of the consultation.
+   * @param feedback The rating (1-5) and comment.
+   * @returns An Observable of the API response.
+   *
    */
   addFeedback(consultationId: string, feedback: any) {
     return this.http.post&lt;any&gt;(this.apiUrl + &#x27;/consultations/&#x27; + consultationId + &#x27;/feedback&#x27;,
@@ -2632,8 +2914,14 @@ export class TelemedApi {
   // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; DOCTOR TOOLS (doctor only) &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
 
   /**
+   *
    * PUT /consultations/&lt;id&gt;/notes - diagnosis (required), notes, follow_up_date, urgency_level
-   * the API also marks the appointment as completed
+   * the API also marks the appointment as completed.
+   *
+   * @param consultationId The id of the consultation.
+   * @param notes Diagnosis, notes, urgency and follow-up date.
+   * @returns An Observable of the API response.
+   *
    */
   addNotes(consultationId: string, notes: any) {
     return this.http.put&lt;any&gt;(this.apiUrl + &#x27;/consultations/&#x27; + consultationId + &#x27;/notes&#x27;,
@@ -2641,8 +2929,13 @@ export class TelemedApi {
   }
 
   /**
+   *
    * PUT /doctors/availability - available_days &quot;Mon,Wed,Fri&quot;, accepting_patients &quot;true&quot;/&quot;false&quot;
-   * the API takes the doctor_id from the token, so doctors can only change their own
+   * the API takes the doctor_id from the token, so doctors can only change their own.
+   *
+   * @param changes Only the fields to change.
+   * @returns An Observable of the API response.
+   *
    */
   updateAvailability(changes: any) {
     return this.http.put&lt;any&gt;(this.apiUrl + &#x27;/doctors/availability&#x27;, this.toFormData(changes));
@@ -2651,14 +2944,25 @@ export class TelemedApi {
   // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; PRESCRIPTIONS (sub-documents inside a consultation) &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
 
   /**
-   * GET all prescriptions of a consultation (patient, doctor or admin)
+   *
+   * GET all prescriptions of a consultation (patient, doctor or admin).
+   *
+   * @param consultationId The id of the consultation.
+   * @returns An Observable of the API response.
+   *
    */
   getPrescriptions(consultationId: string) {
     return this.http.get&lt;any[]&gt;(this.apiUrl + &#x27;/consultations/&#x27; + consultationId + &#x27;/prescriptions&#x27;);
   }
 
   /**
-   * GET one prescription
+   *
+   * GET one prescription.
+   *
+   * @param consultationId The id of the consultation.
+   * @param prescriptionId The id of the prescription.
+   * @returns An Observable of the API response.
+   *
    */
   getPrescription(consultationId: string, prescriptionId: string) {
     return this.http.get&lt;any&gt;(this.apiUrl + &#x27;/consultations/&#x27; + consultationId +
@@ -2666,7 +2970,13 @@ export class TelemedApi {
   }
 
   /**
-   * POST - medicine, dosage, frequency, duration_days (doctor)
+   *
+   * POST - medicine, dosage, frequency, duration_days (doctor).
+   *
+   * @param consultationId The id of the consultation.
+   * @param prescription Medicine, dosage, frequency and duration_days.
+   * @returns An Observable of the API response.
+   *
    */
   addPrescription(consultationId: string, prescription: any) {
     return this.http.post&lt;any&gt;(this.apiUrl + &#x27;/consultations/&#x27; + consultationId + &#x27;/prescriptions&#x27;,
@@ -2674,7 +2984,14 @@ export class TelemedApi {
   }
 
   /**
-   * PUT - only the fields we send are changed (doctor)
+   *
+   * PUT - only the fields we send are changed (doctor).
+   *
+   * @param consultationId The id of the consultation.
+   * @param prescriptionId The id of the prescription.
+   * @param changes Only the fields to change.
+   * @returns An Observable of the API response.
+   *
    */
   updatePrescription(consultationId: string, prescriptionId: string, changes: any) {
     return this.http.put&lt;any&gt;(this.apiUrl + &#x27;/consultations/&#x27; + consultationId +
@@ -2682,7 +2999,13 @@ export class TelemedApi {
   }
 
   /**
-   * DELETE (doctor)
+   *
+   * DELETE (doctor).
+   *
+   * @param consultationId The id of the consultation.
+   * @param prescriptionId The id of the prescription.
+   * @returns An Observable of the API response.
+   *
    */
   deletePrescription(consultationId: string, prescriptionId: string) {
     return this.http.delete&lt;any&gt;(this.apiUrl + &#x27;/consultations/&#x27; + consultationId +
@@ -2692,21 +3015,37 @@ export class TelemedApi {
   // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; ADMIN: MANAGE DOCTORS (admin only) &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
 
   /**
-   * POST /doctors - name, specialty, city, years_experience, gmc_number (optional)
+   *
+   * POST /doctors - name, specialty, city, years_experience, gmc_number (optional).
+   *
+   * @param doctor The new doctor&#x27;s details.
+   * @returns An Observable of the API response.
+   *
    */
   addDoctor(doctor: any) {
     return this.http.post&lt;any&gt;(this.apiUrl + &#x27;/doctors&#x27;, this.toFormData(doctor));
   }
 
   /**
-   * PUT /doctors/&lt;_id&gt; - only the fields we send are changed
+   *
+   * PUT /doctors/&lt;_id&gt; - only the fields we send are changed.
+   *
+   * @param id The MongoDB id.
+   * @param changes Only the fields to change.
+   * @returns An Observable of the API response.
+   *
    */
   updateDoctor(id: string, changes: any) {
     return this.http.put&lt;any&gt;(this.apiUrl + &#x27;/doctors/&#x27; + id, this.toFormData(changes));
   }
 
   /**
-   * DELETE /doctors/&lt;_id&gt; - the API refuses (409) if the doctor has upcoming appointments
+   *
+   * DELETE /doctors/&lt;_id&gt; - the API refuses (409) if the doctor has upcoming appointments.
+   *
+   * @param id The MongoDB id.
+   * @returns An Observable of the API response.
+   *
    */
   deleteDoctor(id: string) {
     return this.http.delete&lt;any&gt;(this.apiUrl + &#x27;/doctors/&#x27; + id);
@@ -2715,7 +3054,13 @@ export class TelemedApi {
   // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; ADMIN ANALYTICS (admin only) &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
 
   /**
-   * GET /analytics/top-symptoms?specialty&#x3D;Cardiology&amp;limit&#x3D;5
+   *
+   * GET /analytics/top-symptoms?specialty&#x3D;Cardiology&amp;limit&#x3D;5.
+   *
+   * @param specialty A specialty name (empty for all).
+   * @param limit How many results to return.
+   * @returns An Observable of the API response.
+   *
    */
   getTopSymptoms(specialty: string &#x3D; &#x27;&#x27;, limit: number &#x3D; 5) {
     return this.http.get&lt;any[]&gt;(this.apiUrl + &#x27;/analytics/top-symptoms&#x27;,
@@ -2723,7 +3068,13 @@ export class TelemedApi {
   }
 
   /**
-   * GET /analytics/top-medicines?specialty&#x3D;Cardiology&amp;limit&#x3D;5
+   *
+   * GET /analytics/top-medicines?specialty&#x3D;Cardiology&amp;limit&#x3D;5.
+   *
+   * @param specialty A specialty name (empty for all).
+   * @param limit How many results to return.
+   * @returns An Observable of the API response.
+   *
    */
   getTopMedicines(specialty: string &#x3D; &#x27;&#x27;, limit: number &#x3D; 5) {
     return this.http.get&lt;any[]&gt;(this.apiUrl + &#x27;/analytics/top-medicines&#x27;,
@@ -2731,21 +3082,33 @@ export class TelemedApi {
   }
 
   /**
-   * GET /analytics/doctor-ratings
+   *
+   * GET /analytics/doctor-ratings.
+   *
+   * @returns An Observable of the API response.
+   *
    */
   getDoctorRatings() {
     return this.http.get&lt;any[]&gt;(this.apiUrl + &#x27;/analytics/doctor-ratings&#x27;);
   }
 
   /**
-   * GET /analytics/monthly
+   *
+   * GET /analytics/monthly.
+   *
+   * @returns An Observable of the API response.
+   *
    */
   getMonthly() {
     return this.http.get&lt;any[]&gt;(this.apiUrl + &#x27;/analytics/monthly&#x27;);
   }
 
   /**
-   * GET /analytics/peak-times -&gt; { busiest_days: [...], busiest_time_slots: [...] }
+   *
+   * GET /analytics/peak-times -&gt; { busiest_days: [...], busiest_time_slots: [...] }.
+   *
+   * @returns An Observable of the API response.
+   *
    */
   getPeakTimes() {
     return this.http.get&lt;any&gt;(this.apiUrl + &#x27;/analytics/peak-times&#x27;);

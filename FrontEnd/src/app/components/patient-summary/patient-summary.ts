@@ -7,8 +7,10 @@ import { CountUp } from '../../directives/count-up';
 import { toIsoDate } from '../../shared/booking-options';
 
 /**
+ *
  * The top of "My appointments" for PATIENTS: a health summary built only from their real consultations
  * (the API returns only this patient's consultations, because of the token).
+ *
  */
 @Component({
   selector: 'app-patient-summary',
@@ -17,24 +19,53 @@ import { toIsoDate } from '../../shared/booking-options';
   styleUrl: './patient-summary.css'
 })
 export class PatientSummary implements OnInit {
-  /** Consultations. */
+  /**
+   *
+   * All of the patient's consultations, oldest first.
+   *
+   */
   consultations: any[] = [];
-  /** Loading. */
+
+  /**
+   *
+   * True while the data is loading from the API, so a spinner can be shown.
+   *
+   */
   loading: boolean = true;
-  /** Today. */
+
+  /**
+   *
+   * Today's date as YYYY-MM-DD, the format the API uses.
+   *
+   */
   today = toIsoDate(new Date());
 
   /**
-   * the line chart's size (SVG units)
+   *
+   * The line chart's size (SVG units).
+   *
    */
   chartWidth = 600;
-  /** Chart height. */
+
+  /**
+   *
+   * Height of the severity chart in SVG units.
+   *
+   */
   chartHeight = 200;
 
-  /** Angular injects the services this class uses. */
+  /**
+   *
+   * Gets the API service and the logged-in patient.
+   *
+   */
   constructor(private telemedApi: TelemedApi, protected auth: Auth) {}
 
-  /** Angular lifecycle hook (ngOnInit). */
+  /**
+   *
+   * Loads the patient's consultations (the token makes the API return only theirs).
+   *
+   */
   ngOnInit() {
     // up to 50 of my consultations (the API's biggest page), oldest first
     this.telemedApi.getConsultations(1, 50).subscribe({
@@ -47,8 +78,12 @@ export class PatientSummary implements OnInit {
     });
   }
 
+  // ===== profile =====
+
   /**
-   * ===== profile =====
+   *
+   * The patient's name from their latest booking (or their username).
+   *
    */
   name() {
     // the name on my most recent booking, otherwise my username
@@ -56,25 +91,39 @@ export class PatientSummary implements OnInit {
     return last?.patient?.name || this.auth.user()?.user || '';
   }
 
-  /** Initials. */
+  /**
+   *
+   * The patient's initials for the avatar.
+   *
+   */
   initials() {
     return this.name().split(' ').map((word: string) => word.charAt(0)).join('').substring(0, 2).toUpperCase();
   }
 
+  // ===== numbers =====
+
   /**
-   * ===== numbers =====
+   *
+   * Booked appointments from today onwards.
+   *
    */
   upcoming() {
     return this.consultations.filter(c => c.appointment.status == 'booked' && c.appointment.date >= this.today);
   }
 
-  /** Completed count. */
+  /**
+   *
+   * How many appointments are completed.
+   *
+   */
   completedCount() {
     return this.consultations.filter(c => c.appointment.status == 'completed').length;
   }
 
   /**
-   * every prescription from every consultation, newest first
+   *
+   * Every prescription from every consultation, newest first.
+   *
    */
   prescriptions() {
     const all: any[] = [];
@@ -87,20 +136,30 @@ export class PatientSummary implements OnInit {
   }
 
   /**
-   * the newest doctor's note
+   *
+   * The newest doctor's note.
+   *
    */
   latestNote() {
     const withNotes = this.consultations.filter(c => c.consultation_notes?.diagnosis);
     return withNotes[withNotes.length - 1] || null;
   }
 
-  /** Next appointment. */
+  /**
+   *
+   * The next booked appointment (null if none).
+   *
+   */
   nextAppointment() {
     return this.upcoming()[0] || null;
   }
 
+  // ===== symptom severity over time (one point per appointment with symptoms) =====
+
   /**
-   * ===== symptom severity over time (one point per appointment with symptoms) =====
+   *
+   * One chart point per appointment with symptoms: the average severity of its symptoms (the last 8).
+   *
    */
   severityPoints() {
     return this.consultations
@@ -112,7 +171,11 @@ export class PatientSummary implements OnInit {
       });
   }
 
-  /** Average severity. */
+  /**
+   *
+   * The average symptom severity across the chart points.
+   *
+   */
   averageSeverity() {
     const points = this.severityPoints();
     if (points.length == 0) {
@@ -122,26 +185,42 @@ export class PatientSummary implements OnInit {
   }
 
   /**
-   * x and y in SVG units for point i (severity 0-10, 10 at the top)
+   *
+   * X and y in SVG units for point i (severity 0-10, 10 at the top).
+   *
+   * @param i The number of the point (0 = first).
+   *
    */
   x(i: number) {
     const count = this.severityPoints().length;
     return count < 2 ? this.chartWidth / 2 : 20 + i * (this.chartWidth - 40) / (count - 1);
   }
 
-  /** Y. */
+  /**
+   *
+   * The y position in the chart for a severity (10 at the top).
+   *
+   * @param value A severity from 0 to 10.
+   *
+   */
   y(value: number) {
     return this.chartHeight - 20 - (value / 10) * (this.chartHeight - 40);
   }
 
   /**
-   * "x1,y1 x2,y2 ..." for the line, and the same closed at the bottom for the shaded area
+   *
+   * "x1,y1 x2,y2 ..." for the line, and the same closed at the bottom for the shaded area.
+   *
    */
   linePoints() {
     return this.severityPoints().map((p, i) => this.x(i) + ',' + this.y(p.value)).join(' ');
   }
 
-  /** Area points. */
+  /**
+   *
+   * The points for the shaded area under the line.
+   *
+   */
   areaPoints() {
     const points = this.severityPoints();
     if (points.length == 0) {
@@ -152,7 +231,9 @@ export class PatientSummary implements OnInit {
   }
 
   /**
-   * a short sentence for screen readers instead of the drawing
+   *
+   * A short sentence for screen readers instead of the drawing.
+   *
    */
   chartSummary() {
     const points = this.severityPoints();

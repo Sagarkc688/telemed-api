@@ -336,13 +336,13 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/app.ts:39</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="63" class="link-to-prism">src/app/app.ts:63</a></div>
                             </td>
                         </tr>
 
                 <tr>
                     <td class="col-md-4">
-                            <div class="io-description"><p>Angular injects the services this class uses.</p>
+                            <div class="io-description"><p>Watches every page change to update the tab title and move focus to the new page heading.</p>
 </div>
                     </td>
                 </tr>
@@ -381,15 +381,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="73"
-                                    class="link-to-prism">src/app/app.ts:73</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="111"
+                                    class="link-to-prism">src/app/app.ts:111</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Focus heading.</p>
+                        <div class="io-description"><p>Moves keyboard and screen reader focus to the h1 of the new page.</p>
 </div>
 
                         <div class="io-description">
@@ -420,15 +420,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="66"
-                                    class="link-to-prism">src/app/app.ts:66</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="100"
+                                    class="link-to-prism">src/app/app.ts:100</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Page title.</p>
+                        <div class="io-description"><p>Works out the tab title for a page from its URL path.</p>
 </div>
 
                             <div class="io-description">
@@ -440,6 +440,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -454,6 +455,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The URL path.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -501,13 +506,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/app.ts:39</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="63" class="link-to-prism">src/app/app.ts:63</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Last path.</p>
+                    <div class="io-description"><p>The path of the page shown last, so filter changes on the same page are ignored.</p>
 </div>
                 </td>
             </tr>
@@ -539,13 +544,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/app.ts:35</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">src/app/app.ts:49</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Router.</p>
+                    <div class="io-description"><p>The Angular router, used to watch when the page changes.</p>
 </div>
                 </td>
             </tr>
@@ -577,13 +582,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/app.ts:37</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="56" class="link-to-prism">src/app/app.ts:56</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Title service.</p>
+                    <div class="io-description"><p>Sets the text shown in the browser tab.</p>
 </div>
                 </td>
             </tr>
@@ -615,13 +620,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/app.ts:32</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/app/app.ts:42</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Year.</p>
+                    <div class="io-description"><p>The current year, shown in the footer copyright line.</p>
 </div>
                 </td>
             </tr>
@@ -640,7 +645,11 @@ import { NavigationEnd, Router, RouterLink, RouterOutlet } from &#x27;@angular/r
 import { filter } from &#x27;rxjs&#x27;;
 import { Navigation } from &#x27;./components/navigation/navigation&#x27;;
 
-/** Page titles for the browser tab (and for screen readers, which read the title out) */
+/**
+ *
+ * Page titles for the browser tab (and for screen readers, which read the title out).
+ *
+ */
 const PAGE_TITLES: { [path: string]: string } &#x3D; {
   &#x27;/&#x27;: &#x27;Home&#x27;,
   &#x27;/doctors&#x27;: &#x27;Find a doctor&#x27;,
@@ -655,7 +664,9 @@ const PAGE_TITLES: { [path: string]: string } &#x3D; {
 };
 
 /**
+ *
  * Root component: navbar, the page shown by the router, and the footer. Also sets each page title and moves focus to the new page heading.
+ *
  */
 @Component({
   selector: &#x27;app-root&#x27;,
@@ -664,17 +675,39 @@ const PAGE_TITLES: { [path: string]: string } &#x3D; {
   styleUrl: &#x27;./app.css&#x27;
 })
 export class App {
-  /** Year. */
+  /**
+   *
+   * The current year, shown in the footer copyright line.
+   *
+   */
   protected year &#x3D; new Date().getFullYear();
 
-  /** Router. */
+  /**
+   *
+   * The Angular router, used to watch when the page changes.
+   *
+   */
   private router &#x3D; inject(Router);
-  /** Title service. */
+
+  /**
+   *
+   * Sets the text shown in the browser tab.
+   *
+   */
   private titleService &#x3D; inject(Title);
-  /** Last path. */
+
+  /**
+   *
+   * The path of the page shown last, so filter changes on the same page are ignored.
+   *
+   */
   private lastPath &#x3D; &#x27;&#x27;;
 
-  /** Angular injects the services this class uses. */
+  /**
+   *
+   * Watches every page change to update the tab title and move focus to the new page heading.
+   *
+   */
   constructor() {
     // every time a NEW PAGE opens (not just a filter in the URL changing)...
     this.router.events.pipe(filter(event &#x3D;&gt; event instanceof NavigationEnd))
@@ -698,14 +731,24 @@ export class App {
       });
   }
 
-  /** Page title. */
+  /**
+   *
+   * Works out the tab title for a page from its URL path.
+   *
+   * @param path The URL path.
+   *
+   */
   pageTitle(path: string) {
     if (path.endsWith(&#x27;/book&#x27;)) return &#x27;Book an appointment&#x27;;
     if (path.startsWith(&#x27;/doctors/&#x27;)) return &#x27;Doctor profile&#x27;;
     return PAGE_TITLES[path] || &#x27;Telemedicine&#x27;;
   }
 
-  /** Focus heading. */
+  /**
+   *
+   * Moves keyboard and screen reader focus to the h1 of the new page.
+   *
+   */
   private focusHeading() {
     const heading &#x3D; document.querySelector(&#x27;main h1&#x27;) as HTMLElement | null;
     if (heading) {

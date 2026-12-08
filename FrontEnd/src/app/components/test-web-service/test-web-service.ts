@@ -5,23 +5,56 @@ import { Auth } from '../../services/auth';
 import { toIsoDate } from '../../shared/booking-options';
 
 /**
- * one line in the test report
+ *
+ * One line in the test report.
+ *
  */
-/** One row in the test report. */
+/**
+ *
+ * One row in the test report.
+ *
+ */
 interface TestResult {
-  /** Which part is being tested (Public, Patient, Doctor, Admin). */
+  /**
+   *
+   * Which part is being tested (Public, Patient, Doctor, Admin).
+   *
+   */
   group: string;
-  /** What the test checks. */
+
+  /**
+   *
+   * What the test checks.
+   *
+   */
   name: string;
-  /** The API call used, e.g. GET /doctors. */
+
+  /**
+   *
+   * The API call used, e.g. GET /doctors.
+   *
+   */
   endpoint: string;
-  /** true = PASS, false = FAIL. */
+
+  /**
+   *
+   * True = PASS, false = FAIL.
+   *
+   */
   pass: boolean;
-  /** Extra information shown in the report. */
+
+  /**
+   *
+   * Extra information shown in the report.
+   *
+   */
   detail: string;
 }
+
 /**
- * FE19: a custom test framework for our Web Service (TelemedApi)
+ *
+ * FE19: a custom test framework for our Web Service (TelemedApi).
+ *
  */
 @Component({
   selector: 'app-test-web-service',
@@ -30,26 +63,56 @@ interface TestResult {
   styleUrl: './test-web-service.css'
 })
 export class TestWebService {
-  /** Results. */
+  /**
+   *
+   * Every test result, shown in the report table.
+   *
+   */
   results: TestResult[] = [];
-  /** Running. */
+
+  /**
+   *
+   * True while the tests are running.
+   *
+   */
   running: boolean = false;
-  /** Finished. */
+
+  /**
+   *
+   * True once every test has run.
+   *
+   */
   finished: boolean = false;
 
-  /** Test id. */
-  private testId: string = '';          // the test appointment we create (deleted at the end)
+  /**
+   *
+   * The id of the test appointment created during the tests.
+   *
+   */
+  private testId: string = '';
 
-  /** Angular injects the services this class uses. */
+  /**
+   *
+   * Gets the API and Auth services.
+   *
+   */
   constructor(private telemedApi: TelemedApi, private auth: Auth) {}
 
-  /** Passed count. */
+  /**
+   *
+   * How many tests passed.
+   *
+   */
   passedCount() {
     return this.results.filter(r => r.pass).length;
   }
 
+  // ===== RUN EVERYTHING, IN ORDER =====
+
   /**
-   * ===== RUN EVERYTHING, IN ORDER =====
+   *
+   * Runs every test in order (public, patient, doctor, feedback, admin), then logs out.
+   *
    */
   async runAll() {
     this.results = [];
@@ -75,8 +138,12 @@ export class TestWebService {
     }
   }
 
+  // ===== 1. PUBLIC (no login) =====
+
   /**
-   * ===== 1. PUBLIC (no login) =====
+   *
+   * Tests the public doctor endpoints (no login needed).
+   *
    */
   private async publicTests() {
     const g = 'Doctors (public)';
@@ -118,8 +185,12 @@ export class TestWebService {
       this.auth.login('sarah', 'wrong-password'), 401);
   }
 
+  // ===== 2. PATIENT =====
+
   /**
-   * ===== 2. PATIENT =====
+   *
+   * Logs in as a patient and tests booking, symptoms, rescheduling and what a patient is not allowed to do.
+   *
    */
   private async patientTests() {
     const g = 'Patient (sarah)';
@@ -173,8 +244,12 @@ export class TestWebService {
       this.telemedApi.getMonthly(), 403);
   }
 
+  // ===== 3. DOCTOR =====
+
   /**
-   * ===== 3. DOCTOR =====
+   *
+   * Logs in as a doctor and tests notes, prescriptions, working days and what a doctor is not allowed to do.
+   *
    */
   private async doctorTests() {
     if (!this.testId) return;
@@ -231,8 +306,12 @@ export class TestWebService {
       this.telemedApi.deleteConsultation(this.testId), 403);
   }
 
+  // ===== 4. PATIENT FEEDBACK =====
+
   /**
-   * ===== 4. PATIENT FEEDBACK =====
+   *
+   * Tests feedback: it works once on a completed appointment and is refused the second time (409).
+   *
    */
   private async feedbackTests() {
     if (!this.testId) return;
@@ -247,8 +326,12 @@ export class TestWebService {
       this.telemedApi.addFeedback(this.testId, { rating: 1 }), 409);
   }
 
+  // ===== 5. ADMIN =====
+
   /**
-   * ===== 5. ADMIN =====
+   *
+   * Logs in as admin and tests the analytics, managing doctors and deleting the test appointment.
+   *
    */
   private async adminTests() {
     const g = 'Admin';
@@ -293,7 +376,16 @@ export class TestWebService {
 
   // ===== HELPERS =====
 
-  /** Login. */
+  /**
+   *
+   * Logs in as a test user and records whether it worked.
+   *
+   * @param group The test group (Public, Patient, Doctor or Admin).
+   * @param username The username.
+   * @param password The password.
+   * @param role The role the logged-in user should have.
+   *
+   */
   private async login(group: string, username: string, password: string, role: string) {
     await this.check(group, 'Log in as ' + username, 'GET /login (Basic Auth)',
       this.auth.login(username, password),
@@ -302,7 +394,15 @@ export class TestWebService {
   }
 
   /**
-   * call the API and decide PASS/FAIL with "test" - returns the response (or null)
+   *
+   * Call the API and decide PASS/FAIL with "test" - returns the response (or null).
+   *
+   * @param group The test group (Public, Patient, Doctor or Admin).
+   * @param name What the test checks.
+   * @param endpoint The API call being tested.
+   * @param call The API request to run.
+   * @param test Checks the answer and returns true for PASS.
+   *
    */
   private async check(group: string, name: string, endpoint: string, call: Observable<any>,
                       test: (response: any) => boolean, detail?: (response: any) => string) {
@@ -319,7 +419,15 @@ export class TestWebService {
   }
 
   /**
-   * call the API and PASS only if it fails with the expected status (e.g. 401, 403, 404, 409)
+   *
+   * Call the API and PASS only if it fails with the expected status (e.g. 401, 403, 404, 409).
+   *
+   * @param group The test group (Public, Patient, Doctor or Admin).
+   * @param name What the test checks.
+   * @param endpoint The API call being tested.
+   * @param call The API request to run.
+   * @param expectedStatus The HTTP error code the API should return, e.g. 403.
+   *
    */
   private async checkError(group: string, name: string, endpoint: string,
                            call: Observable<any>, expectedStatus: number) {
@@ -331,12 +439,28 @@ export class TestWebService {
     }
   }
 
-  /** Describe. */
+  /**
+   *
+   * Turns an HTTP error into a short readable message.
+   *
+   * @param error The error returned by the API.
+   *
+   */
   private describe(error: any) {
     return 'HTTP ' + error.status + ' ' + (error.error?.error || error.error?.message || '');
   }
 
-  /** Record. */
+  /**
+   *
+   * Adds one PASS or FAIL row to the report.
+   *
+   * @param group The test group (Public, Patient, Doctor or Admin).
+   * @param name What the test checks.
+   * @param endpoint The API call being tested.
+   * @param pass True if the test passed.
+   * @param detail Extra information shown in the report.
+   *
+   */
   private record(group: string, name: string, endpoint: string, pass: boolean, detail: string) {
     this.results.push({ group, name, endpoint, pass, detail });
   }

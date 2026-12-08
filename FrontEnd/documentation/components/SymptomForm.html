@@ -380,13 +380,13 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="57" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:57</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="93" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:93</a></div>
                             </td>
                         </tr>
 
                 <tr>
                     <td class="col-md-4">
-                            <div class="io-description"><p>Angular injects the services this class uses.</p>
+                            <div class="io-description"><p>Gets the form builder and the API service.</p>
 </div>
                             <div>
                                     <b>Parameters :</b>
@@ -460,12 +460,12 @@
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:18</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:22</a></div>
                             </td>
                         </tr>
                 <tr>
                     <td class="col-md-4">
-                        <div class="io-description"><p>IN: which consultation this form belongs to (given by the parent)</p>
+                        <div class="io-description"><p>IN: which consultation this form belongs to (given by the parent).</p>
 </div>
                     </td>
                 </tr>
@@ -492,12 +492,12 @@
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:28</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:36</a></div>
                             </td>
                         </tr>
                 <tr>
                     <td class="col-md-4">
-                        <div class="io-description"><p>IN: the symptoms this appointment already has (to stop duplicates)</p>
+                        <div class="io-description"><p>IN: the symptoms this appointment already has (to stop duplicates).</p>
 </div>
                     </td>
                 </tr>
@@ -523,12 +523,12 @@
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:23</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:29</a></div>
                             </td>
                         </tr>
                 <tr>
                     <td class="col-md-4">
-                        <div class="io-description"><p>OUT: tells the parent &quot;a symptom was added&quot; (with the API&#39;s answer)</p>
+                        <div class="io-description"><p>OUT: tells the parent &quot;a symptom was added&quot; (with the API&#39;s answer).</p>
 </div>
                     </td>
                 </tr>
@@ -563,15 +563,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="75"
-                                    class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:75</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="123"
+                                    class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:123</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>FE15: true when a field is wrong AND the user has touched it</p>
+                        <div class="io-description"><p>FE15: true when a field is wrong AND the user has touched it.</p>
 </div>
 
                             <div class="io-description">
@@ -583,6 +583,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -597,6 +598,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The form control to check.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -632,15 +637,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="63"
-                                    class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:63</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="107"
+                                    class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:107</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Angular lifecycle hook (ngOnInit).</p>
+                        <div class="io-description"><p>Builds the form, including our noDuplicate validator.</p>
 </div>
 
                         <div class="io-description">
@@ -671,15 +676,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="91"
-                                    class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:91</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="145"
+                                    class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:145</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>On submit.</p>
+                        <div class="io-description"><p>Adds the symptom (POST) and tells the parent it was added.</p>
 </div>
 
                         <div class="io-description">
@@ -710,15 +715,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="83"
-                                    class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:83</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="133"
+                                    class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:133</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>1-3 Mild, 4-7 Moderate, 8-10 Severe</p>
+                        <div class="io-description"><p>1-3 Mild, 4-7 Moderate, 8-10 Severe.</p>
 </div>
 
                         <div class="io-description">
@@ -760,13 +765,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:49</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="78" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:78</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Error message.</p>
+                    <div class="io-description"><p>Error message shown when the API call fails (empty means no error).</p>
 </div>
                 </td>
             </tr>
@@ -797,14 +802,14 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:34</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:44</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
                     <div class="io-description"><p>OUR OWN VALIDATOR - an error if this symptom is already on the appointment
-(an arrow function so &quot;this&quot; still means this component)</p>
+(an arrow function so &quot;this&quot; still means this component).</p>
 </div>
                 </td>
             </tr>
@@ -835,13 +840,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="45" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:45</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="64" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:64</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Saving.</p>
+                    <div class="io-description"><p>True while a request is being sent, so the button is disabled and cannot be pressed twice.</p>
 </div>
                 </td>
             </tr>
@@ -872,13 +877,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:47</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="71" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:71</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Success message.</p>
+                    <div class="io-description"><p>Success message shown after the symptom has been added.</p>
 </div>
                 </td>
             </tr>
@@ -910,13 +915,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="56" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:56</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="92" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:92</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>suggestions shown while typing (the user can still type anything)</p>
+                    <div class="io-description"><p>Suggestions shown while typing (the user can still type anything).</p>
 </div>
                 </td>
             </tr>
@@ -942,13 +947,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:43</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="57" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:57</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Symptom form.</p>
+                    <div class="io-description"><p>The symptom form: name, severity (1-10) and how many days.</p>
 </div>
                 </td>
             </tr>
@@ -979,13 +984,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="51" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:51</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="85" class="link-to-prism">src/app/components/symptom-form/symptom-form.ts:85</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Warning.</p>
+                    <div class="io-description"><p>Safety warning from the API (e.g. call 999) shown after saving.</p>
 </div>
                 </td>
             </tr>
@@ -1003,7 +1008,9 @@ import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Va
 import { TelemedApi } from &#x27;../../services/telemed-api&#x27;;
 
 /**
+ *
  * Form to add a symptom to a consultation, with the 999 warning for emergency symptoms.
+ *
  */
 @Component({
   selector: &#x27;app-symptom-form&#x27;,
@@ -1013,23 +1020,31 @@ import { TelemedApi } from &#x27;../../services/telemed-api&#x27;;
 })
 export class SymptomForm {
   /**
-   * IN: which consultation this form belongs to (given by the parent)
+   *
+   * IN: which consultation this form belongs to (given by the parent).
+   *
    */
   @Input({ required: true }) consultationId: string &#x3D; &#x27;&#x27;;
 
   /**
-   * OUT: tells the parent &quot;a symptom was added&quot; (with the API&#x27;s answer)
+   *
+   * OUT: tells the parent &quot;a symptom was added&quot; (with the API&#x27;s answer).
+   *
    */
   @Output() symptomAdded &#x3D; new EventEmitter&lt;any&gt;();
 
   /**
-   * IN: the symptoms this appointment already has (to stop duplicates)
+   *
+   * IN: the symptoms this appointment already has (to stop duplicates).
+   *
    */
   @Input() existingSymptoms: any[] &#x3D; [];
 
   /**
+   *
    * OUR OWN VALIDATOR - an error if this symptom is already on the appointment
-   * (an arrow function so &quot;this&quot; still means this component)
+   * (an arrow function so &quot;this&quot; still means this component).
+   *
    */
   noDuplicate &#x3D; (control: AbstractControl): ValidationErrors | null &#x3D;&gt; {
     const name &#x3D; (control.value || &#x27;&#x27;).trim().toLowerCase();
@@ -1039,27 +1054,61 @@ export class SymptomForm {
     return alreadyThere ? { duplicate: true } : null;
   };
 
-  /** Symptom form. */
+  /**
+   *
+   * The symptom form: name, severity (1-10) and how many days.
+   *
+   */
   symptomForm: any;
-  /** Saving. */
+
+  /**
+   *
+   * True while a request is being sent, so the button is disabled and cannot be pressed twice.
+   *
+   */
   saving: boolean &#x3D; false;
-  /** Success message. */
+
+  /**
+   *
+   * Success message shown after the symptom has been added.
+   *
+   */
   successMessage: string &#x3D; &#x27;&#x27;;
-  /** Error message. */
+
+  /**
+   *
+   * Error message shown when the API call fails (empty means no error).
+   *
+   */
   errorMessage: string &#x3D; &#x27;&#x27;;
-  /** Warning. */
+
+  /**
+   *
+   * Safety warning from the API (e.g. call 999) shown after saving.
+   *
+   */
   warning: string &#x3D; &#x27;&#x27;;
 
   /**
-   * suggestions shown while typing (the user can still type anything)
+   *
+   * Suggestions shown while typing (the user can still type anything).
+   *
    */
   suggestions &#x3D; [&#x27;Headache&#x27;, &#x27;Fever&#x27;, &#x27;Cough&#x27;, &#x27;Sore throat&#x27;, &#x27;Rash&#x27;, &#x27;Back pain&#x27;,
                  &#x27;Low mood&#x27;, &#x27;Anxiety&#x27;, &#x27;Chest pain&#x27;, &#x27;Difficulty breathing&#x27;];
 
-  /** Angular injects the services this class uses. */
+  /**
+   *
+   * Gets the form builder and the API service.
+   *
+   */
   constructor(private formBuilder: FormBuilder, private telemedApi: TelemedApi) {}
 
-  /** Angular lifecycle hook (ngOnInit). */
+  /**
+   *
+   * Builds the form, including our noDuplicate validator.
+   *
+   */
   ngOnInit() {
     // FE15: FormBuilder - [starting value, validators]
     this.symptomForm &#x3D; this.formBuilder.group({
@@ -1070,7 +1119,11 @@ export class SymptomForm {
   }
 
   /**
-   * FE15: true when a field is wrong AND the user has touched it
+   *
+   * FE15: true when a field is wrong AND the user has touched it.
+   *
+   * @param control The form control to check.
+   *
    */
   isInvalid(control: string) {
     return this.symptomForm.controls[control].invalid &amp;&amp;
@@ -1078,7 +1131,9 @@ export class SymptomForm {
   }
 
   /**
-   * 1-3 Mild, 4-7 Moderate, 8-10 Severe
+   *
+   * 1-3 Mild, 4-7 Moderate, 8-10 Severe.
+   *
    */
   severityWord() {
     const severity &#x3D; this.symptomForm.value.severity;
@@ -1087,7 +1142,11 @@ export class SymptomForm {
     return &#x27;Mild&#x27;;
   }
 
-  /** On submit. */
+  /**
+   *
+   * Adds the symptom (POST) and tells the parent it was added.
+   *
+   */
   onSubmit() {
     if (this.symptomForm.invalid) {
       this.symptomForm.markAllAsTouched();

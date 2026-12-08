@@ -255,7 +255,9 @@ provideHttpClient(withInterceptors([authInterceptor])),
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>runs on EVERY HTTP request the app makes</p>
+                    <div class="io-description"><p>Runs on every HTTP request the app makes.
+It adds the JWT as the x-access-token header (only for our own API), and if the API
+answers 401 because the token has expired, it logs the user out and opens the login page.</p>
 </div>
                 </td>
             </tr>
@@ -301,7 +303,7 @@ provideHttpClient(withInterceptors([authInterceptor])),
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Page titles for the browser tab (and for screen readers, which read the title out)</p>
+                    <div class="io-description"><p>Page titles for the browser tab (and for screen readers, which read the title out).</p>
 </div>
                 </td>
             </tr>
@@ -393,7 +395,7 @@ Unknown URLs go back to the home page.</p>
                     <div class="io-description"><p>Providers that most tests need:</p>
 <ul>
 <li>a FAKE HttpClient (no real API calls - HttpTestingController answers instead)</li>
-<li>an empty router (for routerLink, ActivatedRoute and Router)</li>
+<li>an empty router (for routerLink, ActivatedRoute and Router).</li>
 </ul>
 </div>
                 </td>
@@ -429,7 +431,7 @@ Unknown URLs go back to the home page.</p>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>half-hour appointment times: 09:00, 09:30 ... 16:30</p>
+                    <div class="io-description"><p>Half-hour appointment times: 09:00, 09:30 ... 16:30.</p>
 </div>
                 </td>
             </tr>

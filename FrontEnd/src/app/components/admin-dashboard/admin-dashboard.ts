@@ -6,7 +6,9 @@ import { TelemedApi } from '../../services/telemed-api';
 import { CountUp } from '../../directives/count-up';
 
 /**
+ *
  * Admin dashboard: tiles, monthly chart and rankings from the 5 analytics endpoints.
+ *
  */
 @Component({
   selector: 'app-admin-dashboard',
@@ -15,35 +17,89 @@ import { CountUp } from '../../directives/count-up';
   styleUrl: './admin-dashboard.css'
 })
 export class AdminDashboard {
-  /** Specialties. */
+  /**
+   *
+   * The six specialties offered, used in the specialty dropdowns.
+   *
+   */
   specialties = ['General Practice', 'Dermatology', 'Cardiology',
                  'Paediatrics', 'Mental Health', 'Respiratory'];
 
-  /** Monthly. */
+  /**
+   *
+   * Consultations per month (total, completed, cancelled) from the analytics API.
+   *
+   */
   monthly: any[] = [];
-  /** Ratings. */
+
+  /**
+   *
+   * Average rating for each doctor from the analytics API.
+   *
+   */
   ratings: any[] = [];
-  /** Peak. */
+
+  /**
+   *
+   * The busiest days and time slots from the analytics API.
+   *
+   */
   peak: any = { busiest_days: [], busiest_time_slots: [] };
-  /** Symptoms. */
+
+  /**
+   *
+   * The most common symptoms (filtered by specialty).
+   *
+   */
   symptoms: any[] = [];
-  /** Medicines. */
+
+  /**
+   *
+   * The most prescribed medicines (filtered by specialty).
+   *
+   */
   medicines: any[] = [];
 
-  /** Symptom specialty. */
+  /**
+   *
+   * Specialty chosen for the Top symptoms filter (empty means all).
+   *
+   */
   symptomSpecialty: string = '';
-  /** Medicine specialty. */
+
+  /**
+   *
+   * Specialty chosen for the Top medicines filter (empty means all).
+   *
+   */
   medicineSpecialty: string = '';
 
-  /** Loading. */
+  /**
+   *
+   * True while the data is loading from the API, so a spinner can be shown.
+   *
+   */
   loading: boolean = true;
-  /** Error message. */
+
+  /**
+   *
+   * Error message shown when the API call fails (empty means no error).
+   *
+   */
   errorMessage: string = '';
 
-  /** Angular injects the services this class uses. */
+  /**
+   *
+   * Gets the API service.
+   *
+   */
   constructor(private telemedApi: TelemedApi) {}
 
-  /** Angular lifecycle hook (ngOnInit). */
+  /**
+   *
+   * Loads all five analytics endpoints at the same time with forkJoin.
+   *
+   */
   ngOnInit() {
     // forkJoin = send 3 requests AT THE SAME TIME and wait until all 3 have answered
     forkJoin({
@@ -68,27 +124,44 @@ export class AdminDashboard {
     this.loadMedicines();
   }
 
-  /** Load symptoms. */
+  /**
+   *
+   * Reloads the Top symptoms list for the chosen specialty.
+   *
+   */
   loadSymptoms() {
     this.telemedApi.getTopSymptoms(this.symptomSpecialty)
       .subscribe(data => this.symptoms = data);
   }
 
-  /** Load medicines. */
+  /**
+   *
+   * Reloads the Top medicines list for the chosen specialty.
+   *
+   */
   loadMedicines() {
     this.telemedApi.getTopMedicines(this.medicineSpecialty)
       .subscribe(data => this.medicines = data);
   }
 
+  // ===== numbers for the tiles =====
+
   /**
-   * ===== numbers for the tiles =====
-   * reduce = add up one field across the whole list
+   *
+   * Adds up one field across every month with reduce(), e.g. all completed consultations.
+   *
+   * @param field The field to use, e.g. "total".
+   *
    */
   totalOf(field: string) {
     return this.monthly.reduce((sum, month) => sum + month[field], 0);
   }
 
-  /** Average rating. */
+  /**
+   *
+   * The average of all doctor ratings, for the rating tile.
+   *
+   */
   averageRating() {
     if (this.ratings.length == 0) {
       return 0;
@@ -97,7 +170,13 @@ export class AdminDashboard {
   }
 
   /**
-   * bar length as a % of the BIGGEST value in the list (so the biggest = 100%)
+   *
+   * Bar length as a % of the BIGGEST value in the list (so the biggest = 100%).
+   *
+   * @param value This bar's number.
+   * @param list All the items in the chart.
+   * @param field The field to use, e.g. "total".
+   *
    */
   barWidth(value: number, list: any[], field: string) {
     const biggest = Math.max(...list.map(item => item[field]));
@@ -107,14 +186,22 @@ export class AdminDashboard {
   // ===== helpers for the new layout =====
 
   /**
-   * "2026-03" -> "Mar"
+   *
+   * "2026-03" -> "Mar".
+   *
+   * @param month A month, e.g. "2026-03".
+   *
    */
   monthLabel(month: string) {
     return new Date(month + '-01').toLocaleString('en-GB', { month: 'short' });
   }
 
   /**
-   * part of the total as a whole %, e.g. completed 197 of 302 -> 65
+   *
+   * Part of the total as a whole %, e.g. completed 197 of 302 -> 65.
+   *
+   * @param field The field to use, e.g. "total".
+   *
    */
   percentOf(field: string) {
     const total = this.totalOf('total');
@@ -122,7 +209,9 @@ export class AdminDashboard {
   }
 
   /**
-   * the month with the most consultations
+   *
+   * The month with the most consultations.
+   *
    */
   busiestMonth() {
     if (this.monthly.length == 0) {
@@ -132,7 +221,11 @@ export class AdminDashboard {
   }
 
   /**
-   * bar HEIGHT for the monthly chart: % of the biggest month
+   *
+   * Bar HEIGHT for the monthly chart: % of the biggest month.
+   *
+   * @param value This bar's number.
+   *
    */
   columnHeight(value: number) {
     return this.barWidth(value, this.monthly, 'total');

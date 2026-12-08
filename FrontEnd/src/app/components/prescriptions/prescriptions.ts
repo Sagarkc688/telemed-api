@@ -3,7 +3,9 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TelemedApi } from '../../services/telemed-api';
 
 /**
+ *
  * List of prescriptions for one consultation, with add, edit and delete for doctors.
+ *
  */
 @Component({
   selector: 'app-prescriptions',
@@ -13,41 +15,101 @@ import { TelemedApi } from '../../services/telemed-api';
 })
 export class Prescriptions {
   /**
-   * IN: which consultation, and whether this user may change prescriptions (doctor only)
+   *
+   * IN: which consultation, and whether this user may change prescriptions (doctor only).
+   *
    */
   @Input({ required: true }) consultationId: string = '';
-  /** true for doctors: shows the add, edit and delete buttons. */
+
+  /**
+   *
+   * True for doctors: shows the add, edit and delete buttons.
+   *
+   */
   @Input() canEdit: boolean = false;
 
-  /** Prescriptions. */
+  /**
+   *
+   * The prescriptions of this consultation.
+   *
+   */
   prescriptions: any[] = [];
-  /** Loading. */
+
+  /**
+   *
+   * True while the data is loading from the API, so a spinner can be shown.
+   *
+   */
   loading: boolean = true;
 
-  /** Mode. */
+  /**
+   *
+   * Which form is open: add or edit ('' means none).
+   *
+   */
   mode: '' | 'add' | 'edit' = '';
-  /** Editing id. */
+
+  /**
+   *
+   * The id of the prescription being edited.
+   *
+   */
   editingId: string | null = null;
-  /** Deleting id. */
+
+  /**
+   *
+   * The id of the prescription waiting for delete confirmation.
+   *
+   */
   deletingId: string | null = null;
-  /** Prescription form. */
+
+  /**
+   *
+   * The add / edit form: medicine, dosage, frequency and days.
+   *
+   */
   prescriptionForm: any;
-  /** Saving. */
+
+  /**
+   *
+   * True while a request is being sent, so the button is disabled and cannot be pressed twice.
+   *
+   */
   saving: boolean = false;
-  /** Message. */
+
+  /**
+   *
+   * Success message shown after something has been saved.
+   *
+   */
   message: string = '';
-  /** Error message. */
+
+  /**
+   *
+   * Error message shown when the API call fails (empty means no error).
+   *
+   */
   errorMessage: string = '';
 
   /**
-   * suggestions only - the doctor can type anything
+   *
+   * Suggestions only - the doctor can type anything.
+   *
    */
   frequencies = ['Once a day', 'Twice a day', 'Three times a day', 'Four times a day', 'When needed'];
 
-  /** Angular injects the services this class uses. */
+  /**
+   *
+   * Gets the form builder and the API service.
+   *
+   */
   constructor(private formBuilder: FormBuilder, private telemedApi: TelemedApi) {}
 
-  /** Angular lifecycle hook (ngOnInit). */
+  /**
+   *
+   * Builds the form and loads the prescriptions.
+   *
+   */
   ngOnInit() {
     // the same rules as the API
     this.prescriptionForm = this.formBuilder.group({
@@ -60,7 +122,9 @@ export class Prescriptions {
   }
 
   /**
-   * GET all - FE17 style: the sub-documents come from their own endpoint
+   *
+   * GET all - FE17 style: the sub-documents come from their own endpoint.
+   *
    */
   loadPrescriptions() {
     this.telemedApi.getPrescriptions(this.consultationId).subscribe({
@@ -75,13 +139,23 @@ export class Prescriptions {
     });
   }
 
-  /** Is invalid. */
+  /**
+   *
+   * Checks whether a form field should show its error message (it is invalid and has been touched).
+   *
+   * @param control The form control to check.
+   *
+   */
   isInvalid(control: string) {
     return this.prescriptionForm.controls[control].invalid &&
            this.prescriptionForm.controls[control].touched;
   }
 
-  /** Start add. */
+  /**
+   *
+   * Opens an empty form to add a prescription.
+   *
+   */
   startAdd() {
     this.clearMessages();
     this.mode = 'add';
@@ -90,7 +164,11 @@ export class Prescriptions {
   }
 
   /**
-   * GET one - always edit the latest saved copy from the database
+   *
+   * GET one - always edit the latest saved copy from the database.
+   *
+   * @param prescription Medicine, dosage, frequency and duration_days.
+   *
    */
   startEdit(prescription: any) {
     this.clearMessages();
@@ -109,7 +187,11 @@ export class Prescriptions {
     });
   }
 
-  /** Save. */
+  /**
+   *
+   * Adds (POST) or updates (PUT) the prescription.
+   *
+   */
   save() {
     if (this.prescriptionForm.invalid) {
       this.prescriptionForm.markAllAsTouched();
@@ -131,7 +213,13 @@ export class Prescriptions {
     }
   }
 
-  /** Confirm delete. */
+  /**
+   *
+   * Deletes the prescription (DELETE) after confirmation.
+   *
+   * @param prescriptionId The id of the prescription.
+   *
+   */
   confirmDelete(prescriptionId: string) {
     this.saving = true;
     this.telemedApi.deletePrescription(this.consultationId, prescriptionId).subscribe({
@@ -140,13 +228,23 @@ export class Prescriptions {
     });
   }
 
-  /** Cancel. */
+  /**
+   *
+   * Closes the form without saving.
+   *
+   */
   cancel() {
     this.mode = '';
     this.editingId = null;
   }
 
-  /** Finished. */
+  /**
+   *
+   * Shows the success message after a request worked and closes the open form.
+   *
+   * @param message The message to show.
+   *
+   */
   private finished(message: string) {
     this.saving = false;
     this.mode = '';
@@ -156,14 +254,24 @@ export class Prescriptions {
     this.loadPrescriptions();         // reload from the API so the list is always correct
   }
 
-  /** Failed. */
+  /**
+   *
+   * Shows the API's error message after a request failed.
+   *
+   * @param error The error returned by the API.
+   *
+   */
   private failed(error: any) {
     this.saving = false;
     this.errorMessage = error.error?.error || error.error?.message ||
                         'Sorry, something went wrong. Please try again.';
   }
 
-  /** Clear messages. */
+  /**
+   *
+   * Clears any old success or error message before a new action starts.
+   *
+   */
   private clearMessages() {
     this.message = '';
     this.errorMessage = '';

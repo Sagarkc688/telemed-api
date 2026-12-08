@@ -181,12 +181,6 @@
 
 
 
-            <tr>
-                <td class="col-md-3">providers</td>
-                <td class="col-md-9">
-                                <code><a href="../injectables/DoctorData.html" target="_self" >DoctorData</a></code>
-                </td>
-            </tr>
 
 
             <tr>
@@ -264,9 +258,6 @@
                                 </li>
                                 <li>
                                             <code><a href="https://angular.dev/api/common/TitleCasePipe" target="_blank" >TitleCasePipe</a></code>
-                                </li>
-                                <li>
-                                            <code><a href="../injectables/DoctorData.html" target="_self" >DoctorData</a></code>
                                 </li>
                         </ul>
                 </div>
@@ -393,13 +384,13 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="46" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:46</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="105" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:105</a></div>
                             </td>
                         </tr>
 
                 <tr>
                     <td class="col-md-4">
-                            <div class="io-description"><p>Angular injects the services this class uses.</p>
+                            <div class="io-description"><p>Gets the services and the doctor id from the URL.</p>
 </div>
                             <div>
                                     <b>Parameters :</b>
@@ -510,15 +501,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="128"
-                                    class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:128</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="207"
+                                    class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:207</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Is invalid.</p>
+                        <div class="io-description"><p>Checks whether a form field should show its error message (it is invalid and has been touched).</p>
 </div>
 
                             <div class="io-description">
@@ -530,6 +521,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -544,6 +536,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The form control to check.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -579,16 +575,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="90"
-                                    class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:90</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="159"
+                                    class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:159</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>a logged-in PATIENT: find my past + upcoming appointments with this doctor
-(the API only returns my own consultations, so we just keep this doctor&#39;s ones)</p>
+                        <div class="io-description"><p>A logged-in PATIENT: find my past + upcoming appointments with this doctor
+(the API only returns my own consultations, so we just keep this doctor&#39;s ones).</p>
 </div>
 
                         <div class="io-description">
@@ -619,15 +615,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="56"
-                                    class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:56</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="123"
+                                    class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:123</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Angular lifecycle hook (ngOnInit).</p>
+                        <div class="io-description"><p>Builds the booking form and loads the doctor, their working days and my history with them.</p>
 </div>
 
                         <div class="io-description">
@@ -658,15 +654,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="134"
-                                    class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:134</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="217"
+                                    class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:217</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>On submit.</p>
+                        <div class="io-description"><p>Sends the booking to the API (POST /consultations) and shows the result.</p>
 </div>
 
                         <div class="io-description">
@@ -697,15 +693,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="123"
-                                    class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:123</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="196"
+                                    class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:196</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>past visits (everything that isn&#39;t still to come)</p>
+                        <div class="io-description"><p>Past visits (everything that isn&#39;t still to come).</p>
 </div>
 
                         <div class="io-description">
@@ -736,15 +732,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="114"
-                                    class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:114</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="185"
+                                    class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:185</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>REMINDER: booked appointments with this doctor that are still to come (soonest first)</p>
+                        <div class="io-description"><p>REMINDER: booked appointments with this doctor that are still to come (soonest first).</p>
 </div>
 
                         <div class="io-description">
@@ -786,13 +782,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:31</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="56" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:56</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Booked.</p>
+                    <div class="io-description"><p>True after the booking worked, to show the success message.</p>
 </div>
                 </td>
             </tr>
@@ -818,13 +814,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="46" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:46</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="105" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:105</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Booking form.</p>
+                    <div class="io-description"><p>The booking form: type, date, time slot and name.</p>
 </div>
                 </td>
             </tr>
@@ -855,13 +851,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:36</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="70" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:70</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Dates.</p>
+                    <div class="io-description"><p>The next days this doctor works, as buttons to pick from.</p>
 </div>
                 </td>
             </tr>
@@ -892,13 +888,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:23</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:28</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Doctor.</p>
+                    <div class="io-description"><p>The doctor loaded from the API (null until it arrives).</p>
 </div>
                 </td>
             </tr>
@@ -929,13 +925,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:33</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="63" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:63</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Error message.</p>
+                    <div class="io-description"><p>Error message shown when the API call fails (empty means no error).</p>
 </div>
                 </td>
             </tr>
@@ -966,13 +962,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:38</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="77" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:77</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>History.</p>
+                    <div class="io-description"><p>My consultations with this doctor, newest first (patients only).</p>
 </div>
                 </td>
             </tr>
@@ -1003,13 +999,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:40</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="84" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:84</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>History loaded.</p>
+                    <div class="io-description"><p>True once my history has loaded, so &#39;First appointment&#39; never shows by mistake.</p>
 </div>
                 </td>
             </tr>
@@ -1040,13 +1036,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:25</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:35</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Loading.</p>
+                    <div class="io-description"><p>True while the data is loading from the API, so a spinner can be shown.</p>
 </div>
                 </td>
             </tr>
@@ -1077,13 +1073,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:27</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:42</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Not found.</p>
+                    <div class="io-description"><p>True if the API answered 404 because the doctor does not exist.</p>
 </div>
                 </td>
             </tr>
@@ -1114,13 +1110,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:29</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:49</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Saving.</p>
+                    <div class="io-description"><p>True while a request is being sent, so the button is disabled and cannot be pressed twice.</p>
 </div>
                 </td>
             </tr>
@@ -1151,13 +1147,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:44</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="98" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:98</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Time slots.</p>
+                    <div class="io-description"><p>The half-hour appointment times, from 09:00 to 16:30.</p>
 </div>
                 </td>
             </tr>
@@ -1188,13 +1184,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:42</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="91" class="link-to-prism">src/app/components/book-appointment/book-appointment.ts:91</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Today.</p>
+                    <div class="io-description"><p>Today&#39;s date as YYYY-MM-DD, the format the API uses.</p>
 </div>
                 </td>
             </tr>
@@ -1218,50 +1214,117 @@ import { Auth } from &#x27;../../services/auth&#x27;;
 import { TIME_SLOTS, nextWorkingDates, toIsoDate } from &#x27;../../shared/booking-options&#x27;;
 
 /**
+ *
  * Booking page: choose video or phone, a working day and a time, then POST /consultations. Shows your history with the doctor.
+ *
  */
 @Component({
   selector: &#x27;app-book-appointment&#x27;,
   imports: [RouterModule, ReactiveFormsModule, DatePipe, TitleCasePipe],
-  providers: [DoctorData],
   templateUrl: &#x27;./book-appointment.html&#x27;,
   styleUrl: &#x27;./book-appointment.css&#x27;
 })
 export class BookAppointment {
-  /** Doctor. */
+  /**
+   *
+   * The doctor loaded from the API (null until it arrives).
+   *
+   */
   doctor: any &#x3D; null;
-  /** Loading. */
+
+  /**
+   *
+   * True while the data is loading from the API, so a spinner can be shown.
+   *
+   */
   loading: boolean &#x3D; true;
-  /** Not found. */
+
+  /**
+   *
+   * True if the API answered 404 because the doctor does not exist.
+   *
+   */
   notFound: boolean &#x3D; false;
-  /** Saving. */
+
+  /**
+   *
+   * True while a request is being sent, so the button is disabled and cannot be pressed twice.
+   *
+   */
   saving: boolean &#x3D; false;
-  /** Booked. */
+
+  /**
+   *
+   * True after the booking worked, to show the success message.
+   *
+   */
   booked: boolean &#x3D; false;
-  /** Error message. */
+
+  /**
+   *
+   * Error message shown when the API call fails (empty means no error).
+   *
+   */
   errorMessage: string &#x3D; &#x27;&#x27;;
 
-  /** Dates. */
+  /**
+   *
+   * The next days this doctor works, as buttons to pick from.
+   *
+   */
   dates: { iso: string, date: Date }[] &#x3D; [];
-  /** History. */
-  history: any[] &#x3D; [];          // MY consultations with THIS doctor, newest first
-  /** History loaded. */
+
+  /**
+   *
+   * My consultations with this doctor, newest first (patients only).
+   *
+   */
+  history: any[] &#x3D; [];
+
+  /**
+   *
+   * True once my history has loaded, so &#x27;First appointment&#x27; never shows by mistake.
+   *
+   */
   historyLoaded: boolean &#x3D; false;
-  /** Today. */
+
+  /**
+   *
+   * Today&#x27;s date as YYYY-MM-DD, the format the API uses.
+   *
+   */
   today &#x3D; toIsoDate(new Date());
-  /** Time slots. */
+
+  /**
+   *
+   * The half-hour appointment times, from 09:00 to 16:30.
+   *
+   */
   timeSlots &#x3D; TIME_SLOTS;
-  /** Booking form. */
+
+  /**
+   *
+   * The booking form: type, date, time slot and name.
+   *
+   */
   bookingForm: any;
 
-  /** Angular injects the services this class uses. */
+  /**
+   *
+   * Gets the services and the doctor id from the URL.
+   *
+   */
   constructor(private formBuilder: FormBuilder,
               private telemedApi: TelemedApi,
               protected doctorData: DoctorData,
               protected auth: Auth,
               private route: ActivatedRoute) {}
 
-  /** Angular lifecycle hook (ngOnInit). */
+  /**
+   *
+   * Builds the booking form and loads the doctor, their working days and my history with them.
+   *
+   */
   ngOnInit() {
     this.bookingForm &#x3D; this.formBuilder.group({
       type: [&#x27;video&#x27;, Validators.required],
@@ -1293,8 +1356,10 @@ export class BookAppointment {
   }
 
   /**
-   * a logged-in PATIENT: find my past + upcoming appointments with this doctor
-   * (the API only returns my own consultations, so we just keep this doctor&#x27;s ones)
+   *
+   * A logged-in PATIENT: find my past + upcoming appointments with this doctor
+   * (the API only returns my own consultations, so we just keep this doctor&#x27;s ones).
+   *
    */
   loadHistory() {
     if (this.auth.user()?.role !&#x3D; &#x27;patient&#x27;) {
@@ -1318,7 +1383,9 @@ export class BookAppointment {
   }
 
   /**
-   * REMINDER: booked appointments with this doctor that are still to come (soonest first)
+   *
+   * REMINDER: booked appointments with this doctor that are still to come (soonest first).
+   *
    */
   upcoming() {
     return this.history
@@ -1327,19 +1394,31 @@ export class BookAppointment {
   }
 
   /**
-   * past visits (everything that isn&#x27;t still to come)
+   *
+   * Past visits (everything that isn&#x27;t still to come).
+   *
    */
   pastVisits() {
     return this.history.filter(c &#x3D;&gt; !(c.appointment.status &#x3D;&#x3D; &#x27;booked&#x27; &amp;&amp; c.appointment.date &gt;&#x3D; this.today));
   }
 
-  /** Is invalid. */
+  /**
+   *
+   * Checks whether a form field should show its error message (it is invalid and has been touched).
+   *
+   * @param control The form control to check.
+   *
+   */
   isInvalid(control: string) {
     return this.bookingForm.controls[control].invalid &amp;&amp;
            this.bookingForm.controls[control].touched;
   }
 
-  /** On submit. */
+  /**
+   *
+   * Sends the booking to the API (POST /consultations) and shows the result.
+   *
+   */
   onSubmit() {
     if (this.bookingForm.invalid) {
       this.bookingForm.markAllAsTouched();

@@ -66,12 +66,6 @@
   flex-shrink: 0;
   font-weight: 700;
 }
-.appt-day {
-  display: block;
-  color: var(--tm-muted);
-  font-size: 0.75rem;
-  font-weight: 500;
-}
 .avatar-sm {
   width: 36px;
   height: 36px;

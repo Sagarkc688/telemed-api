@@ -3,7 +3,9 @@ import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Va
 import { TelemedApi } from '../../services/telemed-api';
 
 /**
+ *
  * Form to add a symptom to a consultation, with the 999 warning for emergency symptoms.
+ *
  */
 @Component({
   selector: 'app-symptom-form',
@@ -13,23 +15,31 @@ import { TelemedApi } from '../../services/telemed-api';
 })
 export class SymptomForm {
   /**
-   * IN: which consultation this form belongs to (given by the parent)
+   *
+   * IN: which consultation this form belongs to (given by the parent).
+   *
    */
   @Input({ required: true }) consultationId: string = '';
 
   /**
-   * OUT: tells the parent "a symptom was added" (with the API's answer)
+   *
+   * OUT: tells the parent "a symptom was added" (with the API's answer).
+   *
    */
   @Output() symptomAdded = new EventEmitter<any>();
 
   /**
-   * IN: the symptoms this appointment already has (to stop duplicates)
+   *
+   * IN: the symptoms this appointment already has (to stop duplicates).
+   *
    */
   @Input() existingSymptoms: any[] = [];
 
   /**
+   *
    * OUR OWN VALIDATOR - an error if this symptom is already on the appointment
-   * (an arrow function so "this" still means this component)
+   * (an arrow function so "this" still means this component).
+   *
    */
   noDuplicate = (control: AbstractControl): ValidationErrors | null => {
     const name = (control.value || '').trim().toLowerCase();
@@ -39,27 +49,61 @@ export class SymptomForm {
     return alreadyThere ? { duplicate: true } : null;
   };
 
-  /** Symptom form. */
+  /**
+   *
+   * The symptom form: name, severity (1-10) and how many days.
+   *
+   */
   symptomForm: any;
-  /** Saving. */
+
+  /**
+   *
+   * True while a request is being sent, so the button is disabled and cannot be pressed twice.
+   *
+   */
   saving: boolean = false;
-  /** Success message. */
+
+  /**
+   *
+   * Success message shown after the symptom has been added.
+   *
+   */
   successMessage: string = '';
-  /** Error message. */
+
+  /**
+   *
+   * Error message shown when the API call fails (empty means no error).
+   *
+   */
   errorMessage: string = '';
-  /** Warning. */
+
+  /**
+   *
+   * Safety warning from the API (e.g. call 999) shown after saving.
+   *
+   */
   warning: string = '';
 
   /**
-   * suggestions shown while typing (the user can still type anything)
+   *
+   * Suggestions shown while typing (the user can still type anything).
+   *
    */
   suggestions = ['Headache', 'Fever', 'Cough', 'Sore throat', 'Rash', 'Back pain',
                  'Low mood', 'Anxiety', 'Chest pain', 'Difficulty breathing'];
 
-  /** Angular injects the services this class uses. */
+  /**
+   *
+   * Gets the form builder and the API service.
+   *
+   */
   constructor(private formBuilder: FormBuilder, private telemedApi: TelemedApi) {}
 
-  /** Angular lifecycle hook (ngOnInit). */
+  /**
+   *
+   * Builds the form, including our noDuplicate validator.
+   *
+   */
   ngOnInit() {
     // FE15: FormBuilder - [starting value, validators]
     this.symptomForm = this.formBuilder.group({
@@ -70,7 +114,11 @@ export class SymptomForm {
   }
 
   /**
-   * FE15: true when a field is wrong AND the user has touched it
+   *
+   * FE15: true when a field is wrong AND the user has touched it.
+   *
+   * @param control The form control to check.
+   *
    */
   isInvalid(control: string) {
     return this.symptomForm.controls[control].invalid &&
@@ -78,7 +126,9 @@ export class SymptomForm {
   }
 
   /**
-   * 1-3 Mild, 4-7 Moderate, 8-10 Severe
+   *
+   * 1-3 Mild, 4-7 Moderate, 8-10 Severe.
+   *
    */
   severityWord() {
     const severity = this.symptomForm.value.severity;
@@ -87,7 +137,11 @@ export class SymptomForm {
     return 'Mild';
   }
 
-  /** On submit. */
+  /**
+   *
+   * Adds the symptom (POST) and tells the parent it was added.
+   *
+   */
   onSubmit() {
     if (this.symptomForm.invalid) {
       this.symptomForm.markAllAsTouched();

@@ -9,7 +9,8 @@ from doctors.doctors import doctors_bp
 from analytics.analytics import analytics_bp
 
 app = Flask(__name__)
-CORS(app)    # let the Angular front end (localhost:4200) call this APIapp.config['SECRET_KEY'] = globals.secret_key
+CORS(app)    # let the Angular front end (localhost:4200) call this API
+app.config['SECRET_KEY'] = globals.secret_key
 
 # register the blueprints
 app.register_blueprint(auth_bp)

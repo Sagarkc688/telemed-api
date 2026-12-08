@@ -318,13 +318,13 @@ Each section has an id, so /info#privacy jumps straight to it.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="16" class="link-to-prism">src/app/components/info/info.ts:16</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/components/info/info.ts:22</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Sections.</p>
+                    <div class="io-description"><p>The four sections of the page, used for the side menu.</p>
 </div>
                 </td>
             </tr>
@@ -341,8 +341,10 @@ Each section has an id, so /info#privacy jumps straight to it.</p>
 import { RouterModule } from &#x27;@angular/router&#x27;;
 
 /**
+ *
  * One simple page for the footer&#x27;s Legal links.
  * Each section has an id, so /info#privacy jumps straight to it.
+ *
  */
 @Component({
   selector: &#x27;app-info&#x27;,
@@ -351,7 +353,11 @@ import { RouterModule } from &#x27;@angular/router&#x27;;
   styleUrl: &#x27;./info.css&#x27;
 })
 export class Info {
-  /** Sections. */
+  /**
+   *
+   * The four sections of the page, used for the side menu.
+   *
+   */
   sections &#x3D; [
     { id: &#x27;privacy&#x27;, title: &#x27;Privacy policy&#x27;, icon: &#x27;bi-shield-lock&#x27; },
     { id: &#x27;terms&#x27;, title: &#x27;Terms of use&#x27;, icon: &#x27;bi-file-text&#x27; },

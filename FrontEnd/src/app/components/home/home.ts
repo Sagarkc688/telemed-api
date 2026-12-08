@@ -9,7 +9,9 @@ import { CountUp } from '../../directives/count-up';
 import { DoctorDashboard } from '../doctor-dashboard/doctor-dashboard';
 
 /**
+ *
  * Home page: hero with quick doctor search, how it works, specialties and FAQs. Doctors see their dashboard here instead.
+ *
  */
 @Component({
   selector: 'app-home',
@@ -19,7 +21,9 @@ import { DoctorDashboard } from '../doctor-dashboard/doctor-dashboard';
 })
 export class Home implements OnInit {
   /**
-   * each specialty has a LINE icon (Bootstrap Icons) - no 3D pictures
+   *
+   * Each specialty has a LINE icon (Bootstrap Icons) - no 3D pictures.
+   *
    */
   specialties = [
     { name: 'General Practice', text: 'Everyday health problems',     icon: 'bi-heart-pulse',    tint: '#e3f0ff', colour: '#2563eb' },
@@ -30,7 +34,11 @@ export class Home implements OnInit {
     { name: 'Respiratory',      text: 'Asthma, coughs and breathing', icon: 'bi-lungs',          tint: '#e3f5f1', colour: '#0f766e' }
   ];
 
-  /** Steps. */
+  /**
+   *
+   * The three "How it works" steps.
+   *
+   */
   steps = [
     { icon: 'bi-search', title: 'Choose a doctor',
       text: 'Filter by specialty and town, or find doctors near you.' },
@@ -40,29 +48,60 @@ export class Home implements OnInit {
       text: 'Add your symptoms first, then your doctor calls you at the booked time.' }
   ];
 
-  /** Open faq. */
-  openFaq: number | null = 0;     // the first question starts open
+  /**
+   *
+   * Which FAQ is open (null means none; the first starts open).
+   *
+   */
+  openFaq: number | null = 0;
 
   /**
-   * from the API
+   *
+   * From the API.
+   *
    */
   doctors: any[] = [];
-  /** Loaded. */
-  loaded: boolean = false;
-  /** Next appointment. */
-  nextAppointment: any = null;    // logged-in patients only
 
   /**
-   * the quick search in the hero
+   *
+   * True once the doctors have loaded, so the counts can be shown.
+   *
+   */
+  loaded: boolean = false;
+
+  /**
+   *
+   * A logged-in patient's next booked appointment (null if none).
+   *
+   */
+  nextAppointment: any = null;
+
+  /**
+   *
+   * The quick search in the hero.
+   *
    */
   searchSpecialty: string = '';
-  /** Search city. */
+
+  /**
+   *
+   * The town chosen in the quick search.
+   *
+   */
   searchCity: string = '';
 
-  /** Angular injects the services this class uses. */
+  /**
+   *
+   * Gets the services, the logged-in user and the router.
+   *
+   */
   constructor(private telemedApi: TelemedApi, protected auth: Auth, private router: Router) {}
 
-  /** Angular lifecycle hook (ngOnInit). */
+  /**
+   *
+   * Loads the doctors for the counts and, for patients, their next appointment.
+   *
+   */
   ngOnInit() {
     // ONE request for all doctors - the counts and the town list come from it
     this.telemedApi.getDoctors().subscribe({
@@ -90,7 +129,11 @@ export class Home implements OnInit {
   }
 
   /**
-   * how many doctors: all, or one specialty ("…" until the API answers)
+   *
+   * How many doctors: all, or one specialty ("…" until the API answers).
+   *
+   * @param specialty A specialty name (empty for all).
+   *
    */
   count(specialty: string = '') {
     if (!this.loaded) {
@@ -103,7 +146,9 @@ export class Home implements OnInit {
   }
 
   /**
-   * the towns that have at least one clinic, A-Z (used by the quick search + stats)
+   *
+   * The towns that have at least one clinic, A-Z (used by the quick search + stats).
+   *
    */
   towns() {
     const all = this.doctors.map(doctor => doctor.clinic.city);
@@ -111,7 +156,9 @@ export class Home implements OnInit {
   }
 
   /**
-   * quick search -> Find a doctor page with the choices in the URL
+   *
+   * Quick search -> Find a doctor page with the choices in the URL.
+   *
    */
   search() {
     this.router.navigate(['/doctors'], {
@@ -122,13 +169,21 @@ export class Home implements OnInit {
     });
   }
 
-  /** Toggle faq. */
+  /**
+   *
+   * Opens a question, or closes it if it is already open.
+   *
+   * @param index The position in the list.
+   *
+   */
   toggleFaq(index: number) {
     this.openFaq = this.openFaq == index ? null : index;
   }
 
   /**
-   * the FAQ list - the first answer changes when you are logged in
+   *
+   * The FAQ list - the first answer changes when you are logged in.
+   *
    */
   faqs() {
     return [
@@ -145,7 +200,9 @@ export class Home implements OnInit {
   }
 
   /**
-   * the booking answer depends on whether you are already logged in
+   *
+   * The booking answer depends on whether you are already logged in.
+   *
    */
   bookingAnswer() {
     const start = 'Go to Find a doctor, choose a doctor who is taking new patients and press Book. ' +

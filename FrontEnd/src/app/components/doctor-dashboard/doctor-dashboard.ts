@@ -8,8 +8,10 @@ import { toIsoDate } from '../../shared/booking-options';
 import { CountUp } from '../../directives/count-up';
 
 /**
+ *
  * What a DOCTOR sees on the home page (instead of the patient marketing page).
  * Everything comes from the API - the token makes the API return ONLY this doctor's appointments.
+ *
  */
 @Component({
   selector: 'app-doctor-dashboard',
@@ -18,36 +20,95 @@ import { CountUp } from '../../directives/count-up';
   styleUrl: './doctor-dashboard.css'
 })
 export class DoctorDashboard implements OnInit {
-  /** Week days. */
+  /**
+   *
+   * The days of the week in order, used for the working-day buttons.
+   *
+   */
   weekDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
-  /** Today. */
+  /**
+   *
+   * Today's date as YYYY-MM-DD, the format the API uses.
+   *
+   */
   today = toIsoDate(new Date());
-  /** Yesterday. */
+
+  /**
+   *
+   * Yesterday's date as YYYY-MM-DD.
+   *
+   */
   yesterday = toIsoDate(new Date(Date.now() - 24 * 60 * 60 * 1000));
-  /** Now. */
+
+  /**
+   *
+   * The time the page was opened (for the greeting and the next appointment).
+   *
+   */
   now = new Date();
 
-  /** Todays. */
-  todays: any[] = [];       // today's appointments (all statuses except cancelled)
-  /** Upcoming. */
-  upcoming: any[] = [];     // booked from today onwards
-  /** Week count. */
-  weekCount: number = 0;    // appointments this week (Mon-Sun)
-  /** To review. */
-  toReview: any[] = [];     // past appointments still "booked" = notes not written yet
-  /** Doctor. */
-  doctor: any = null;       // my own record (working days, clinic)
+  /**
+   *
+   * Today's appointments, apart from cancelled ones.
+   *
+   */
+  todays: any[] = [];
 
-  /** Loading. */
+  /**
+   *
+   * Booked appointments from today onwards, soonest first.
+   *
+   */
+  upcoming: any[] = [];
+
+  /**
+   *
+   * How many appointments there are this week (Monday to Sunday).
+   *
+   */
+  weekCount: number = 0;
+
+  /**
+   *
+   * Past appointments still marked booked - the doctor has not written notes yet.
+   *
+   */
+  toReview: any[] = [];
+
+  /**
+   *
+   * The doctor's own record (working days, clinic).
+   *
+   */
+  doctor: any = null;
+
+  /**
+   *
+   * True while the data is loading from the API, so a spinner can be shown.
+   *
+   */
   loading: boolean = true;
-  /** Error message. */
+
+  /**
+   *
+   * Error message shown when the API call fails (empty means no error).
+   *
+   */
   errorMessage: string = '';
 
-  /** Angular injects the services this class uses. */
+  /**
+   *
+   * Gets the API service and the logged-in doctor.
+   *
+   */
   constructor(private telemedApi: TelemedApi, protected auth: Auth) {}
 
-  /** Angular lifecycle hook (ngOnInit). */
+  /**
+   *
+   * Loads everything for the dashboard in one go with forkJoin.
+   *
+   */
   ngOnInit() {
     const monday = this.startOfWeek();
     const sunday = new Date(monday);
@@ -86,14 +147,22 @@ export class DoctorDashboard implements OnInit {
   }
 
   /**
-   * "2026-12-04" + "09:30" sorts in time order
+   *
+   * "2026-12-04" + "09:30" sorts in time order.
+   *
+   * @param list The appointments to sort.
+   *
    */
   sortByTime(list: any[]) {
     return [...list].sort((a, b) =>
       (a.appointment.date + a.appointment.time_slot).localeCompare(b.appointment.date + b.appointment.time_slot));
   }
 
-  /** Start of week. */
+  /**
+   *
+   * Finds the Monday of the current week.
+   *
+   */
   startOfWeek() {
     const date = new Date();
     const day = (date.getDay() + 6) % 7;      // Monday = 0 ... Sunday = 6
@@ -101,7 +170,11 @@ export class DoctorDashboard implements OnInit {
     return date;
   }
 
-  /** Greeting. */
+  /**
+   *
+   * Good morning, afternoon or evening, depending on the time.
+   *
+   */
   greeting() {
     const hour = this.now.getHours();
     if (hour < 12) return 'Good morning';
@@ -110,7 +183,9 @@ export class DoctorDashboard implements OnInit {
   }
 
   /**
-   * "drwilson" -> "Dr Wilson" (the real name from the API is used when we have it)
+   *
+   * "drwilson" -> "Dr Wilson" (the real name from the API is used when we have it).
+   *
    */
   doctorName() {
     if (this.doctor) {
@@ -121,13 +196,19 @@ export class DoctorDashboard implements OnInit {
     return 'Dr ' + rest.charAt(0).toUpperCase() + rest.slice(1);
   }
 
-  /** Completed today. */
+  /**
+   *
+   * How many of today's appointments are completed.
+   *
+   */
   completedToday() {
     return this.todays.filter(a => a.appointment.status == 'completed').length;
   }
 
   /**
-   * the next booked appointment from now on
+   *
+   * The next booked appointment from now on.
+   *
    */
   nextAppointment() {
     const nowTime = this.now.toTimeString().substring(0, 5);     // "14:05"
@@ -136,14 +217,22 @@ export class DoctorDashboard implements OnInit {
   }
 
   /**
-   * "Mark O'Neill" -> "MO"
+   *
+   * "Mark O'Neill" -> "MO".
+   *
+   * @param name The patient's name.
+   *
    */
   initials(name: string) {
     return (name || '?').split(' ').map(word => word.charAt(0)).join('').substring(0, 2).toUpperCase();
   }
 
   /**
-   * a short preview of what the patient wrote
+   *
+   * A short preview of what the patient wrote.
+   *
+   * @param appointment An appointment from the API.
+   *
    */
   symptomPreview(appointment: any) {
     const symptoms = appointment.symptoms || [];
@@ -154,7 +243,11 @@ export class DoctorDashboard implements OnInit {
   }
 
   /**
-   * the word shown in each row's status chip
+   *
+   * The word shown in each row's status chip.
+   *
+   * @param appointment An appointment from the API.
+   *
    */
   statusLabel(appointment: any) {
     if (appointment.appointment.status == 'completed') return 'Completed';
@@ -162,17 +255,35 @@ export class DoctorDashboard implements OnInit {
     return 'Upcoming';
   }
 
-  /**
-   * ===== MY PATIENTS (history) =====
-   */
-  patients: any[] = [];
-  /** Patient search. */
-  patientSearch: string = '';
-  /** Open patient. */
-  openPatient: string | null = null;      // whose history is open
+  // ===== MY PATIENTS (history) =====
 
   /**
-   * one entry per patient (by email): their visits newest first + quick facts
+   *
+   * One entry per patient, with all their visits to this doctor (newest first).
+   *
+   */
+  patients: any[] = [];
+
+  /**
+   *
+   * Text typed in the patient search box.
+   *
+   */
+  patientSearch: string = '';
+
+  /**
+   *
+   * The patient whose history is open (null means none).
+   *
+   */
+  openPatient: string | null = null;
+
+  /**
+   *
+   * One entry per patient (by email): their visits newest first + quick facts.
+   *
+   * @param consultations The doctor's consultations from the API.
+   *
    */
   groupByPatient(consultations: any[]) {
     const groups: any = {};
@@ -194,35 +305,59 @@ export class DoctorDashboard implements OnInit {
     }).sort((a: any, b: any) => a.name.localeCompare(b.name));
   }
 
-  /** Filtered patients. */
+  /**
+   *
+   * The patients whose name matches the search box.
+   *
+   */
   filteredPatients() {
     const search = this.patientSearch.trim().toLowerCase();
     return this.patients.filter(p => !search || p.name.toLowerCase().includes(search));
   }
 
-  /** Toggle patient. */
+  /**
+   *
+   * Opens a patient's history, or closes it if it is already open.
+   *
+   * @param key The patient's key (their email).
+   *
+   */
   togglePatient(key: string) {
     this.openPatient = this.openPatient == key ? null : key;
   }
 
   /**
-   * booked appointments AFTER today (for the "Coming up" list)
+   *
+   * Booked appointments AFTER today (for the "Coming up" list).
+   *
    */
   comingUp() {
     return this.upcoming.filter(a => a.appointment.date > this.today).slice(0, 5);
   }
 
   /**
-   * appointments per weekday this week, for the small bar chart (Mon..Sun)
+   *
+   * Appointments per weekday this week, for the small bar chart (Mon..Sun).
+   *
    */
   weekBars: number[] = [0, 0, 0, 0, 0, 0, 0];
 
-  /** Max week bar. */
+  /**
+   *
+   * The biggest day this week, so the tallest bar is 100% high.
+   *
+   */
   maxWeekBar() {
     return Math.max(...this.weekBars, 1);
   }
 
-  /** Works on. */
+  /**
+   *
+   * True if the doctor works on this day.
+   *
+   * @param day A day, e.g. "Mon".
+   *
+   */
   worksOn(day: string) {
     return !!this.doctor && this.doctor.available_days.includes(day);
   }

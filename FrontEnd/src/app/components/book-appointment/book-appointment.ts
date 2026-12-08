@@ -9,50 +9,117 @@ import { Auth } from '../../services/auth';
 import { TIME_SLOTS, nextWorkingDates, toIsoDate } from '../../shared/booking-options';
 
 /**
+ *
  * Booking page: choose video or phone, a working day and a time, then POST /consultations. Shows your history with the doctor.
+ *
  */
 @Component({
   selector: 'app-book-appointment',
   imports: [RouterModule, ReactiveFormsModule, DatePipe, TitleCasePipe],
-  providers: [DoctorData],
   templateUrl: './book-appointment.html',
   styleUrl: './book-appointment.css'
 })
 export class BookAppointment {
-  /** Doctor. */
+  /**
+   *
+   * The doctor loaded from the API (null until it arrives).
+   *
+   */
   doctor: any = null;
-  /** Loading. */
+
+  /**
+   *
+   * True while the data is loading from the API, so a spinner can be shown.
+   *
+   */
   loading: boolean = true;
-  /** Not found. */
+
+  /**
+   *
+   * True if the API answered 404 because the doctor does not exist.
+   *
+   */
   notFound: boolean = false;
-  /** Saving. */
+
+  /**
+   *
+   * True while a request is being sent, so the button is disabled and cannot be pressed twice.
+   *
+   */
   saving: boolean = false;
-  /** Booked. */
+
+  /**
+   *
+   * True after the booking worked, to show the success message.
+   *
+   */
   booked: boolean = false;
-  /** Error message. */
+
+  /**
+   *
+   * Error message shown when the API call fails (empty means no error).
+   *
+   */
   errorMessage: string = '';
 
-  /** Dates. */
+  /**
+   *
+   * The next days this doctor works, as buttons to pick from.
+   *
+   */
   dates: { iso: string, date: Date }[] = [];
-  /** History. */
-  history: any[] = [];          // MY consultations with THIS doctor, newest first
-  /** History loaded. */
+
+  /**
+   *
+   * My consultations with this doctor, newest first (patients only).
+   *
+   */
+  history: any[] = [];
+
+  /**
+   *
+   * True once my history has loaded, so 'First appointment' never shows by mistake.
+   *
+   */
   historyLoaded: boolean = false;
-  /** Today. */
+
+  /**
+   *
+   * Today's date as YYYY-MM-DD, the format the API uses.
+   *
+   */
   today = toIsoDate(new Date());
-  /** Time slots. */
+
+  /**
+   *
+   * The half-hour appointment times, from 09:00 to 16:30.
+   *
+   */
   timeSlots = TIME_SLOTS;
-  /** Booking form. */
+
+  /**
+   *
+   * The booking form: type, date, time slot and name.
+   *
+   */
   bookingForm: any;
 
-  /** Angular injects the services this class uses. */
+  /**
+   *
+   * Gets the services and the doctor id from the URL.
+   *
+   */
   constructor(private formBuilder: FormBuilder,
               private telemedApi: TelemedApi,
               protected doctorData: DoctorData,
               protected auth: Auth,
               private route: ActivatedRoute) {}
 
-  /** Angular lifecycle hook (ngOnInit). */
+  /**
+   *
+   * Builds the booking form and loads the doctor, their working days and my history with them.
+   *
+   */
   ngOnInit() {
     this.bookingForm = this.formBuilder.group({
       type: ['video', Validators.required],
@@ -84,8 +151,10 @@ export class BookAppointment {
   }
 
   /**
-   * a logged-in PATIENT: find my past + upcoming appointments with this doctor
-   * (the API only returns my own consultations, so we just keep this doctor's ones)
+   *
+   * A logged-in PATIENT: find my past + upcoming appointments with this doctor
+   * (the API only returns my own consultations, so we just keep this doctor's ones).
+   *
    */
   loadHistory() {
     if (this.auth.user()?.role != 'patient') {
@@ -109,7 +178,9 @@ export class BookAppointment {
   }
 
   /**
-   * REMINDER: booked appointments with this doctor that are still to come (soonest first)
+   *
+   * REMINDER: booked appointments with this doctor that are still to come (soonest first).
+   *
    */
   upcoming() {
     return this.history
@@ -118,19 +189,31 @@ export class BookAppointment {
   }
 
   /**
-   * past visits (everything that isn't still to come)
+   *
+   * Past visits (everything that isn't still to come).
+   *
    */
   pastVisits() {
     return this.history.filter(c => !(c.appointment.status == 'booked' && c.appointment.date >= this.today));
   }
 
-  /** Is invalid. */
+  /**
+   *
+   * Checks whether a form field should show its error message (it is invalid and has been touched).
+   *
+   * @param control The form control to check.
+   *
+   */
   isInvalid(control: string) {
     return this.bookingForm.controls[control].invalid &&
            this.bookingForm.controls[control].touched;
   }
 
-  /** On submit. */
+  /**
+   *
+   * Sends the booking to the API (POST /consultations) and shows the result.
+   *
+   */
   onSubmit() {
     if (this.bookingForm.invalid) {
       this.bookingForm.markAllAsTouched();

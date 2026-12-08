@@ -2,8 +2,10 @@ import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
 /**
+ *
  * One simple page for the footer's Legal links.
  * Each section has an id, so /info#privacy jumps straight to it.
+ *
  */
 @Component({
   selector: 'app-info',
@@ -12,7 +14,11 @@ import { RouterModule } from '@angular/router';
   styleUrl: './info.css'
 })
 export class Info {
-  /** Sections. */
+  /**
+   *
+   * The four sections of the page, used for the side menu.
+   *
+   */
   sections = [
     { id: 'privacy', title: 'Privacy policy', icon: 'bi-shield-lock' },
     { id: 'terms', title: 'Terms of use', icon: 'bi-file-text' },

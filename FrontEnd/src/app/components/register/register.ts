@@ -5,7 +5,11 @@ import { switchMap } from 'rxjs';
 import { Auth } from '../../services/auth';
 
 /**
- * our own validator for the WHOLE form: "Confirm password" must match "Password"
+ *
+ * Our own validator for the WHOLE form: "Confirm password" must match "Password".
+ *
+ * @param form The whole form.
+ *
  */
 export function passwordsMatch(form: AbstractControl): ValidationErrors | null {
   const password = form.get('password')?.value;
@@ -14,7 +18,9 @@ export function passwordsMatch(form: AbstractControl): ValidationErrors | null {
 }
 
 /**
+ *
  * Sign up page: creates a patient account (POST /register) and logs straight in.
+ *
  */
 @Component({
   selector: 'app-register',
@@ -23,7 +29,11 @@ export function passwordsMatch(form: AbstractControl): ValidationErrors | null {
   styleUrl: '../login/login.css'          // same look as the Log in page
 })
 export class Register {
-  /** Register form. */
+  /**
+   *
+   * The sign up form, with our own passwordsMatch validator on the whole form.
+   *
+   */
   registerForm = new FormGroup({
     name: new FormControl('', [Validators.required, Validators.maxLength(80)]),
     username: new FormControl('', [Validators.required, Validators.pattern(/^[a-z0-9_]{3,20}$/)]),
@@ -33,31 +43,61 @@ export class Register {
     terms: new FormControl(false, Validators.requiredTrue)
   }, { validators: passwordsMatch });
 
-  /** Error message. */
+  /**
+   *
+   * Error message shown when the API call fails (empty means no error).
+   *
+   */
   errorMessage: string = '';
-  /** Loading. */
+
+  /**
+   *
+   * True while the data is loading from the API, so a spinner can be shown.
+   *
+   */
   loading: boolean = false;
-  /** Show password. */
+
+  /**
+   *
+   * True when the password is shown as plain text (the eye button).
+   *
+   */
   showPassword: boolean = false;
 
-  /** Angular injects the services this class uses. */
+  /**
+   *
+   * Gets the Auth service and the router.
+   *
+   */
   constructor(private auth: Auth, private router: Router) {}
 
-  /** Is invalid. */
+  /**
+   *
+   * Checks whether a form field should show its error message (it is invalid and has been touched).
+   *
+   * @param field The name of the form field.
+   *
+   */
   isInvalid(field: string) {
     const control = this.registerForm.get(field);
     return !!control && control.invalid && control.touched;
   }
 
   /**
-   * the confirm box shows an error when the two passwords differ
+   *
+   * The confirm box shows an error when the two passwords differ.
+   *
    */
   confirmInvalid() {
     const confirm = this.registerForm.get('confirm')!;
     return confirm.touched && (confirm.invalid || this.registerForm.hasError('mismatch'));
   }
 
-  /** On submit. */
+  /**
+   *
+   * Creates the account, logs straight in (switchMap) and opens Find a doctor.
+   *
+   */
   onSubmit() {
     if (this.registerForm.invalid) {
       this.registerForm.markAllAsTouched();

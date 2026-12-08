@@ -5,7 +5,15 @@ import { catchError, throwError } from 'rxjs';
 import { Auth } from '../services/auth';
 
 /**
- * runs on EVERY HTTP request the app makes
+ *
+ * Runs on every HTTP request the app makes.
+ * It adds the JWT as the x-access-token header (only for our own API), and if the API
+ * answers 401 because the token has expired, it logs the user out and opens the login page.
+ *
+ * @param req The outgoing HTTP request.
+ * @param next Sends the request on to the API.
+ * @returns The response, or the error passed on to the component.
+ *
  */
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const auth = inject(Auth);

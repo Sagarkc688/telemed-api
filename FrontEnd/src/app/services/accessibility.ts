@@ -1,28 +1,61 @@
 import { Injectable, signal } from '@angular/core';
 
-/** The three text sizes the user can choose in the Accessibility menu. */
+/**
+ *
+ * The three text sizes the user can choose in the Accessibility menu.
+ *
+ */
 export type TextSize = 'normal' | 'large' | 'larger';
 
 /**
+ *
  * The user's accessibility choices (text size, high contrast, reduce motion, underline links).
  * Each choice is a class on <html>, so ONE place in styles.css changes the whole site.
  * Choices are remembered in this browser (localStorage) for the next visit.
+ *
  */
 @Injectable({ providedIn: 'root' })
 export class Accessibility {
-  /** Text size. */
+  /**
+   *
+   * The chosen text size.
+   *
+   */
   textSize = signal<TextSize>('normal');
-  /** High contrast. */
+
+  /**
+   *
+   * True when high contrast is on.
+   *
+   */
   highContrast = signal(false);
-  /** Reduce motion. */
+
+  /**
+   *
+   * True when "Stop animations" is on.
+   *
+   */
   reduceMotion = signal(false);
-  /** Underline links. */
+
+  /**
+   *
+   * True when every link is underlined.
+   *
+   */
   underlineLinks = signal(false);
 
-  /** Storage key. */
+  /**
+   *
+   * The localStorage key the choices are saved under.
+   *
+   */
   private storageKey = 'tm-accessibility';
 
-  /** Angular injects the services this class uses. */
+  /**
+   *
+   * Loads saved choices from localStorage and applies them.
+   *
+   */
   constructor() {
     // load saved choices (storage can be blocked, so try/catch)
     try {
@@ -37,31 +70,53 @@ export class Accessibility {
     this.apply();
   }
 
-  /** Set text size. */
+  /**
+   *
+   * Changes the text size.
+   *
+   * @param size The text size chosen.
+   *
+   */
   setTextSize(size: TextSize) {
     this.textSize.set(size);
     this.saveAndApply();
   }
 
-  /** Toggle contrast. */
+  /**
+   *
+   * Turns high contrast on or off.
+   *
+   */
   toggleContrast() {
     this.highContrast.update(on => !on);
     this.saveAndApply();
   }
 
-  /** Toggle motion. */
+  /**
+   *
+   * Turns "Stop animations" on or off.
+   *
+   */
   toggleMotion() {
     this.reduceMotion.update(on => !on);
     this.saveAndApply();
   }
 
-  /** Toggle underline. */
+  /**
+   *
+   * Turns "Underline links" on or off.
+   *
+   */
   toggleUnderline() {
     this.underlineLinks.update(on => !on);
     this.saveAndApply();
   }
 
-  /** Reset. */
+  /**
+   *
+   * Puts every setting back to normal.
+   *
+   */
   reset() {
     this.textSize.set('normal');
     this.highContrast.set(false);
@@ -70,12 +125,11 @@ export class Accessibility {
     this.saveAndApply();
   }
 
-  /** true if animations should be skipped (the user's choice OR their device setting) */
-  motionIsReduced() {
-    return this.reduceMotion() || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  }
-
-  /** Save and apply. */
+  /**
+   *
+   * Saves the choices to localStorage and applies them.
+   *
+   */
   private saveAndApply() {
     try {
       localStorage.setItem(this.storageKey, JSON.stringify({
@@ -89,7 +143,9 @@ export class Accessibility {
   }
 
   /**
-   * put the matching classes on <html>
+   *
+   * Put the matching classes on <html>.
+   *
    */
   private apply() {
     const html = document.documentElement.classList;

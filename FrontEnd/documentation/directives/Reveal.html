@@ -152,7 +152,7 @@
             </p>
             <p class="comment">
                 <p>Add appReveal to any element: it fades + slides up when scrolled into view
-[revealDelay]=&quot;200&quot; waits 200ms first (to make cards appear one after another)</p>
+[revealDelay]=&quot;200&quot; waits 200ms first (to make cards appear one after another).</p>
 
             </p>
 
@@ -299,13 +299,13 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">src/app/directives/reveal.ts:14</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/directives/reveal.ts:25</a></div>
                             </td>
                         </tr>
 
                 <tr>
                     <td class="col-md-4">
-                            <div class="io-description"><p>Angular injects the services this class uses.</p>
+                            <div class="io-description"><p>Gets the element to reveal.</p>
 </div>
                             <div>
                                     <b>Parameters :</b>
@@ -362,7 +362,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="12" class="link-to-prism">src/app/directives/reveal.ts:12</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">src/app/directives/reveal.ts:18</a></div>
                             </td>
                         </tr>
                 <tr>
@@ -403,15 +403,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="48"
-                                    class="link-to-prism">src/app/directives/reveal.ts:48</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="69"
+                                    class="link-to-prism">src/app/directives/reveal.ts:69</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>stop watching if the page is left before it was revealed</p>
+                        <div class="io-description"><p>Stop watching if the page is left before it was revealed.</p>
 </div>
 
                         <div class="io-description">
@@ -442,15 +442,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="20"
-                                    class="link-to-prism">src/app/directives/reveal.ts:20</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="39"
+                                    class="link-to-prism">src/app/directives/reveal.ts:39</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Angular lifecycle hook (ngOnInit).</p>
+                        <div class="io-description"><p>Hides the element and fades it in once 15% of it is on screen.</p>
 </div>
 
                         <div class="io-description">
@@ -489,7 +489,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">src/app/directives/reveal.ts:14</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/directives/reveal.ts:25</a></div>
                         </td>
                     </tr>
 
@@ -511,22 +511,41 @@
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Directive, ElementRef, Input, OnDestroy, OnInit } from &#x27;@angular/core&#x27;;
 
 /**
+ *
  * Add appReveal to any element: it fades + slides up when scrolled into view
- * [revealDelay]&#x3D;&quot;200&quot; waits 200ms first (to make cards appear one after another)
+ * [revealDelay]&#x3D;&quot;200&quot; waits 200ms first (to make cards appear one after another).
+ *
  */
 @Directive({
   selector: &#x27;[appReveal]&#x27;
 })
 export class Reveal implements OnInit, OnDestroy {
-  /** Wait this many milliseconds before fading in (to show cards one after another). */
+  /**
+   *
+   * Wait this many milliseconds before fading in (to show cards one after another).
+   *
+   */
   @Input() revealDelay: number &#x3D; 0;
-  /** Watches when the element scrolls into view. */
+
+  /**
+   *
+   * Watches when the element scrolls into view.
+   *
+   */
   private observer?: IntersectionObserver;
 
-  /** Angular injects the services this class uses. */
+  /**
+   *
+   * Gets the element to reveal.
+   *
+   */
   constructor(private el: ElementRef&lt;HTMLElement&gt;) {}
 
-  /** Angular lifecycle hook (ngOnInit). */
+  /**
+   *
+   * Hides the element and fades it in once 15% of it is on screen.
+   *
+   */
   ngOnInit() {
     const element &#x3D; this.el.nativeElement;
 
@@ -553,7 +572,9 @@ export class Reveal implements OnInit, OnDestroy {
   }
 
   /**
-   * stop watching if the page is left before it was revealed
+   *
+   * Stop watching if the page is left before it was revealed.
+   *
    */
   ngOnDestroy() {
     this.observer?.disconnect();
