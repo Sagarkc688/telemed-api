@@ -1,59 +1,57 @@
-# TelemedFE
+# Telemedicine - Angular front end
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.42.
+The front end for my Telemedicine API (COM661 CW1). Patients find a doctor and book video or phone
+appointments, doctors manage their appointments, notes and prescriptions, and admins manage doctors and
+see analytics. Every page gets its data from the Flask API on `http://localhost:5001/api/v1.0`.
 
-## Development server
+## Running it
 
-To start a local development server, run:
+The API and MongoDB must be running first (see the README in the main folder). Then, in this folder:
 
-```bash
+```
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+and open http://localhost:4200.
 
-## Code scaffolding
+| Command | What it does |
+|---|---|
+| `ng serve` | Runs the app at http://localhost:4200 |
+| `ng test --watch=false` | Runs the unit tests once |
+| `npm run docs` | Rebuilds this documentation |
+| `npm run compodoc` | Rebuilds the documentation and opens it at http://127.0.0.1:8080 |
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Pages
 
-```bash
-ng generate component component-name
-```
+| Page | Who | What it does |
+|---|---|---|
+| `/` | Everyone | Home page. Doctors see their dashboard here instead |
+| `/doctors` | Everyone | Find a doctor: search by name, specialty, town or near me, and sort |
+| `/doctors/:id` | Everyone | Doctor profile with a map of the clinic |
+| `/doctors/:id/book` | Logged in | Book an appointment, with your history with that doctor |
+| `/appointments` | Logged in | Your appointments, with filters and paging. Symptoms, notes, prescriptions and feedback are added here |
+| `/my-availability` | Doctors | Working days and whether you take new patients |
+| `/admin` | Admins | Analytics dashboard |
+| `/admin/doctors` | Admins | Add, edit and delete doctors (AG Grid) |
+| `/login`, `/register` | Everyone | Log in, or create a patient account |
+| `/info` | Everyone | Privacy, terms, accessibility and contact |
+| `/test` | Everyone | Web service test report: runs every API call and shows PASS or FAIL |
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## How the code is organised
 
-```bash
-ng generate --help
-```
+- `services` - `TelemedApi` (every call to the API), `Auth` (login, sign up, logout and the token),
+  `DoctorData` (doctor photos and text) and `Accessibility` (the Accessibility menu settings)
+- `interceptors` - adds the login token (`x-access-token`) to every request to the API
+- `guards` - stop users opening pages their role cannot use
+- `components` - one folder per page or part of a page (`.ts`, `.html` and `.css`)
+- `directives` - `appCountUp` and `appReveal` for the small animations
+- `shared` - booking helpers (time slots, working dates, the future date validator)
 
-## Building
+## Demo logins
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+| Role | Username | Password |
+|---|---|---|
+| Patient | sarah | patient123 |
+| Doctor | drwilson | doctor123 |
+| Admin | admin | admin123 |

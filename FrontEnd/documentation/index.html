@@ -104,24 +104,65 @@
                    <div class="content-data">
 
 
-<h1>TelemedFE</h1>
-<p>This project was generated using <a href="https://github.com/angular/angular-cli">Angular CLI</a> version 20.3.42.</p>
-<h2>Development server</h2>
-<p>To start a local development server, run:</p>
-<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">ng serve</code></pre></div><p>Once the server is running, open your browser and navigate to <code>http://localhost:4200/</code>. The application will automatically reload whenever you modify any of the source files.</p>
-<h2>Code scaffolding</h2>
-<p>Angular CLI includes powerful code scaffolding tools. To generate a new component, run:</p>
-<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">ng generate component component-name</code></pre></div><p>For a complete list of available schematics (such as <code>components</code>, <code>directives</code>, or <code>pipes</code>), run:</p>
-<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">ng generate --help</code></pre></div><h2>Building</h2>
-<p>To build the project run:</p>
-<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">ng build</code></pre></div><p>This will compile your project and store the build artifacts in the <code>dist/</code> directory. By default, the production build optimizes your application for performance and speed.</p>
-<h2>Running unit tests</h2>
-<p>To execute unit tests with the <a href="https://karma-runner.github.io">Karma</a> test runner, use the following command:</p>
-<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">ng test</code></pre></div><h2>Running end-to-end tests</h2>
-<p>For end-to-end (e2e) testing, run:</p>
-<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">ng e2e</code></pre></div><p>Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.</p>
-<h2>Additional Resources</h2>
-<p>For more information on using the Angular CLI, including detailed command references, visit the <a href="https://angular.dev/tools/cli">Angular CLI Overview and Command Reference</a> page.</p>
+<h1>Telemedicine - Angular front end</h1>
+<p>The front end for my Telemedicine API (COM661 CW1). Patients find a doctor and book video or phone
+appointments, doctors manage their appointments, notes and prescriptions, and admins manage doctors and
+see analytics. Every page gets its data from the Flask API on <code>http://localhost:5001/api/v1.0</code>.</p>
+<h2>Running it</h2>
+<p>The API and MongoDB must be running first (see the README in the main folder). Then, in this folder:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">npm install
+ng serve</code></pre></div><p>and open <a href="http://localhost:4200">http://localhost:4200</a>.</p>
+<table class="table table-bordered compodoc-table">
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>ng serve</code></td><td>Runs the app at <a href="http://localhost:4200">http://localhost:4200</a></td></tr>
+<tr><td><code>ng test --watch=false</code></td><td>Runs the unit tests once</td></tr>
+<tr><td><code>npm run docs</code></td><td>Rebuilds this documentation</td></tr>
+<tr><td><code>npm run compodoc</code></td><td>Rebuilds the documentation and opens it at <a href="http://127.0.0.1:8080">http://127.0.0.1:8080</a></td></tr>
+</tbody>
+</table>
+<h2>Pages</h2>
+<table class="table table-bordered compodoc-table">
+<thead>
+<tr><th>Page</th><th>Who</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>/</code></td><td>Everyone</td><td>Home page. Doctors see their dashboard here instead</td></tr>
+<tr><td><code>/doctors</code></td><td>Everyone</td><td>Find a doctor: search by name, specialty, town or near me, and sort</td></tr>
+<tr><td><code>/doctors/:id</code></td><td>Everyone</td><td>Doctor profile with a map of the clinic</td></tr>
+<tr><td><code>/doctors/:id/book</code></td><td>Logged in</td><td>Book an appointment, with your history with that doctor</td></tr>
+<tr><td><code>/appointments</code></td><td>Logged in</td><td>Your appointments, with filters and paging. Symptoms, notes, prescriptions and feedback are added here</td></tr>
+<tr><td><code>/my-availability</code></td><td>Doctors</td><td>Working days and whether you take new patients</td></tr>
+<tr><td><code>/admin</code></td><td>Admins</td><td>Analytics dashboard</td></tr>
+<tr><td><code>/admin/doctors</code></td><td>Admins</td><td>Add, edit and delete doctors (AG Grid)</td></tr>
+<tr><td><code>/login</code>, <code>/register</code></td><td>Everyone</td><td>Log in, or create a patient account</td></tr>
+<tr><td><code>/info</code></td><td>Everyone</td><td>Privacy, terms, accessibility and contact</td></tr>
+<tr><td><code>/test</code></td><td>Everyone</td><td>Web service test report: runs every API call and shows PASS or FAIL</td></tr>
+</tbody>
+</table>
+<h2>How the code is organised</h2>
+<ul>
+<li><code>services</code> - <code>TelemedApi</code> (every call to the API), <code>Auth</code> (login, sign up, logout and the token),
+<code>DoctorData</code> (doctor photos and text) and <code>Accessibility</code> (the Accessibility menu settings)</li>
+<li><code>interceptors</code> - adds the login token (<code>x-access-token</code>) to every request to the API</li>
+<li><code>guards</code> - stop users opening pages their role cannot use</li>
+<li><code>components</code> - one folder per page or part of a page (<code>.ts</code>, <code>.html</code> and <code>.css</code>)</li>
+<li><code>directives</code> - <code>appCountUp</code> and <code>appReveal</code> for the small animations</li>
+<li><code>shared</code> - booking helpers (time slots, working dates, the future date validator)</li>
+</ul>
+<h2>Demo logins</h2>
+<table class="table table-bordered compodoc-table">
+<thead>
+<tr><th>Role</th><th>Username</th><th>Password</th></tr>
+</thead>
+<tbody>
+<tr><td>Patient</td><td>sarah</td><td>patient123</td></tr>
+<tr><td>Doctor</td><td>drwilson</td><td>doctor123</td></tr>
+<tr><td>Admin</td><td>admin</td><td>admin123</td></tr>
+</tbody>
+</table>
 
 
 
